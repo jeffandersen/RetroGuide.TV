@@ -91,6 +91,7 @@ struct SettingsView: View {
                         NavigationLink { HelpAboutView() } label: {
                             SettingsRowLabel(title: String(localized: "Help and About"), systemImage: "questionmark.circle", value: nil)
                         }
+                        RateAppRow()
                     }
                 }
                 #if DEBUG

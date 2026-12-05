@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Support, the privacy policy, what's new, rating and credits. Apple TV has
+/// Support, the privacy policy, what's new and credits. Apple TV has
 /// no browser, so it shows the addresses instead of opening them.
 struct HelpAboutView: View {
     @Environment(\.theme) private var theme
@@ -14,7 +14,6 @@ struct HelpAboutView: View {
                 link(String(localized: "Privacy policy"), systemImage: "hand.raised", url: AppIdentity.privacyURL)
             }
             SettingsSection(String(localized: "About")) {
-                RateAppRow()
                 #if os(iOS)
                 PrivacyChoicesRow()
                 #endif
