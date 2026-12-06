@@ -108,10 +108,10 @@ function renderStatus(data) {
   document.querySelectorAll('[data-day]').forEach(span => { span.textContent = `day starts ${starts[span.dataset.day]}`; });
   document.getElementById('days-note').textContent =
     `Days don't all start at the same time. Installs and purchases: ${starts.local}. ` +
-    `App activity: ${starts.utc}, because the app counts world-clock (UTC) days` +
+    `App activity: ${starts.usage}` + (data.usageDays === 'local' ? '' : ', because the app counts world-clock (UTC) days') +
     (data.since.activity ? ` (recorded since ${shortDay(data.since.activity)})` : '') + '. ' +
     `Take-home: ${starts.pacific}, Apple's Pacific days, a day behind. ` +
-    `Apple's store numbers: ${starts.utc}, one to two days behind. Ratings: refreshed every 3 hours.`;
+    `Apple's store numbers: ${starts.apple}, one to two days behind. Ratings: refreshed every 3 hours.`;
 }
 
 /** The time on the dashboard's clock when a day starts in each kind of day the page counts (moves with daylight saving). */
@@ -128,7 +128,8 @@ function dayStarts(data) {
     const time = midnight.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: data.timezone }).replace(':00', '');
     return time === '12 AM' ? 'midnight' : time;
   };
-  return { local: 'midnight', utc: startIn('UTC'), pacific: startIn('America/Los_Angeles') };
+  const utc = startIn('UTC');
+  return { local: 'midnight', usage: data.usageDays === 'local' ? 'midnight' : utc, apple: utc, pacific: startIn('America/Los_Angeles') };
 }
 
 function tile(label, starts, value, yesterday, allTime) {
@@ -150,8 +151,8 @@ function renderTiles(h, starts) {
     counted('Purchases', starts.local, h.purchases),
     // Purchases that day over installs that day: not the share of new installs that bought.
     tile('Purchases / installs', starts.local, rate('today'), rate('yesterday'), rate('allTime')),
-    counted('Active devices', starts.utc, h.active),
-    counted('Watchers', starts.utc, h.watched),
+    counted('Active devices', starts.usage, h.active),
+    counted('Watchers', starts.usage, h.watched),
   );
 }
 
@@ -335,7 +336,7 @@ function renderTakeHome(t, days) {
     (t.estimatedPurchases ? ` · ≈ includes ${sales(t.estimatedPurchases)} Apple hasn't reported yet, estimated` : '') +
     (t.unmatchedPurchases ? ` · ${sales(t.unmatchedPurchases)} recorded here ${t.unmatchedPurchases === 1 ? 'isn’t' : 'aren’t'} in Apple's reports and ${t.unmatchedPurchases === 1 ? 'isn’t' : 'aren’t'} counted` : '');
   const starts = dayStarts(latest);
-  const dayKind = `day starts ${t.dayZone === 'America/Los_Angeles' ? starts.pacific : starts.utc}`;
+  const dayKind = `day starts ${t.dayZone === 'America/Los_Angeles' ? starts.pacific : starts.apple}`;
   document.getElementById('take-home-range').textContent =
     moneyChart === 'daily' ? `Take-home per day (${dayKind})` : `Running total (${dayKind})`;
   document.querySelectorAll('[data-money]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.money === moneyChart)));

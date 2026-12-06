@@ -1,6 +1,7 @@
 """Setup and usage steps sent by the app, and their report.
 
-Each row says an installation did something on a UTC day. Names and details
+Each row says an installation did something on a day (UTC from apps before
+1.11.7, US Central from 1.11.7 on; the app dates it). Names and details
 come from fixed lists; anything else is dropped, so newer app versions can
 add events without breaking older servers.
 """

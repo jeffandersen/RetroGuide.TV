@@ -4,7 +4,10 @@ Two kinds of day appear, and the page names both:
 - Installs and purchases have exact times, so they are grouped by local day in
   `DASHBOARD_TIMEZONE` (an IANA name such as Europe/London; UTC when unset).
 - App activity (devices active, programs watched, setup steps) arrives as one
-  mark per device per UTC day, so it can only be grouped by UTC day.
+  mark per device per day, dated by the app. Apps before 1.11.7 date it by UTC;
+  from 1.11.7 they date it in US Central time, the dashboard's own zone. Set
+  `DASHBOARD_USAGE_DAYS=local` once that version is out, so activity days line up
+  with installs and purchases (marks from older versions stay UTC dates).
 
 Take-home pay comes from Apple, not this service: `DASHBOARD_PROCEEDS_FILE` names a
 JSON file of Apple's purchase reports ({"rows": [{date, territory, purchases,
@@ -26,6 +29,8 @@ from zoneinfo import ZoneInfo
 from .countries import alpha2
 
 DEFAULT_TIMEZONE = 'UTC'
+# Which days the app's activity marks are dated by: 'utc' (apps before 1.11.7) or 'local'.
+DEFAULT_USAGE_DAYS = 'utc'
 RECENT_PURCHASES = 15
 # Apple's purchase reports keep filling in for about this many days after a day ends.
 LATE_REPORT_DAYS = 4
@@ -60,16 +65,18 @@ def local_zone():
 def summary(path, days, now=None):
     """Everything the page shows; ranged parts cover the last `days` days (0 = all).
 
-    Local-day data (installs, purchases) and UTC-day data (activity) each get
+    Local-day data (installs, purchases) and the app's activity days each get
     their own bounds over the same number of days, and every series says from
     which day it was recorded, so a series never looks empty before it began.
     """
     zone = local_zone()
     now = now or datetime.now(timezone.utc)
-    today, utc_today = now.astimezone(zone).date(), now.date()
+    usage_local = os.getenv('DASHBOARD_USAGE_DAYS', DEFAULT_USAGE_DAYS) == 'local'
+    usage_zone = zone if usage_local else timezone.utc
+    today, usage_today = now.astimezone(zone).date(), now.astimezone(usage_zone).date()
     db = connect(path)
     try:
-        installs = [{'id': r['id'], 'day': local_day(r['first_seen'], zone), 'utcDay': local_day(r['first_seen'], timezone.utc)}
+        installs = [{'id': r['id'], 'day': local_day(r['first_seen'], zone), 'usageDay': local_day(r['first_seen'], usage_zone)}
                     for r in db.execute('SELECT id, first_seen FROM installations')]
         purchases = [dict(r) for r in db.execute(
             '''SELECT purchased_at, price, currency, storefront, account_token, revoked_at FROM purchases
@@ -87,33 +94,34 @@ def summary(path, days, now=None):
              'purchases': min((p['day'] for p in purchases), default=None),
              'activity': min((date.fromisoformat(r['day']) for r in usage), default=None)}
     if days > 0:
-        start, utc_start = today - timedelta(days=days - 1), utc_today - timedelta(days=days - 1)
+        start, usage_start = today - timedelta(days=days - 1), usage_today - timedelta(days=days - 1)
     else:
         start = min([d for d in since.values() if d] + [today])
-        utc_start = min(start, utc_today)
+        usage_start = min(start, usage_today)
     return {
         'timezone': str(zone),
+        'usageDays': 'local' if usage_local else 'utc',
         # When the database file last changed: on a copy, when it was copied.
         'dataAsOf': datetime.fromtimestamp(os.path.getmtime(path), timezone.utc).isoformat(),
         'since': {k: v.isoformat() if v else None for k, v in since.items()},
-        'headline': headline(installs, paid, usage, today, utc_today),
+        'headline': headline(installs, paid, usage, today, usage_today),
         'daily': daily(installs, paid, start, today, since),
-        'activity': activity(usage, utc_start, utc_today, since['activity']),
-        'funnel': funnel(installs, paid, usage, utc_start, since['activity']),
-        'reasons': reasons(usage, utc_start),
+        'activity': activity(usage, usage_start, usage_today, since['activity']),
+        'funnel': funnel(installs, paid, usage, usage_start, since['activity']),
+        'reasons': reasons(usage, usage_start),
         'sales': sales(purchases, start),
         'countries': countries(installs, paid, contexts, start),
-        'versions': versions(usage, utc_start),
+        'versions': versions(usage, usage_start),
         'recent': recent(paid, usage, zone, start),
-        'takeHome': take_home(os.getenv('DASHBOARD_PROCEEDS_FILE'), paid, today, utc_today, utc_start),
-        'appStore': app_store(os.getenv('DASHBOARD_STORE_FILE'), utc_start),
-        'retention': retention(installs, usage, utc_start, utc_today, since['activity']),
-        'playback': playback(usage, utc_start),
-        'pro': pro(usage, utc_start),
-        'stability': stability(usage, systems, utc_start),
+        'takeHome': take_home(os.getenv('DASHBOARD_PROCEEDS_FILE'), paid, today, usage_today, usage_start),
+        'appStore': app_store(os.getenv('DASHBOARD_STORE_FILE'), usage_start),
+        'retention': retention(installs, usage, usage_start, usage_today, since['activity']),
+        'playback': playback(usage, usage_start),
+        'pro': pro(usage, usage_start),
+        'stability': stability(usage, systems, usage_start),
     }
 
-def app_store(path, utc_start):
+def app_store(path, usage_start):
     """Apple's App Store reports over the range: totals, and the App Store figures by
     where people came from and by device. Deletions and sessions count only people
     who share analytics with developers; `optInShare` says what share that is."""
@@ -124,7 +132,7 @@ def app_store(path, utc_start):
         stored, rows = {}, None
     if not rows:
         return {'available': False}
-    start = utc_start.isoformat()
+    start = usage_start.isoformat()
     totals = defaultdict(int)
     by = {'source': defaultdict(lambda: defaultdict(int)), 'device': defaultdict(lambda: defaultdict(int))}
     for r in rows:
@@ -146,7 +154,7 @@ def app_store(path, utc_start):
         'ratings': sorted(({'region': k, **v} for k, v in stored.get('ratings', {}).items()), key=lambda r: -r['count']),
     }
 
-def retention(installs, usage, utc_start, utc_today, since):
+def retention(installs, usage, usage_start, usage_today, since):
     """Of the installs first seen in the range, how many opened the app again 1, 7 and
     30 days later (only installs old enough to have had that day), and how soon
     they first watched something."""
@@ -158,11 +166,11 @@ def retention(installs, usage, utc_start, utc_today, since):
             active[r['installation']].add(r['day'])
         elif r['name'] == 'watched':
             watched[r['installation']].add(r['day'])
-    first = max(utc_start, since)
-    cohort = [(i['id'], i['utcDay']) for i in installs if first <= i['utcDay'] < utc_today]
+    first = max(usage_start, since)
+    cohort = [(i['id'], i['usageDay']) for i in installs if first <= i['usageDay'] < usage_today]
     days = []
     for n in RETENTION_DAYS:
-        eligible = [(i, d) for i, d in cohort if d + timedelta(days=n) < utc_today]
+        eligible = [(i, d) for i, d in cohort if d + timedelta(days=n) < usage_today]
         back = sum((d + timedelta(days=n)).isoformat() in active[i] for i, d in eligible)
         days.append({'day': n, 'installs': len(eligible), 'returned': back})
     soon = defaultdict(int)
@@ -182,11 +190,11 @@ def device_days(usage, start, name):
             seen[r['detail']].add((r['installation'], r['day']))
     return seen
 
-def playback(usage, utc_start):
+def playback(usage, usage_start):
     """Per player: device-days that played, hit No Signal or buffered, why, and how long
     channel changes took. Plus how long devices watched on the days they watched.
     Recorded from 1.11.4 on; `played` is the denominator for every share."""
-    start = utc_start.isoformat()
+    start = usage_start.isoformat()
     played, failed = device_days(usage, start, 'played'), device_days(usage, start, 'playerFailed')
     stalled, tuned = device_days(usage, start, 'playerStalled'), device_days(usage, start, 'tuneTime')
     def of(player, seen):
@@ -204,10 +212,10 @@ def playback(usage, utc_start):
     watch_days = set().union(*played.values()) if played else set()
     return {'players': players, 'watchDays': len(watch_days), 'watchTime': {t: len(reached.get(t, ())) for t in WATCH_TIMES}}
 
-def pro(usage, utc_start):
+def pro(usage, usage_start):
     """Devices that opened the Pro page, by where from, and the steps of buying it.
     Where-from and purchase steps are recorded from 1.11.4 on (earlier: 'unknown')."""
-    start = utc_start.isoformat()
+    start = usage_start.isoformat()
     entries, steps, rating = defaultdict(set), defaultdict(set), defaultdict(set)
     for r in usage:
         if r['day'] < start:
@@ -222,10 +230,10 @@ def pro(usage, utc_start):
             'steps': [(s, len(steps.get(s, ()))) for s in PURCHASE_STEPS],
             'rating': {k: len(rating.get(k, ())) for k in ('ratingRequested', 'rateTapped')}}
 
-def stability(usage, systems, utc_start):
+def stability(usage, systems, usage_start):
     """Devices with a crash or hang (MetricKit, iPhone and iPad) per build, and devices
     active in the range by system version (as each last reported it)."""
-    start = utc_start.isoformat()
+    start = usage_start.isoformat()
     builds = defaultdict(lambda: {'crashed': set(), 'hung': set()})
     platform_of = {}
     for r in usage:
@@ -243,7 +251,7 @@ def stability(usage, systems, utc_start):
                              key=lambda r: r['build'], reverse=True),
             'systems': sorted(counts.items(), key=lambda x: -x[1])}
 
-def take_home(path, paid, today, utc_today, utc_start):
+def take_home(path, paid, today, usage_today, usage_start):
     """What Apple pays out, in US dollars, per day in the report's own time zone (`dayZone`:
     Pacific for Apple's sales reports, UTC for older files).
 
@@ -307,7 +315,7 @@ def take_home(path, paid, today, utc_today, utc_start):
     for day in days:
         amount = reported.get(day, 0.0) + estimated.get(day, 0.0)
         running += amount
-        if day >= utc_start.isoformat():
+        if day >= usage_start.isoformat():
             series.append({'day': day, 'amount': round(amount, 2), 'estimated': day in estimated, 'total': round(running, 2)})
     def on(day):
         bought = [p for p in paid if p['day'] == day]
@@ -316,7 +324,7 @@ def take_home(path, paid, today, utc_today, utc_start):
     # day ends at 2 AM Central, so a UTC month would start (and a UTC day appear) early.
     zone_today = datetime.now(zone).date()
     month = zone_today.replace(day=1).isoformat()
-    chart_days = [(utc_start + timedelta(days=n)).isoformat() for n in range((zone_today - utc_start).days + 1)]
+    chart_days = [(usage_start + timedelta(days=n)).isoformat() for n in range((zone_today - usage_start).days + 1)]
     return {
         'available': True, 'through': through, 'estimatedPurchases': estimated_count,
         'unmatchedPurchases': unmatched, 'dayZone': zone_name,
@@ -330,14 +338,14 @@ def take_home(path, paid, today, utc_today, utc_start):
 def local_day(millis, zone):
     return datetime.fromtimestamp(millis / MILLIS, timezone.utc).astimezone(zone).date()
 
-def headline(installs, paid, usage, today, utc_today):
+def headline(installs, paid, usage, today, usage_today):
     """Today, yesterday and all time for each headline number."""
-    yesterday, utc_yesterday = today - timedelta(days=1), (utc_today - timedelta(days=1)).isoformat()
+    yesterday, usage_yesterday = today - timedelta(days=1), (usage_today - timedelta(days=1)).isoformat()
     def counted(days):
         return {'today': days.count(today), 'yesterday': days.count(yesterday), 'allTime': len(days)}
     def devices(name):
         on = lambda day: len({r['installation'] for r in usage if r['name'] == name and r['day'] == day})
-        return {'today': on(utc_today.isoformat()), 'yesterday': on(utc_yesterday),
+        return {'today': on(usage_today.isoformat()), 'yesterday': on(usage_yesterday),
                 'allTime': len({r['installation'] for r in usage if r['name'] == name})}
     return {'installs': counted([i['day'] for i in installs]), 'purchases': counted([p['day'] for p in paid]),
             'active': devices('active'), 'watched': devices('watched')}
@@ -357,7 +365,7 @@ def daily(installs, paid, start, today, since):
              'installsRecorded': recorded('installs', d), 'purchasesRecorded': recorded('purchases', d)}
             for d in days_between(start, today)]
 
-def activity(usage, start, utc_today, since):
+def activity(usage, start, usage_today, since):
     """Devices active by type, and devices that watched, per UTC day; days before
     activity was recorded say so."""
     seen = defaultdict(lambda: defaultdict(set))
@@ -365,19 +373,19 @@ def activity(usage, start, utc_today, since):
         if r['name'] in ('active', 'watched'):
             seen[r['day']][r['platform'] if r['name'] == 'active' else 'watched'].add(r['installation'])
     rows = []
-    for d in days_between(start, utc_today):
+    for d in days_between(start, usage_today):
         day = d.isoformat()
         rows.append({'day': day, **{k: len(seen[day][k]) for k in PLATFORMS + ('watched',)},
-                     'recorded': since is not None and d >= since, 'partial': d == utc_today})
+                     'recorded': since is not None and d >= since, 'partial': d == usage_today})
     return rows
 
-def funnel(installs, paid, usage, utc_start, since):
+def funnel(installs, paid, usage, usage_start, since):
     """How far installations first seen in the range (once activity was recorded) got.
     Admission uses the UTC day, the same clock as the activity it is compared with."""
     if since is None:
         return {'since': None, 'steps': []}
-    since = max(utc_start, since)
-    cohort = {i['id'] for i in installs if i['utcDay'] >= since}
+    since = max(usage_start, since)
+    cohort = {i['id'] for i in installs if i['usageDay'] >= since}
     reached = defaultdict(set)
     for r in usage:
         if r['installation'] in cohort and not (r['name'] == 'lineupReady' and r['detail'] == '0'):
