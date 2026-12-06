@@ -40,7 +40,7 @@ struct UsageLedgerTests {
 
 @Suite("Watch time tally")
 struct WatchTimeTallyTests {
-    @Test("Each threshold is reported once a day, and a new UTC day starts over")
+    @Test("Each threshold is reported once a day, and a new day starts over")
     func thresholdsOncePerDay() {
         var tally = WatchTimeTally()
         let morning = Date(timeIntervalSince1970: 1_800_000_000)
@@ -48,5 +48,26 @@ struct WatchTimeTallyTests {
         #expect(tally.add(55 * 60, at: morning) == [.quarterHour, .hour])
         #expect(tally.add(60 * 60, at: morning).isEmpty)
         #expect(tally.add(20 * 60, at: morning.addingTimeInterval(86_400)) == [.quarterHour])
+    }
+}
+
+@Suite("Usage days")
+struct UsageDayTests {
+    /// The dashboard counts installs by US Central days; usage marks must start
+    /// their day at that same midnight, not at UTC midnight (6 PM Central).
+    @Test("A day runs from midnight to midnight Central, in winter and summer")
+    func centralMidnight() throws {
+        let utc = TimeZone(identifier: "UTC")!
+        func at(_ y: Int, _ m: Int, _ d: Int, _ h: Int, _ min: Int) throws -> Date {
+            try #require(DateComponents(calendar: Calendar(identifier: .gregorian), timeZone: utc, year: y, month: m, day: d, hour: h, minute: min).date)
+        }
+        // Dec 5, 6:30 PM CST is after UTC midnight but still Dec 5 here.
+        #expect(UsageEvent(.active, on: try at(2026, 12, 6, 0, 30)).day == "2026-12-05")
+        // 11:59 PM and 12:01 AM CST fall on different days.
+        #expect(UsageEvent(.active, on: try at(2026, 12, 6, 5, 59)).day == "2026-12-05")
+        #expect(UsageEvent(.active, on: try at(2026, 12, 6, 6, 1)).day == "2026-12-06")
+        // Daylight saving: midnight CDT is 5 AM UTC.
+        #expect(UsageEvent(.active, on: try at(2026, 7, 4, 4, 59)).day == "2026-07-03")
+        #expect(UsageEvent(.active, on: try at(2026, 7, 4, 5, 1)).day == "2026-07-04")
     }
 }

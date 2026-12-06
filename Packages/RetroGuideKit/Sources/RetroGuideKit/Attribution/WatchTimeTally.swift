@@ -1,7 +1,7 @@
 import Foundation
 
 /// Today's playing time, for ``UsageEvent/Name/watchTime``: each threshold is
-/// reported the first time the day's total reaches it. A new UTC day starts at zero.
+/// reported the first time the day's total reaches it. A new day (``UsageEvent/dayTimeZone``) starts at zero.
 public struct WatchTimeTally: Codable, Equatable, Sendable {
     public private(set) var day: String
     public private(set) var seconds: Double

@@ -326,8 +326,13 @@ public struct UsageEvent: Codable, Hashable, Sendable {
 
     public let name: Name
     public let detail: String
-    /// The UTC calendar day, `yyyy-MM-dd`.
+    /// The calendar day in ``dayTimeZone``, `yyyy-MM-dd`.
     public let day: String
+
+    /// Days are counted in US Central time, the stats dashboard's own zone, so
+    /// every number there starts its day at the same midnight wherever the device is
+    /// (apps before 1.11.7 counted UTC days).
+    public static let dayTimeZone = TimeZone(identifier: "America/Chicago")!
 
     public init(_ name: Name, detail: String = UsageEvent.noDetail, on date: Date = .now) {
         self.name = name
@@ -344,7 +349,7 @@ public struct UsageEvent: Codable, Hashable, Sendable {
 
     static func day(of date: Date) -> String {
         var calendar = Calendar(identifier: .gregorian)
-        calendar.timeZone = TimeZone(identifier: "UTC")!
+        calendar.timeZone = dayTimeZone
         let parts = calendar.dateComponents([.year, .month, .day], from: date)
         return String(format: "%04d-%02d-%02d", parts.year ?? 0, parts.month ?? 0, parts.day ?? 0)
     }
