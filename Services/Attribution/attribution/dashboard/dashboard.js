@@ -104,35 +104,54 @@ function renderStatus(data) {
   status.textContent = stale
     ? `Data as of ${clock(asOf)}: not updating. Check the copy from the server.`
     : `Data as of ${clock(asOf)} · refreshes every minute`;
-  // When today's UTC day started, in the viewer's clock (it moves with daylight saving).
-  const now = new Date();
-  const midnight = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
-  const utcStart = midnight.toLocaleTimeString([], { hour: 'numeric', timeZone: data.timezone });
+  const starts = dayStarts(data);
+  document.querySelectorAll('[data-day]').forEach(span => { span.textContent = `day starts ${starts[span.dataset.day]}`; });
   document.getElementById('days-note').textContent =
-    `Installs and purchases count local days (${data.timezone}). App activity counts UTC days, which start at ${utcStart} local time` +
-    (data.since.activity ? `, and has been recorded since ${shortDay(data.since.activity)}.` : '.');
+    `Days don't all start at the same time. Installs and purchases: ${starts.local}. ` +
+    `App activity: ${starts.utc}, because the app counts world-clock (UTC) days` +
+    (data.since.activity ? ` (recorded since ${shortDay(data.since.activity)})` : '') + '. ' +
+    `Take-home: ${starts.pacific}, Apple's Pacific days, a day behind. ` +
+    `Apple's store numbers: ${starts.utc}, one to two days behind. Ratings: refreshed every 3 hours.`;
 }
 
-function tile(label, value, yesterday, allTime) {
+/** The time on the dashboard's clock when a day starts in each kind of day the page counts (moves with daylight saving). */
+function dayStarts(data) {
+  const startIn = zone => {
+    if (zone === data.timezone) return 'midnight';
+    const now = new Date();
+    const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: zone, hourCycle: 'h23',
+      year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' })
+      .formatToParts(now).map(p => [p.type, Number(p.value)]));
+    const wall = Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute);
+    const offset = wall - (now.getTime() - (now.getTime() % 60000));
+    const midnight = new Date(Date.UTC(parts.year, parts.month - 1, parts.day) - offset);
+    const time = midnight.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: data.timezone }).replace(':00', '');
+    return time === '12 AM' ? 'midnight' : time;
+  };
+  return { local: 'midnight', utc: startIn('UTC'), pacific: startIn('America/Los_Angeles') };
+}
+
+function tile(label, starts, value, yesterday, allTime) {
   const compare = el('div', { class: 'compare' },
     el('div', {}, el('span', {}, 'Yesterday'), el('b', {}, yesterday)),
     el('div', {}, el('span', {}, 'All time'), el('b', {}, allTime)));
-  return el('div', { class: 'tile' }, el('div', { class: 'label' }, label), el('div', { class: 'value' }, value), compare);
+  return el('div', { class: 'tile' }, el('div', { class: 'label' }, label), el('div', { class: 'starts' }, `Day starts ${starts}`),
+    el('div', { class: 'value' }, value), compare);
 }
 
 /** Dollars; "≈" marks a figure that includes sales Apple hasn't reported yet. */
 const usd = m => `${m.estimated ? '≈ ' : ''}${new Intl.NumberFormat(undefined, { style: 'currency', currency: 'USD' }).format(m.amount)}`;
 
-function renderTiles(h) {
-  const counted = (label, m) => tile(label, count(m.today), count(m.yesterday), count(m.allTime));
+function renderTiles(h, starts) {
+  const counted = (label, day, m) => tile(label, day, count(m.today), count(m.yesterday), count(m.allTime));
   const rate = key => percent(h.purchases[key], h.installs[key]);
   document.getElementById('tiles').replaceChildren(
-    counted('Installs', h.installs),
-    counted('Purchases', h.purchases),
+    counted('Installs', starts.local, h.installs),
+    counted('Purchases', starts.local, h.purchases),
     // Purchases that day over installs that day: not the share of new installs that bought.
-    tile('Purchases / installs', rate('today'), rate('yesterday'), rate('allTime')),
-    counted('Active devices', h.active),
-    counted('Watchers', h.watched),
+    tile('Purchases / installs', starts.local, rate('today'), rate('yesterday'), rate('allTime')),
+    counted('Active devices', starts.utc, h.active),
+    counted('Watchers', starts.utc, h.watched),
   );
 }
 
@@ -315,7 +334,8 @@ function renderTakeHome(t, days) {
     `After Apple's commission and taxes, in US dollars · Apple's sales reports through ${shortDay(t.through)}` +
     (t.estimatedPurchases ? ` · ≈ includes ${sales(t.estimatedPurchases)} Apple hasn't reported yet, estimated` : '') +
     (t.unmatchedPurchases ? ` · ${sales(t.unmatchedPurchases)} recorded here ${t.unmatchedPurchases === 1 ? 'isn’t' : 'aren’t'} in Apple's reports and ${t.unmatchedPurchases === 1 ? 'isn’t' : 'aren’t'} counted` : '');
-  const dayKind = t.dayZone === 'America/Los_Angeles' ? 'Pacific days' : 'UTC days';
+  const starts = dayStarts(latest);
+  const dayKind = `day starts ${t.dayZone === 'America/Los_Angeles' ? starts.pacific : starts.utc}`;
   document.getElementById('take-home-range').textContent =
     moneyChart === 'daily' ? `Take-home per day (${dayKind})` : `Running total (${dayKind})`;
   document.querySelectorAll('[data-money]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.money === moneyChart)));
@@ -487,7 +507,7 @@ function renderProAndStability(pro, s) {
   byId('pro-steps').replaceChildren(table([['Step'], ['Devices', true]],
     pro.steps.filter(([, n]) => n).map(([step, n]) => [PURCHASE_STEPS[step] ?? step, count(n)])));
   const asked = pro.rating;
-  byId('ratings-note').textContent = 'App Store star ratings now (all versions), and what the app did in the range (from 1.11.5)';
+  byId('ratings-note').textContent = 'App Store star ratings, all versions, refreshed every 3 hours · and what the app did in the range (from 1.11.5)';
   const store = latest?.appStore?.ratings ?? [];
   byId('ratings').replaceChildren(table([['Where'], ['Count', true], ['Average', true]], [
     ...store.map(r => [countryName({ country: r.region, region: r.region }), count(r.count), `${r.average.toFixed(1)} ★`]),
@@ -504,7 +524,7 @@ function renderProAndStability(pro, s) {
 function render(data) {
   latest = data;
   renderStatus(data);
-  renderTiles(data.headline);
+  renderTiles(data.headline, dayStarts(data));
   renderTakeHome(data.takeHome, data.takeHome.days ?? data.activity.map(r => r.day));
   const first = data.daily[0]?.day;
   document.getElementById('range-note').textContent =
