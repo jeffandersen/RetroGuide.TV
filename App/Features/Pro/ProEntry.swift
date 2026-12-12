@@ -1,6 +1,22 @@
 import RetroGuideKit
 import SwiftUI
 
+extension UsageEvent.ProEntry {
+    /// Lead with the feature the viewer tried to use. Settings shows the full list.
+    var featuredBenefit: ProBenefit? {
+        switch self {
+        case .favorites, .guide, .topShelf: .favorites
+        case .reminders: .reminders
+        case .widgets: .widgets
+        case .setup, .servers: .servers
+        case .channels: .customChannels
+        case .theme: .themes
+        case .schedule: .scheduling
+        case .settings, .other: nil
+        }
+    }
+}
+
 /// Where the Pro page was opened from, for ``UsageEvent/Name/proViewed``.
 private struct ProEntryKey: EnvironmentKey {
     static let defaultValue = UsageEvent.ProEntry.other

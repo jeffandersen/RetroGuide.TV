@@ -33,7 +33,7 @@ struct ParentalChannelsView: View {
                             }
                         } else {
                             ProLockedRow(title: String(localized: "Add another channel"),
-                                         systemImage: "plus", featuredBenefit: .customChannels)
+                                         systemImage: "plus")
                                 .proEntry(.channels)
                         }
                         if draft.channelCustomization.customChannels.isEmpty {

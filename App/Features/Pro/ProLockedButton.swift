@@ -7,6 +7,7 @@ struct ProLockedButton: View {
     let title: String
     let systemImage: String
     let entry: UsageEvent.ProEntry
+    var featuredBenefit: ProBenefit?
     @State private var showsUpgrade = false
 
     var body: some View {
@@ -16,6 +17,8 @@ struct ProLockedButton: View {
             SettingsRowLabel(title: title, systemImage: systemImage, value: ProLockedRow.badge, accessory: "lock.fill")
         }
         .buttonStyle(.retroRow)
-        .appSheet(isPresented: $showsUpgrade) { ProUpgradeSheet(entry: entry) }
+        .appSheet(isPresented: $showsUpgrade) {
+            ProUpgradeSheet(entry: entry, featuredBenefit: featuredBenefit)
+        }
     }
 }

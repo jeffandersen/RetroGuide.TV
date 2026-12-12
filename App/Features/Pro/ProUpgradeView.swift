@@ -17,7 +17,7 @@ struct ProUpgradeView: View {
 
     var body: some View {
         let pro = app.pro
-        let featured = pro.isPro ? nil : featuredBenefit
+        let featured = pro.isPro ? nil : (featuredBenefit ?? entry.featuredBenefit)
         SettingsPage(title: featured?.title ?? "RetroGuide Pro", wrapsTitleOnTouch: featured != nil) {
             if let featured {
                 Text(featured.detail)
@@ -90,7 +90,7 @@ struct ProUpgradeView: View {
             .buttonStyle(.retroText)
             .labelStyle(.titleOnly)
             #endif
-            .disabled(pro.purchaseState == .restoring)
+            .disabled(pro.purchaseState == .restoring || pro.purchaseState == .purchasing)
 
             if let status = statusMessage(pro) {
                 Text(status)

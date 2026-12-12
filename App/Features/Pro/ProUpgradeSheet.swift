@@ -5,11 +5,12 @@ import SwiftUI
 /// (a sheet has no navigation bar of its own to carry them).
 struct ProUpgradeSheet: View {
     let entry: UsageEvent.ProEntry
+    var featuredBenefit: ProBenefit?
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         NavigationStack {
-            ProUpgradeView().proEntry(entry)
+            ProUpgradeView(featuredBenefit: featuredBenefit).proEntry(entry)
                 .toolbar {
                     ToolbarItem(placement: .confirmationAction) {
                         Button("Done") { dismiss() }
