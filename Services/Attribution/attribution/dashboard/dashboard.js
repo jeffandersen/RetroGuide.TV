@@ -178,14 +178,19 @@ function barChart(container, rows, series, describe, recordedKey = 'recorded', f
   const plotW = width - CHART.left - CHART.right;
   const plotH = height - CHART.top - CHART.bottom;
   const totals = rows.map(r => series.reduce((sum, s) => sum + (r[s.key] || 0), 0));
-  const max = niceMax(Math.max(1, ...totals));
+  const min = Math.min(0, ...totals);
+  const tick = niceMax(Math.max(1, ...totals, -min)) / CHART.ticks;
+  const topTick = min < 0 ? Math.max(1, Math.ceil(Math.max(0, ...totals) / tick)) : CHART.ticks;
+  const bottomTick = Math.floor(min / tick);
+  const scale = plotH / ((topTick - bottomTick) * tick);
+  const zero = CHART.top + topTick * tick * scale;
   const svg = svgEl('svg', { viewBox: `0 0 ${width} ${height}`, role: 'img' });
   const slot = plotW / Math.max(rows.length, 1);
   const barW = Math.max(1, slot - CHART.gap);
 
-  for (let i = 0; i <= CHART.ticks; i++) {
-    const value = (max / CHART.ticks) * i;
-    const y = CHART.top + plotH - (value / max) * plotH;
+  for (let i = bottomTick; i <= topTick; i++) {
+    const value = tick * i;
+    const y = zero - value * scale;
     svg.append(svgEl('line', { x1: CHART.left, x2: width - CHART.right, y1: y, y2: y, class: i ? 'gridline' : 'baseline' }));
     const label = svgEl('text', { x: CHART.left - 6, y: y + 4, 'text-anchor': 'end' });
     label.textContent = format(value);
@@ -194,11 +199,15 @@ function barChart(container, rows, series, describe, recordedKey = 'recorded', f
   const labelEvery = Math.ceil(rows.length / Math.max(1, Math.floor(plotW / CHART.labelSpacing)));
   rows.forEach((row, i) => {
     const x = CHART.left + i * slot + CHART.gap / 2;
-    let y = CHART.top + plotH;
+    let y = zero;
     const visible = series.filter(s => row[s.key] > 0);
     const group = svgEl('g', row.partial ? { class: 'partial' } : {});
+    // A refund can put the net proceeds for a day below zero.
+    if (totals[i] < 0) {
+      group.append(svgEl('rect', { x, y: zero, width: barW, height: -totals[i] * scale, fill: 'var(--bad)' }));
+    }
     visible.forEach((s, j) => {
-      const h = (row[s.key] / max) * plotH;
+      const h = row[s.key] * scale;
       // Stacked segments are separated by a thin surface gap.
       const segment = Math.max(0, h - (j > 0 ? CHART.gap : 0));
       y -= h;
@@ -304,7 +313,7 @@ function lineChart(container, rows, describe) {
 
 const MONEY_KEY = 'retroguide-stats-money-chart';
 let moneyChart = (() => { try { return localStorage.getItem(MONEY_KEY) || 'total'; } catch { return 'total'; } })();
-const dollars = v => `$${count(Math.round(v))}`;
+const dollars = v => `${v < 0 ? '−' : ''}$${count(Math.round(Math.abs(v)))}`;
 
 /** The money card: the all-time take-home, big, with today, yesterday, this month and the
  *  range beside it; the chart shows the range as a running total or per day. */
@@ -426,12 +435,12 @@ const PURCHASE_STEPS = {
   failed: 'Failed', unverified: 'Paid, not verified',
 };
 
-/** Bars where each step's share is of the step before it. */
-function steps(container, rows) {
+/** Each share uses the preceding step unless the rows are independent totals. */
+function steps(container, rows, showShares = true) {
   container.replaceChildren(...rows.map((step, i) => {
     const base = rows[0].count || 0;
     const share = base ? (100 * step.count) / base : 0;
-    const note = i ? percent(step.count, rows[i - 1].count) : '';
+    const note = showShares && i ? percent(step.count, rows[i - 1].count) : '';
     return el('div', { class: 'row' }, el('div', {}, step.label),
       el('div', { class: 'track' }, el('div', { class: 'bar', style: `width:${Math.max(share, 0.5)}%` })),
       el('div', { class: 'num' }, `${count(step.count)} `, el('small', {}, note)));
@@ -447,13 +456,16 @@ function renderStore(a) {
     return;
   }
   const t = a.totals;
-  byId('store-note').textContent = `Apple's reports through ${shortDay(a.through)} · devices per day, added up · each step's share of the one before`;
+  const breakdown = a.hasDownloadSources
+    ? ` · ${count(t.pageDownloads)} from the product page, ${count(t.listDownloads)} directly from lists, ${count(t.downloads - t.pageDownloads - t.listDownloads)} elsewhere`
+    : '';
+  byId('store-note').textContent = `Apple's reports through ${shortDay(a.through)} · first-time downloads${breakdown}`;
   steps(byId('store-funnel'), [
-    { label: 'Saw the app', count: t.impressions }, { label: 'Opened its page', count: t.pageViews },
-    { label: 'Downloaded', count: t.downloads }]);
+    { label: 'Impressions', count: t.impressions }, { label: 'Page views', count: t.pageViews },
+    { label: 'First downloads', count: t.downloads }], false);
   const split = (rows, names, key) => rows.map(r => [names[r[key]] ?? r[key], count(r.impressions), count(r.pageViews),
-    count(r.downloads), percent(r.downloads, r.pageViews)]);
-  const heads = label => [[label], ['Saw', true], ['Page', true], ['Downloads', true], ['Page → download', true]];
+    count(r.downloads), a.hasDownloadSources ? percent(r.pageDownloads, r.pageViews) : NOT_REPORTED]);
+  const heads = label => [[label], ['Impr.', true], ['Views', true], ['Downloads', true], ['Page rate', true]];
   byId('store-sources').replaceChildren(table(heads('Source'), split(a.bySource, SOURCES, 'source')));
   byId('store-devices').replaceChildren(table(heads('Device'), split(a.byDevice, DEVICES, 'device')));
   const share = a.optInShare == null ? 'an unknown share' : `about ${Math.round(100 * a.optInShare)}%`;

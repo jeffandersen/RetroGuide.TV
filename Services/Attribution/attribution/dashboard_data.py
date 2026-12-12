@@ -34,9 +34,6 @@ DEFAULT_USAGE_DAYS = 'utc'
 RECENT_PURCHASES = 15
 # Apple's purchase reports keep filling in for about this many days after a day ends.
 LATE_REPORT_DAYS = 4
-# A country's per-sale payout counts as exact when its last few sales paid the same.
-EXACT_SALES = 3
-CENT = 0.005
 MILLIS = 1000
 PLATFORMS = ('iPhone', 'iPad', 'AppleTV', 'Mac')
 WHY = ('playbackFailed', 'setupProblem', 'setupFailed', 'libraryFailed')
@@ -49,7 +46,8 @@ PLAYERS = ('retroguide', 'apple')
 TUNE_TIMES = ('0-1s', '1-3s', '3-10s', '10s+')
 WATCH_TIMES = ('15m', '1h', '3h', '6h')
 PURCHASE_STEPS = ('started', 'completed', 'pending', 'cancelled', 'failed', 'unverified')
-STORE_METRICS = ('impressions', 'pageViews', 'downloads', 'redownloads', 'deletions', 'sessions', 'sessionSeconds',
+STORE_DISCOVERY = ('impressions', 'pageViews', 'downloads', 'pageDownloads', 'listDownloads')
+STORE_METRICS = STORE_DISCOVERY + ('redownloads', 'deletions', 'sessions', 'sessionSeconds',
                  'downloadingUsers', 'optedIn')
 SYSTEM_NAMES = {'iPhone': 'iOS', 'iPad': 'iPadOS', 'AppleTV': 'tvOS', 'Mac': 'iOS on Mac'}
 
@@ -114,7 +112,7 @@ def summary(path, days, now=None):
         'versions': versions(usage, usage_start),
         'recent': recent(paid, usage, zone, start),
         'takeHome': take_home(os.getenv('DASHBOARD_PROCEEDS_FILE'), paid, today, usage_today, usage_start),
-        'appStore': app_store(os.getenv('DASHBOARD_STORE_FILE'), usage_start),
+        'appStore': app_store(os.getenv('DASHBOARD_STORE_FILE'), usage_start if days else None),
         'retention': retention(installs, usage, usage_start, usage_today, since['activity']),
         'playback': playback(usage, usage_start),
         'pro': pro(usage, usage_start),
@@ -132,21 +130,23 @@ def app_store(path, usage_start):
         stored, rows = {}, None
     if not rows:
         return {'available': False}
-    start = usage_start.isoformat()
+    # Store reports can predate the first installation registered by the app.
+    start = usage_start.isoformat() if usage_start else min(r['date'] for r in rows)
     totals = defaultdict(int)
     by = {'source': defaultdict(lambda: defaultdict(int)), 'device': defaultdict(lambda: defaultdict(int))}
     for r in rows:
         if r['date'] < start:
             continue
         totals[r['metric']] += r['count']
-        if r['metric'] in ('impressions', 'pageViews', 'downloads'):
+        if r['metric'] in STORE_DISCOVERY:
             by['source'][r['source']][r['metric']] += r['count']
             by['device'][r['device']][r['metric']] += r['count']
     def split(kind):
-        return sorted(({kind: k, **{m: v[m] for m in ('impressions', 'pageViews', 'downloads')}} for k, v in by[kind].items()),
+        return sorted(({kind: k, **{m: v[m] for m in STORE_DISCOVERY}} for k, v in by[kind].items()),
                       key=lambda r: (-r['downloads'], -r['pageViews']))
     return {
         'available': True, 'through': max(r['date'] for r in rows),
+        'hasDownloadSources': any(r['metric'] in ('pageDownloads', 'listDownloads') for r in rows),
         'totals': {m: totals[m] for m in STORE_METRICS},
         'optInShare': totals['optedIn'] / totals['downloadingUsers'] if totals['downloadingUsers'] else None,
         'bySource': split('source'), 'byDevice': split('device'),
@@ -261,8 +261,8 @@ def take_home(path, paid, today, usage_today, usage_start):
     paid, or from the average sale where there's none yet.
 
     Today and yesterday follow the local days of the purchase counts beside them:
-    each of those purchases is valued at what Apple paid per sale in its country,
-    exactly where that has always been the same amount (a US sale: $7.00).
+    use the matching report day's proceeds where available. Local-day amounts
+    without a matching report are estimates even when past payouts were stable.
     """
     try:
         report = json.loads(Path(path).read_text()) if path else {}
@@ -276,11 +276,17 @@ def take_home(path, paid, today, usage_today, usage_start):
     reported, reported_count = defaultdict(float), defaultdict(int)
     # Per sale, newest first, for each country: prices change, so the latest counts.
     per_sale = defaultdict(list)
+    daily_rates, sale_days = {}, set()
     for row in sorted(rows, key=lambda r: r['date'], reverse=True):
         reported[row['date']] += row['proceedsUSD']
-        reported_count[row['date']] += row['purchases']
-        if row['purchases']:
-            per_sale[row['territory']].append(row['proceedsUSD'] / row['purchases'])
+        refunds = row.get('refunds', max(0, -row['purchases']))
+        reported_count[row['date']] += row['purchases'] + refunds
+        if row['purchases'] + refunds > 0:
+            sale_days.add((row['date'], row['territory']))
+        if row['purchases'] > 0 and not refunds:
+            amount = row['proceedsUSD'] / row['purchases']
+            daily_rates[row['date'], row['territory']] = amount
+            per_sale[row['territory']].append(amount)
     final = report.get('through')
     through = final or max(reported)
     latest = [amounts[0] for amounts in per_sale.values()]
@@ -288,10 +294,6 @@ def take_home(path, paid, today, usage_today, usage_start):
     def estimate(purchase):
         amounts = per_sale.get(alpha2(purchase['storefront']) or '')
         return amounts[0] if amounts else fallback
-    def exact(purchase):
-        # The same amount for this country's recent sales: no taxes or rates moving it.
-        recent = per_sale.get(alpha2(purchase['storefront']) or '', [])[:EXACT_SALES]
-        return len(recent) == EXACT_SALES and max(recent) - min(recent) < CENT
     seen = defaultdict(list)
     for p in paid:
         seen[local_day(p['purchased_at'], zone).isoformat()].append(p)
@@ -318,8 +320,18 @@ def take_home(path, paid, today, usage_today, usage_start):
         if day >= usage_start.isoformat():
             series.append({'day': day, 'amount': round(amount, 2), 'estimated': day in estimated, 'total': round(running, 2)})
     def on(day):
-        bought = [p for p in paid if p['day'] == day]
-        return {'amount': round(sum(estimate(p) for p in bought), 2), 'estimated': not all(exact(p) for p in bought)}
+        amount = 0.0
+        approximate = False
+        for p in paid:
+            if p['day'] != day:
+                continue
+            key = local_day(p['purchased_at'], zone).isoformat(), alpha2(p['storefront'])
+            if key not in daily_rates:
+                if key[0] < estimate_from and key not in sale_days:
+                    continue
+                approximate = True
+            amount += daily_rates.get(key, estimate(p))
+        return {'amount': round(amount, 2), 'estimated': approximate}
     # The month and the chart's days follow the money's own days, not UTC's: a Pacific
     # day ends at 2 AM Central, so a UTC month would start (and a UTC day appear) early.
     zone_today = datetime.now(zone).date()
