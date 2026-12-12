@@ -20,6 +20,7 @@ struct ServerSetupStepsView: View {
                 PlexLinkStepView(
                     code: code,
                     signIn: model.plexSignIn,
+                    switchingAccounts: model.switchingPlexAccounts,
                     onSwitchSignIn: model.switchPlexSignIn,
                     onSignInOpened: model.plexSignInOpened,
                     onSignInClosed: model.plexSignInClosed,
@@ -30,6 +31,7 @@ struct ServerSetupStepsView: View {
                     servers: servers,
                     accountHasServers: accountHasServers,
                     onChoose: model.choose,
+                    onSearchAgain: model.beginPlex,
                     onAnotherAccount: model.useAnotherPlexAccount,
                     onJellyfin: model.beginJellyfin,
                     onCancel: onCancel

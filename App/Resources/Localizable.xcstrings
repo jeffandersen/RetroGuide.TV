@@ -11844,6 +11844,154 @@
         }
       }
     },
+    "Accept any pending Plex invitation in your email, then search again." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acepta la invitación de Plex que tengas pendiente en tu correo y vuelve a buscar."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aceite o convite pendente do Plex no seu e-mail e busque novamente."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si vous avez reçu une invitation Plex par e-mail, acceptez-la et relancez la recherche."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se hai un invito Plex in sospeso, accettalo tramite email e ripeti la ricerca."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nimm eine ausstehende Plex-Einladung in deinen E-Mails an und suche dann erneut."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accepteer een openstaande Plex-uitnodiging in je e-mail en zoek opnieuw."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Godkänn en eventuell Plex-inbjudan i din e-post och sök igen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeśli masz oczekujące zaproszenie Plex, zaakceptuj je w wiadomości e-mail i wyszukaj ponownie."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pokud máte v e-mailu nevyřízenou pozvánku Plex, přijměte ji a zopakujte hledání."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Если вам пришло приглашение Plex по электронной почте, примите его и повторите поиск."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plexの招待メールが届いている場合は、招待を承認してからもう一度検索してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이메일로 받은 Plex 초대가 있다면 수락한 후 다시 검색하세요."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如果有待接受的 Plex 邀请，请在电子邮件中接受邀请，然后重新搜索。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如果有待接受的 Plex 邀請，請在電子郵件中接受邀請，然後重新搜尋。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अगर ईमेल में Plex का कोई आमंत्रण बाकी है, तो उसे स्वीकार करें और फिर से खोजें।"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ইমেইলে Plex-এর কোনো আমন্ত্রণ থাকলে তা গ্রহণ করে আবার খুঁজুন।"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ईमेलमध्ये Plex चे आमंत्रण प्रलंबित असल्यास ते स्वीकारा आणि पुन्हा शोधा."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "மின்னஞ்சலில் Plex அழைப்பு நிலுவையில் இருந்தால், அதை ஏற்றுவிட்டு மீண்டும் தேடுங்கள்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "మీ ఈమెయిల్‌లో Plex ఆహ్వానం పెండింగ్‌లో ఉంటే, దాన్ని ఆమోదించి మళ్లీ వెతకండి."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "તમારા ઈમેલમાં Plex નું આમંત્રણ બાકી હોય તો તેને સ્વીકારો અને ફરી શોધો."
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ನಿಮ್ಮ ಇಮೇಲ್‌ನಲ್ಲಿ Plex ಆಹ್ವಾನ ಬಾಕಿ ಇದ್ದರೆ, ಅದನ್ನು ಸ್ವೀಕರಿಸಿ ಮತ್ತೆ ಹುಡುಕಿ."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ഇമെയിലിൽ സ്വീകരിക്കാത്ത Plex ക്ഷണമുണ്ടെങ്കിൽ അത് സ്വീകരിച്ച ശേഷം വീണ്ടും തിരയുക."
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਜੇਕਰ ਤੁਹਾਡੀ ਈਮੇਲ ਵਿੱਚ Plex ਦਾ ਸੱਦਾ ਬਕਾਇਆ ਹੈ, ਤਾਂ ਇਸ ਨੂੰ ਸਵੀਕਾਰ ਕਰੋ ਅਤੇ ਦੁਬਾਰਾ ਖੋਜੋ।"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଆପଣଙ୍କ ଇମେଲ୍‌ରେ Plex ନିମନ୍ତ୍ରଣ ବାକି ଥିଲେ, ଏହାକୁ ଗ୍ରହଣ କରି ପୁଣି ଖୋଜନ୍ତୁ।"
+          }
+        }
+      }
+    },
     "Add a server" : {
       "localizations" : {
         "es" : {
@@ -51455,6 +51603,154 @@
         }
       }
     },
+    "No Plex servers found" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se encontraron servidores Plex"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum servidor Plex encontrado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun serveur Plex trouvé"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessun server Plex trovato"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Plex-Server gefunden"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen Plex-servers gevonden"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inga Plex-servrar hittades"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie znaleziono serwerów Plex"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenalezen žádný server Plex"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Серверы Plex не найдены"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plexサーバが見つかりません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex 서버를 찾을 수 없습니다"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未找到 Plex 服务器"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "找不到 Plex 伺服器"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कोई Plex सर्वर नहीं मिला"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "কোনো Plex সার্ভার পাওয়া যায়নি"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कोणताही Plex सर्व्हर सापडला नाही"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex சேவையகங்கள் எதுவும் கிடைக்கவில்லை"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex సర్వర్‌లు కనుగొనబడలేదు"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "કોઈ Plex સર્વર મળ્યું નથી"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಯಾವುದೇ Plex ಸರ್ವರ್ ಕಂಡುಬಂದಿಲ್ಲ"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex സെർവറുകളൊന്നും കണ്ടെത്തിയില്ല"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਕੋਈ Plex ਸਰਵਰ ਨਹੀਂ ਮਿਲਿਆ"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "କୌଣସି Plex ସର୍ଭର ମିଳିଲା ନାହିଁ"
+          }
+        }
+      }
+    },
     "No RetroGuide Pro purchase was found for this Apple Account." : {
       "localizations" : {
         "es" : {
@@ -88535,154 +88831,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ଏହି ସେଟିଂସ୍ ସୁରକ୍ଷିତ ଭାବେ ସିଙ୍କ ହୋଇପାରିଲା ନାହିଁ। ଆପଣଙ୍କ ଅନ୍ୟ ଡିଭାଇସରେ RetroGuide.TV ଅପଡେଟ୍ କରନ୍ତୁ, ତା'ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ। ଆପଣଙ୍କ ସ୍ଥାନୀୟ ସେଟଅପ୍ ବଦଳିନାହିଁ।"
-          }
-        }
-      }
-    },
-    "This Plex account has no servers yet: none of its own and none shared with it. RetroGuide.TV plays the movies and shows on a Plex or Jellyfin server, either your own or one a friend has shared with you. If a server was shared with a different Plex account, sign in with that one." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Esta cuenta de Plex aún no tiene servidores: ni propios ni compartidos con ella. RetroGuide.TV reproduce las películas y series de un servidor Plex o Jellyfin, ya sea tuyo o uno que un amigo haya compartido contigo. Si el servidor se compartió con otra cuenta de Plex, inicia sesión con esa."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Esta conta Plex ainda não tem servidores: nem próprios, nem compartilhados com ela. O RetroGuide.TV reproduz os filmes e séries de um servidor Plex ou Jellyfin, seja seu ou um que um amigo compartilhou com você. Se um servidor foi compartilhado com outra conta Plex, entre com essa conta."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ce compte Plex n'a encore aucun serveur : ni le sien, ni un serveur partagé avec lui. RetroGuide.TV lit les films et séries d'un serveur Plex ou Jellyfin, le vôtre ou celui qu'un ami a partagé avec vous. Si un serveur a été partagé avec un autre compte Plex, connectez-vous avec celui-ci."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Questo account Plex non ha ancora server: né propri né condivisi con lui. RetroGuide.TV riproduce film e serie da un server Plex o Jellyfin, il tuo o uno che un amico ha condiviso con te. Se un server è stato condiviso con un altro account Plex, accedi con quello."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dieser Plex-Account hat noch keine Server: weder eigene noch mit ihm geteilte. RetroGuide.TV spielt die Filme und Serien von einem Plex- oder Jellyfin-Server ab, entweder deinem eigenen oder einem, den ein Freund mit dir teilt. Wenn ein Server mit einem anderen Plex-Account geteilt wurde, melde dich mit diesem an."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dit Plex-account heeft nog geen servers: geen eigen servers en geen gedeelde. RetroGuide.TV speelt de films en series af van een Plex- of Jellyfin-server, van jezelf of een die een vriend met je heeft gedeeld. Als een server met een ander Plex-account is gedeeld, log dan met dat account in."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Det här Plex-kontot har inga servrar än: inga egna och inga som delats med det. RetroGuide.TV spelar upp filmerna och serierna på en Plex- eller Jellyfin-server, antingen din egen eller en som en vän har delat med dig. Om en server delades med ett annat Plex-konto loggar du in med det kontot."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "To konto Plex nie ma jeszcze serwerów: ani własnych, ani udostępnionych. RetroGuide.TV odtwarza filmy i seriale z serwera Plex lub Jellyfin – twojego własnego albo udostępnionego ci przez znajomego. Jeśli serwer udostępniono innemu kontu Plex, zaloguj się na nie."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tento účet Plex zatím nemá žádné servery: vlastní ani sdílené. RetroGuide.TV přehrává filmy a pořady ze serveru Plex nebo Jellyfin, vlastního nebo takového, který s tebou sdílí kamarád. Pokud byl server sdílen s jiným účtem Plex, přihlas se tím."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "У этой учётной записи Plex пока нет серверов — ни собственных, ни открытых для неё. RetroGuide.TV воспроизводит фильмы и сериалы с сервера Plex или Jellyfin — вашего собственного или того, к которому вам открыл доступ друг. Если доступ к серверу открыт другой учётной записи Plex, войдите с ней."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "このPlexアカウントにはまだサーバがありません（所有しているサーバも、共有されたサーバもありません）。RetroGuide.TVは、PlexまたはJellyfinサーバ（ご自身のもの、または友人が共有したもの）にある映画や番組を再生します。別のPlexアカウントにサーバが共有されている場合は、そのアカウントでサインインしてください。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "이 Plex 계정에는 아직 서버가 없습니다. 소유한 서버도, 공유받은 서버도 없습니다. RetroGuide.TV는 본인 소유이거나 친구가 공유한 Plex 또는 Jellyfin 서버의 영화와 프로그램을 재생합니다. 다른 Plex 계정으로 서버를 공유받았다면 그 계정으로 로그인하십시오."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "此 Plex 账户还没有服务器：既没有自己的，也没有别人共享的。RetroGuide.TV 播放的是 Plex 或 Jellyfin 服务器上的电影和剧集，可以是你自己的服务器，也可以是朋友共享给你的服务器。如果服务器是共享给另一个 Plex 账户的，请使用那个账户登录。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "此 Plex 帳號還沒有伺服器：既沒有自己的，也沒有別人分享的。RetroGuide.TV 播放的是 Plex 或 Jellyfin 伺服器上的電影和影集，可以是你自己的伺服器，也可以是朋友分享給你的伺服器。如果伺服器是分享給另一個 Plex 帳號，請使用那個帳號登入。"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "इस Plex अकाउंट में अभी कोई सर्वर नहीं है: न इसका अपना, न इसके साथ शेयर किया गया। RetroGuide.TV, Plex या Jellyfin सर्वर पर मौजूद फ़िल्में और शो चलाता है — चाहे सर्वर आपका अपना हो या किसी दोस्त ने आपके साथ शेयर किया हो। अगर सर्वर किसी दूसरे Plex अकाउंट के साथ शेयर किया गया था, तो उससे साइन इन करें।"
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "এই Plex অ্যাকাউন্টে এখনো কোনো সার্ভার নেই: নিজের কোনোটি নেই, শেয়ার করাও কোনোটি নেই। RetroGuide.TV একটি Plex বা Jellyfin সার্ভারের সিনেমা ও শো চালায় — আপনার নিজের, বা কোনো বন্ধুর শেয়ার করা। সার্ভারটি অন্য কোনো Plex অ্যাকাউন্টের সাথে শেয়ার করা হলে, সেই অ্যাকাউন্ট দিয়ে সাইন ইন করুন।"
-          }
-        },
-        "mr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "या Plex खात्यावर अद्याप कोणताही सर्व्हर नाही: स्वतःचा नाही आणि शेअर केलेलाही नाही. RetroGuide.TV, Plex किंवा Jellyfin सर्व्हरवरील चित्रपट आणि शो प्ले करते, तो तुमचा स्वतःचा असो किंवा मित्राने तुमच्यासोबत शेअर केलेला. सर्व्हर दुसऱ्या Plex खात्यासोबत शेअर केला असल्यास, त्या खात्याने साइन इन करा."
-          }
-        },
-        "ta" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "இந்த Plex கணக்கில் இன்னும் சர்வர்கள் இல்லை: சொந்தமாகவும் இல்லை, பகிரப்பட்டதும் இல்லை. RetroGuide.TV, Plex அல்லது Jellyfin சர்வரில் உள்ள படங்களையும் நிகழ்ச்சிகளையும் இயக்கும்; அது உங்களுடையதாகவோ நண்பர் உங்களுடன் பகிர்ந்ததாகவோ இருக்கலாம். வேறொரு Plex கணக்குடன் சர்வர் பகிரப்பட்டிருந்தால், அந்தக் கணக்குடன் உள்நுழையவும்."
-          }
-        },
-        "te" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ఈ Plex ఖాతాకు ఇంకా సర్వర్‌లు లేవు: సొంతవి గానీ, దానితో షేర్ చేసినవి గానీ లేవు. RetroGuide.TV Plex లేదా Jellyfin సర్వర్‌లోని సినిమాలు, షోలను ప్లే చేస్తుంది, అది మీ సొంతమైనా లేదా స్నేహితులు మీతో షేర్ చేసినదైనా. వేరే Plex ఖాతాతో సర్వర్ షేర్ అయి ఉంటే, ఆ ఖాతాతో సైన్ ఇన్ చేయండి."
-          }
-        },
-        "gu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "આ Plex એકાઉન્ટમાં હજુ કોઈ સર્વર નથી: ન તો તેનું પોતાનું, ન તો તેની સાથે શેર કરેલું. RetroGuide.TV Plex કે Jellyfin સર્વર પરની ફિલ્મો અને શો ચલાવે છે, તમારું પોતાનું સર્વર કે કોઈ મિત્રએ તમારી સાથે શેર કરેલું. જો કોઈ સર્વર બીજા Plex એકાઉન્ટ સાથે શેર કરાયું હોય, તો તેનાથી સાઇન ઇન કરો."
-          }
-        },
-        "kn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ಈ Plex ಖಾತೆಯಲ್ಲಿ ಇನ್ನೂ ಯಾವುದೇ ಸರ್ವರ್‌ಗಳಿಲ್ಲ: ತನ್ನದೂ ಇಲ್ಲ, ಹಂಚಿಕೊಂಡದ್ದೂ ಇಲ್ಲ. RetroGuide.TV, Plex ಅಥವಾ Jellyfin ಸರ್ವರ್‌ನಲ್ಲಿರುವ ಸಿನಿಮಾಗಳು ಮತ್ತು ಶೋಗಳನ್ನು ಪ್ಲೇ ಮಾಡುತ್ತದೆ; ಆ ಸರ್ವರ್ ನಿಮ್ಮದೇ ಆಗಿರಬಹುದು ಅಥವಾ ಸ್ನೇಹಿತರು ನಿಮ್ಮೊಂದಿಗೆ ಹಂಚಿಕೊಂಡದ್ದಾಗಿರಬಹುದು. ಸರ್ವರ್ ಅನ್ನು ಬೇರೆ Plex ಖಾತೆಯೊಂದಿಗೆ ಹಂಚಿಕೊಂಡಿದ್ದರೆ, ಆ ಖಾತೆಯಿಂದ ಸೈನ್ ಇನ್ ಮಾಡಿ."
-          }
-        },
-        "ml" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ഈ Plex അക്കൗണ്ടിന് ഇതുവരെ സെർവറുകളൊന്നുമില്ല: സ്വന്തമായുള്ളതോ പങ്കിട്ടുകിട്ടിയതോ ഇല്ല. RetroGuide.TV ഒരു Plex അല്ലെങ്കിൽ Jellyfin സെർവറിലെ സിനിമകളും ഷോകളും പ്ലേ ചെയ്യുന്നു, നിങ്ങളുടേതോ ഒരു സുഹൃത്ത് നിങ്ങളുമായി പങ്കിട്ടതോ. മറ്റൊരു Plex അക്കൗണ്ടുമായാണ് സെർവർ പങ്കിട്ടതെങ്കിൽ, ആ അക്കൗണ്ട് ഉപയോഗിച്ച് സൈൻ ഇൻ ചെയ്യുക."
-          }
-        },
-        "pa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ਇਸ Plex ਖਾਤੇ ਵਿੱਚ ਅਜੇ ਕੋਈ ਸਰਵਰ ਨਹੀਂ ਹੈ: ਨਾ ਆਪਣਾ, ਨਾ ਇਸ ਨਾਲ ਸਾਂਝਾ ਕੀਤਾ। RetroGuide.TV ਕਿਸੇ Plex ਜਾਂ Jellyfin ਸਰਵਰ 'ਤੇ ਮੌਜੂਦ ਫ਼ਿਲਮਾਂ ਅਤੇ ਸ਼ੋਅ ਚਲਾਉਂਦਾ ਹੈ, ਚਾਹੇ ਉਹ ਤੁਹਾਡਾ ਆਪਣਾ ਹੋਵੇ ਜਾਂ ਕਿਸੇ ਦੋਸਤ ਨੇ ਤੁਹਾਡੇ ਨਾਲ ਸਾਂਝਾ ਕੀਤਾ ਹੋਵੇ। ਜੇ ਸਰਵਰ ਕਿਸੇ ਹੋਰ Plex ਖਾਤੇ ਨਾਲ ਸਾਂਝਾ ਕੀਤਾ ਗਿਆ ਸੀ, ਤਾਂ ਉਸ ਖਾਤੇ ਨਾਲ ਸਾਈਨ ਇਨ ਕਰੋ।"
-          }
-        },
-        "or" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ଏହି Plex ଆକାଉଣ୍ଟରେ ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ସର୍ଭର ନାହିଁ: ନିଜର ବି ନାହିଁ, ସେୟାର୍ ହୋଇଥିବା ବି ନାହିଁ। RetroGuide.TV ଏକ Plex ବା Jellyfin ସର୍ଭରରେ ଥିବା ସିନେମା ଓ ଶୋ ଚଲାଏ, ଆପଣଙ୍କ ନିଜର ବା ଜଣେ ବନ୍ଧୁ ଆପଣଙ୍କ ସହ ସେୟାର୍ କରିଥିବା। ଯଦି ଏକ ଭିନ୍ନ Plex ଆକାଉଣ୍ଟ ସହ ସର୍ଭର ସେୟାର୍ ହୋଇଥାଏ, ସେହି ଆକାଉଣ୍ଟରେ ସାଇନ୍ ଇନ୍ କରନ୍ତୁ।"
           }
         }
       }

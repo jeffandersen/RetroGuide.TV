@@ -18,6 +18,7 @@ struct PlexLinkStepView: View {
 
     let code: PlexLinkCode?
     let signIn: OnboardingModel.PlexSignIn
+    let switchingAccounts: Bool
     let onSwitchSignIn: () -> Void
     /// The viewer opened Plex's page (sign-in or plex.tv/link).
     let onSignInOpened: () -> Void
@@ -69,6 +70,10 @@ struct PlexLinkStepView: View {
     private var codeInstructions: some View {
         VStack(alignment: .leading, spacing: DesignTokens.Spacing.lg) {
             title
+            Text(Copy.signInExplanation)
+                .font(Typography.callout)
+                .foregroundStyle(theme.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
             Text(PlatformMetric.value(tv: String(localized: "On your phone or computer, go to this address:"),
                                       touch: String(localized: "On this device or any other, go to this address:")))
                 .font(Typography.body)
@@ -139,7 +144,7 @@ struct PlexLinkStepView: View {
     private func openSignInPage() {
         guard let code else { return }
         onSignInOpened()
-        signInSheet.open(code.linkURL, onClosedByViewer: onSignInClosed)
+        signInSheet.open(code.linkURL, switchingAccounts: switchingAccounts, onClosedByViewer: onSignInClosed)
     }
     #endif
 

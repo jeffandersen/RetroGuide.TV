@@ -85,6 +85,7 @@ final class OnboardingModel {
     }
 
     private(set) var plexSignIn = PlexSignIn.preferred
+    private(set) var switchingPlexAccounts = false
     /// The Jellyfin address typed last, shown again after a failed try.
     @ObservationIgnored var lastJellyfinAddress = ""
     /// The last search's results, to return to from a server chosen there.
@@ -169,6 +170,7 @@ final class OnboardingModel {
 
     /// Forgets the linked Plex account and links another one.
     func useAnotherPlexAccount() {
+        switchingPlexAccounts = true
         accountToken = nil
         onPlexAccountTokenChanged(nil)
         beginPlex()
@@ -184,6 +186,7 @@ final class OnboardingModel {
 
     func cancel() {
         task?.cancel()
+        switchingPlexAccounts = false
         PlainHTTPOrigins.clearPending()
         step = .welcome
     }
@@ -246,8 +249,11 @@ final class OnboardingModel {
         while !Task.isCancelled {
             do {
                 let code = try await (plexSignIn == .code ? accountService.createLinkCode() : accountService.createSignIn())
+                guard !Task.isCancelled else { return }
                 step = .linking(code)
                 if let token = try await waitForApproval(of: code) {
+                    guard !Task.isCancelled else { return }
+                    switchingPlexAccounts = false
                     accountToken = token
                     onPlexAccountTokenChanged(token)
                     await showServers(accountToken: token)

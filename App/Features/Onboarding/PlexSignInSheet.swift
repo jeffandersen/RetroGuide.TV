@@ -3,7 +3,7 @@ import AuthenticationServices
 import RetroGuideKit
 import UIKit
 
-/// Plex's sign-in page in a sheet that shares Safari's sign-in. The page never
+/// Plex's sign-in page uses Safari's session unless switching accounts. The page never
 /// returns to the app, so the owner closes the sheet once the code is approved.
 @MainActor
 final class PlexSignInSheet: NSObject, ASWebAuthenticationPresentationContextProviding {
@@ -13,7 +13,7 @@ final class PlexSignInSheet: NSObject, ASWebAuthenticationPresentationContextPro
 
     /// Opens `url`. `onClosedByViewer` runs if the viewer closes the page
     /// (not when the owner closes it after approval).
-    func open(_ url: URL, onClosedByViewer: @escaping @MainActor () -> Void) {
+    func open(_ url: URL, switchingAccounts: Bool, onClosedByViewer: @escaping @MainActor () -> Void) {
         close()
         opened += 1
         let thisPage = opened
@@ -33,7 +33,7 @@ final class PlexSignInSheet: NSObject, ASWebAuthenticationPresentationContextPro
             session = ASWebAuthenticationSession(url: url, callbackURLScheme: PlexAPI.signInCallbackScheme, completionHandler: completion)
         }
         session.presentationContextProvider = self
-        session.prefersEphemeralWebBrowserSession = false
+        session.prefersEphemeralWebBrowserSession = switchingAccounts
         self.session = session
         session.start()
     }
