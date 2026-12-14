@@ -30,19 +30,31 @@ struct ServerSetupStepsView: View {
                 ServerPickerStepView(
                     servers: servers,
                     accountHasServers: accountHasServers,
+                    offersHelp: model.excludedServerIDs.isEmpty,
                     onChoose: model.choose,
-                    onSearchAgain: model.beginPlex,
-                    onAnotherAccount: model.useAnotherPlexAccount,
+                    onSearchAgain: {
+                        model.record(UsageEvent.SetupStep.plexSearchAgain)
+                        model.beginPlex()
+                    },
+                    onAnotherAccount: {
+                        model.record(UsageEvent.SetupStep.plexSwitchAccount)
+                        model.useAnotherPlexAccount()
+                    },
                     onJellyfin: model.beginJellyfin,
                     onCancel: onCancel
                 )
             case let .findingJellyfin(scan, isSearching):
                 JellyfinFindStepView(
                     scan: scan,
+                    existingServer: model.existingJellyfinServer,
+                    offersHelp: model.excludedServerIDs.isEmpty,
                     isSearching: isSearching,
                     onChoose: model.chooseJellyfin,
                     onChooseNotSecure: model.offerPlainHTTP,
-                    onSearchAgain: model.findJellyfinServers,
+                    onSearchAgain: {
+                        model.record(UsageEvent.SetupStep.jellyfinSearchAgain)
+                        model.findJellyfinServers()
+                    },
                     onEnterAddress: model.enterJellyfinAddress,
                     onCancel: onCancel
                 )

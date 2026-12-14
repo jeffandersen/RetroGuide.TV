@@ -16,15 +16,10 @@ struct WelcomeStepView: View {
             Image(systemName: "sparkles.tv")
                 .font(Typography.display)
                 .foregroundStyle(theme.accent)
-            Text("Your library, on the air.")
-                .font(Typography.display)
+            Text("Add a Plex or Jellyfin server")
+                .font(Typography.title)
                 .foregroundStyle(theme.textPrimary)
                 .multilineTextAlignment(.center)
-            Text("RetroGuide.TV turns your Plex or Jellyfin library into live TV channels with a program guide. Flip through channels, drop into whatever is on, and let the schedule do the choosing.")
-                .font(Typography.body)
-                .foregroundStyle(theme.textSecondary)
-                .multilineTextAlignment(.center)
-                .columnWidth(Layout.textWidth)
             ServerKindButtons(onPlex: onPlex, onJellyfin: onJellyfin)
             // Said before setup, so nobody signs in only to find out at the end.
             Label("Needs a Plex or Jellyfin server, yours or one shared with you. No videos are included.", systemImage: "server.rack")
@@ -32,6 +27,7 @@ struct WelcomeStepView: View {
                 .foregroundStyle(theme.textSecondary)
                 .multilineTextAlignment(.center)
                 .columnWidth(Layout.textWidth)
+            ServerHelpButtons()
         }
     }
 }

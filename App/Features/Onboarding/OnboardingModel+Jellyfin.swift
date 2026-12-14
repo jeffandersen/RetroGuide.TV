@@ -9,6 +9,7 @@ extension OnboardingModel {
     func findJellyfinServers() {
         task?.cancel()
         lastJellyfinScan = nil
+        existingJellyfinServer = nil
         setStep(.findingJellyfin(JellyfinScan(), isSearching: true))
         let discovery = JellyfinDiscovery(service: jellyfinService)
         let excluded = excludedServerIDs
@@ -37,7 +38,8 @@ extension OnboardingModel {
                 if found.problem == .jellyfinFoundNone, await LocalNetworkAccess.check() == .blocked { continue }
                 break
             }
-            guard let self else { return }
+            guard !Task.isCancelled, let self else { return }
+            if scan.servers.isEmpty { existingJellyfinServer = found.servers.first?.name }
             if let problem = found.problem { record(problem) }
             lastJellyfinScan = scan
             // One server and nothing else to choose: straight to signing in,
@@ -73,8 +75,10 @@ extension OnboardingModel {
     /// address is tried over HTTPS at the same place.
     func connectToJellyfin(address: String) {
         task?.cancel()
+        record(UsageEvent.SetupStep.jellyfinAddressSubmitted)
         lastJellyfinAddress = address
         guard !JellyfinAddress.candidates(from: JellyfinAddress.upgradingInsecureScheme(address)).isEmpty else {
+            record(.jellyfinInvalidAddress)
             setStep(.enteringJellyfinAddress(message: HTTPError.invalidURL.localizedDescription))
             return
         }

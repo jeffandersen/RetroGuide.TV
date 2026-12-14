@@ -5,7 +5,7 @@ import SwiftUI
 /// instead. Servers that can't be used are named with the reason.
 struct JellyfinFindStepView: View {
     private enum Copy {
-        static let none = String(localized: "No Jellyfin servers answered on this network. Enter your server's address instead.")
+        static let none = String(localized: "Check that Jellyfin is running on the same network, or enter the address you use in a browser.")
         static let notSecure = String(localized: "Found without encryption (no HTTPS). Choose one to connect anyway.")
         static func untrusted(_ hosts: [String]) -> String {
             String(localized: "Found a server at \(list(hosts)) whose certificate this device doesn't trust. A self-signed certificate won't work: use one from a trusted authority, such as Let's Encrypt.")
@@ -24,6 +24,8 @@ struct JellyfinFindStepView: View {
     }
 
     let scan: JellyfinScan
+    let existingServer: String?
+    let offersHelp: Bool
     let isSearching: Bool
     let onChoose: (JellyfinServerInfo) -> Void
     /// A server found without HTTPS, by host: offers connecting anyway.
@@ -36,6 +38,10 @@ struct JellyfinFindStepView: View {
     @FocusState private var focusedServer: String?
 
     private var servers: [JellyfinServerInfo] { scan.servers }
+
+    private var noResults: Bool {
+        !isSearching && scan.problem == .jellyfinFoundNone
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: DesignTokens.Spacing.lg) {
@@ -61,11 +67,14 @@ struct JellyfinFindStepView: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
-            .frame(minHeight: Layout.resultsMinHeight, alignment: .top)
+            .frame(minHeight: noResults ? .zero : Layout.resultsMinHeight, alignment: .top)
             // In a row where they fit, otherwise stacked (a narrow iPhone).
             ViewThatFits(in: .horizontal) {
                 HStack(spacing: DesignTokens.Spacing.md) { actions }
                 VStack(alignment: .leading, spacing: DesignTokens.Spacing.md) { actions }
+            }
+            if noResults, offersHelp {
+                ServerHelpButtons()
             }
         }
         .columnWidth(Layout.listWidth)
@@ -79,8 +88,8 @@ struct JellyfinFindStepView: View {
     /// when the search ends with servers, so nothing shifts.
     @ViewBuilder
     private var status: some View {
-        if !isSearching, servers.isEmpty, scan.notSecure.isEmpty, scan.untrusted.isEmpty {
-            Text(Copy.none)
+        if noResults {
+            Text(existingServer.map { String(localized: "\($0) is already added.") } ?? Copy.none)
                 .secondaryText()
                 .fixedSize(horizontal: false, vertical: true)
         } else {

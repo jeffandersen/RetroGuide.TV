@@ -13,6 +13,7 @@ struct ServerPickerStepView: View {
     let servers: [PlexServerCandidate]
     /// False when the account has no server, neither its own nor shared with it.
     let accountHasServers: Bool
+    let offersHelp: Bool
     let onChoose: (PlexServerCandidate) -> Void
     let onSearchAgain: () -> Void
     let onAnotherAccount: () -> Void
@@ -30,7 +31,7 @@ struct ServerPickerStepView: View {
     }
 
     private var noServers: some View {
-        VStack(alignment: .leading, spacing: DesignTokens.Spacing.lg) {
+        VStack(alignment: .leading, spacing: DesignTokens.Spacing.md) {
             Text("No Plex servers found")
                 .font(Typography.title)
                 .foregroundStyle(theme.textPrimary)
@@ -48,6 +49,7 @@ struct ServerPickerStepView: View {
             Button("Use Another Plex Account", action: onAnotherAccount)
                 .buttonStyle(.retro)
             alternateActions
+            if offersHelp { ServerHelpButtons() }
         }
         .columnWidth(Layout.listWidth, alignment: .leading)
         .panel(padding: DesignTokens.Spacing.lg)

@@ -90,6 +90,7 @@ final class OnboardingModel {
     @ObservationIgnored var lastJellyfinAddress = ""
     /// The last search's results, to return to from a server chosen there.
     @ObservationIgnored var lastJellyfinScan: JellyfinScan?
+    @ObservationIgnored var existingJellyfinServer: String?
 
     private(set) var step: Step {
         didSet {

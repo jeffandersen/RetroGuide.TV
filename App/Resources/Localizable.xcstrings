@@ -19848,6 +19848,154 @@
         }
       }
     },
+    "Check that Jellyfin is running on the same network, or enter the address you use in a browser." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprueba que Jellyfin esté en la misma red o introduce la dirección que usas en el navegador."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confira se o Jellyfin está na mesma rede ou digite o endereço que você usa no navegador."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifiez que Jellyfin fonctionne sur le même réseau ou saisissez l’adresse utilisée dans votre navigateur."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verifica che Jellyfin sia in esecuzione sulla stessa rete o inserisci l’indirizzo che usi nel browser."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prüfe, ob Jellyfin im selben Netzwerk läuft, oder gib die Adresse ein, die du im Browser verwendest."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controleer of Jellyfin op hetzelfde netwerk draait of voer het adres in dat je in je browser gebruikt."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontrollera att Jellyfin körs på samma nätverk eller ange adressen du använder i webbläsaren."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sprawdź, czy Jellyfin działa w tej samej sieci, lub wpisz adres używany w przeglądarce."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ověřte, že Jellyfin běží ve stejné síti, nebo zadejte adresu, kterou používáte v prohlížeči."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Убедитесь, что Jellyfin работает в той же сети, или введите адрес, который вы используете в браузере."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jellyfin が同じネットワークで動作しているか確認するか、ブラウザで使うアドレスを入力してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "같은 네트워크에서 Jellyfin이 실행 중인지 확인하거나 브라우저에서 사용하는 주소를 입력하세요."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请确认 Jellyfin 在同一网络上运行，或输入你在浏览器中使用的地址。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請確認 Jellyfin 在同一網路上執行，或輸入你在瀏覽器中使用的位址。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जाँचें कि Jellyfin उसी नेटवर्क पर चल रहा है या वह पता डालें जो आप ब्राउज़र में इस्तेमाल करते हैं।"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jellyfin একই নেটওয়ার্কে চলছে কি না দেখুন অথবা ব্রাউজারে যে ঠিকানা ব্যবহার করেন তা লিখুন।"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jellyfin त्याच नेटवर्कवर चालू आहे का ते तपासा किंवा ब्राउझरमध्ये वापरत असलेला पत्ता टाका."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jellyfin அதே நெட்வொர்க்கில் இயங்குகிறதா எனச் சரிபார்க்கவும் அல்லது உலாவியில் பயன்படுத்தும் முகவரியை உள்ளிடவும்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jellyfin అదే నెట్‌వర్క్‌లో నడుస్తోందో చూడండి లేదా బ్రౌజర్‌లో వాడే చిరునామాను నమోదు చేయండి."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jellyfin એ જ નેટવર્ક પર ચાલે છે કે નહીં તે તપાસો અથવા તમે બ્રાઉઝરમાં વાપરો છો તે સરનામું દાખલ કરો."
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jellyfin ಅದೇ ನೆಟ್‌ವರ್ಕ್‌ನಲ್ಲಿ ಚಾಲನೆಯಲ್ಲಿದೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ ಅಥವಾ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಬಳಸುವ ವಿಳಾಸವನ್ನು ನಮೂದಿಸಿ."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jellyfin അതേ നെറ്റ്‌വർക്കിൽ പ്രവർത്തിക്കുന്നുണ്ടോ എന്ന് നോക്കുക അല്ലെങ്കിൽ ബ്രൗസറിൽ ഉപയോഗിക്കുന്ന വിലാസം നൽകുക."
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਵੇਖੋ ਕਿ Jellyfin ਉਸੇ ਨੈੱਟਵਰਕ ’ਤੇ ਚੱਲ ਰਿਹਾ ਹੈ ਜਾਂ ਉਹ ਪਤਾ ਭਰੋ ਜੋ ਤੁਸੀਂ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਵਰਤਦੇ ਹੋ।"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jellyfin ସେହି ନେଟୱର୍କରେ ଚାଲୁଛି କି ଦେଖନ୍ତୁ କିମ୍ବା ବ୍ରାଉଜରରେ ବ୍ୟବହାର କରୁଥିବା ଠିକଣା ଲେଖନ୍ତୁ।"
+          }
+        }
+      }
+    },
     "Checking your purchases…" : {
       "localizations" : {
         "es" : {
@@ -45822,6 +45970,154 @@
         }
       }
     },
+    "I don’t have a server" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No tengo servidor"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não tenho servidor"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je n’ai pas de serveur"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non ho un server"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ich habe keinen Server"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ik heb geen server"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jag har ingen server"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie mam serwera"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nemám server"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "У меня нет сервера"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サーバーがありません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "서버가 없어요"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我没有服务器"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我沒有伺服器"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मेरे पास सर्वर नहीं है"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "আমার সার্ভার নেই"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "माझ्याकडे सर्व्हर नाही"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "என்னிடம் சேவையகம் இல்லை"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "నా దగ్గర సర్వర్ లేదు"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "મારી પાસે સર્વર નથી"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ನನ್ನ ಬಳಿ ಸರ್ವರ್ ಇಲ್ಲ"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "എനിക്ക് സെർവർ ഇല്ല"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਮੇਰੇ ਕੋਲ ਸਰਵਰ ਨਹੀਂ ਹੈ"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ମୋର ସର୍ଭର ନାହିଁ"
+          }
+        }
+      }
+    },
     "In Jellyfin on your phone or computer, open your profile, choose Quick Connect and enter this code:" : {
       "localizations" : {
         "es" : {
@@ -46411,6 +46707,154 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ ବଢ଼ାନ୍ତୁ"
+          }
+        }
+      }
+    },
+    "Install Plex Media Server or Jellyfin on the computer with your videos, add your folders, then connect here." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instala Plex Media Server o Jellyfin en el equipo donde tienes tus vídeos, añade las carpetas y conéctate aquí."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instale o Plex Media Server ou o Jellyfin no computador com seus vídeos, adicione as pastas e conecte-se aqui."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installez Plex Media Server ou Jellyfin sur l’ordinateur contenant vos vidéos, ajoutez vos dossiers, puis connectez-vous ici."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installa Plex Media Server o Jellyfin sul computer con i tuoi video, aggiungi le cartelle e connettiti qui."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installiere Plex Media Server oder Jellyfin auf dem Computer mit deinen Videos. Füge deine Ordner hinzu und verbinde dich hier."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installeer Plex Media Server of Jellyfin op de computer met je video's, voeg je mappen toe en maak hier verbinding."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installera Plex Media Server eller Jellyfin på datorn med dina videor, lägg till mapparna och anslut här."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zainstaluj Plex Media Server lub Jellyfin na komputerze z filmami, dodaj foldery i połącz się tutaj."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na počítač s videi nainstalujte Plex Media Server nebo Jellyfin, přidejte složky a připojte se zde."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Установите Plex Media Server или Jellyfin на компьютер с видео, добавьте папки и подключитесь здесь."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "動画を保存しているパソコンに Plex Media Server または Jellyfin をインストールし、フォルダを追加してからここで接続します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "동영상이 있는 컴퓨터에 Plex Media Server 또는 Jellyfin을 설치하고 폴더를 추가한 다음 여기에서 연결하세요."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在存放视频的电脑上安装 Plex Media Server 或 Jellyfin，添加视频文件夹，然后在这里连接。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在存放影片的電腦上安裝 Plex Media Server 或 Jellyfin，加入影片資料夾，然後在這裡連線。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अपने वीडियो वाले कंप्यूटर पर Plex Media Server या Jellyfin इंस्टॉल करें, फ़ोल्डर जोड़ें और यहाँ कनेक्ट करें।"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "যে কম্পিউটারে আপনার ভিডিও আছে তাতে Plex Media Server বা Jellyfin ইনস্টল করুন, ফোল্ডার যোগ করে এখানে সংযোগ করুন।"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "तुमचे व्हिडिओ असलेल्या संगणकावर Plex Media Server किंवा Jellyfin इंस्टॉल करा, फोल्डर जोडा आणि येथे कनेक्ट करा."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "உங்கள் வீடியோக்கள் உள்ள கணினியில் Plex Media Server அல்லது Jellyfin ஐ நிறுவி, கோப்புறைகளைச் சேர்த்து இங்கே இணைக்கவும்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "మీ వీడియోలు ఉన్న కంప్యూటర్‌లో Plex Media Server లేదా Jellyfin ఇన్‌స్టాల్ చేసి, ఫోల్డర్‌లను జోడించి, ఇక్కడ కనెక్ట్ చేయండి."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "તમારા વીડિયો ધરાવતા કમ્પ્યુટર પર Plex Media Server અથવા Jellyfin ઇન્સ્ટોલ કરો, ફોલ્ડર ઉમેરો અને અહીં કનેક્ટ કરો."
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ನಿಮ್ಮ ವೀಡಿಯೊಗಳಿರುವ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ Plex Media Server ಅಥವಾ Jellyfin ಸ್ಥಾಪಿಸಿ, ಫೋಲ್ಡರ್‌ಗಳನ್ನು ಸೇರಿಸಿ ಮತ್ತು ಇಲ್ಲಿ ಸಂಪರ್ಕಿಸಿ."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "വീഡിയോകളുള്ള കമ്പ്യൂട്ടറിൽ Plex Media Server അല്ലെങ്കിൽ Jellyfin ഇൻസ്റ്റാൾ ചെയ്ത് ഫോൾഡറുകൾ ചേർക്കുക. തുടർന്ന് ഇവിടെ കണക്റ്റ് ചെയ്യുക."
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਜਿਸ ਕੰਪਿਊਟਰ ਵਿੱਚ ਤੁਹਾਡੇ ਵੀਡੀਓ ਹਨ ਉਸ ’ਤੇ Plex Media Server ਜਾਂ Jellyfin ਇੰਸਟਾਲ ਕਰੋ, ਫੋਲਡਰ ਜੋੜੋ ਅਤੇ ਇੱਥੇ ਕਨੈਕਟ ਕਰੋ।"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଆପଣଙ୍କ ଭିଡିଓ ଥିବା କମ୍ପ୍ୟୁଟରରେ Plex Media Server କିମ୍ବା Jellyfin ଇନଷ୍ଟଲ୍ କରନ୍ତୁ, ଫୋଲ୍ଡର ଯୋଡ଼ନ୍ତୁ ଏବଂ ଏଠାରେ ସଂଯୋଗ କରନ୍ତୁ।"
           }
         }
       }
@@ -53537,154 +53981,6 @@
         }
       }
     },
-    "No Jellyfin servers answered on this network. Enter your server's address instead." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ningún servidor Jellyfin respondió en esta red. Ingresa la dirección de tu servidor."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nenhum servidor Jellyfin respondeu nesta rede. Digite o endereço do seu servidor."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aucun serveur Jellyfin n'a répondu sur ce réseau. Saisissez plutôt l'adresse de votre serveur."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nessun server Jellyfin ha risposto su questa rete. Inserisci invece l'indirizzo del server."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "In diesem Netzwerk hat kein Jellyfin-Server geantwortet. Gib stattdessen die Adresse deines Servers ein."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Er reageerden geen Jellyfin-servers op dit netwerk. Voer in plaats daarvan het adres van je server in."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Inga Jellyfin-servrar svarade på det här nätverket. Ange serverns adress i stället."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "W tej sieci nie odpowiedział żaden serwer Jellyfin. Zamiast tego wpisz adres serwera."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "V této síti neodpověděl žádný server Jellyfin. Zadej místo toho adresu serveru."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "В этой сети не ответил ни один сервер Jellyfin. Введите адрес сервера вручную."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "このネットワークで応答したJellyfinサーバはありません。代わりにサーバのアドレスを入力してください。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "이 네트워크에서 응답한 Jellyfin 서버가 없습니다. 대신 서버 주소를 입력하십시오."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "此网络上没有 Jellyfin 服务器响应。请改为输入服务器地址。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "此網路上沒有 Jellyfin 伺服器回應。請改為輸入伺服器位址。"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "इस नेटवर्क पर किसी Jellyfin सर्वर ने जवाब नहीं दिया। इसकी जगह अपने सर्वर का पता डालें।"
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "এই নেটওয়ার্কে কোনো Jellyfin সার্ভার সাড়া দেয়নি। এর বদলে আপনার সার্ভারের ঠিকানা লিখুন।"
-          }
-        },
-        "mr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "या नेटवर्कवर कोणत्याही Jellyfin सर्व्हरने प्रतिसाद दिला नाही. त्याऐवजी तुमच्या सर्व्हरचा पत्ता टाका."
-          }
-        },
-        "ta" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "இந்த நெட்வொர்க்கில் எந்த Jellyfin சர்வரும் பதிலளிக்கவில்லை. அதற்குப் பதிலாக உங்கள் சர்வர் முகவரியை உள்ளிடவும்."
-          }
-        },
-        "te" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ఈ నెట్‌వర్క్‌లో ఏ Jellyfin సర్వర్‌లు స్పందించలేదు. బదులుగా మీ సర్వర్ అడ్రస్ నమోదు చేయండి."
-          }
-        },
-        "gu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "આ નેટવર્ક પર કોઈ Jellyfin સર્વરે જવાબ ન આપ્યો. તેના બદલે તમારા સર્વરનું સરનામું દાખલ કરો."
-          }
-        },
-        "kn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ಈ ನೆಟ್‌ವರ್ಕ್‌ನಲ್ಲಿ ಯಾವುದೇ Jellyfin ಸರ್ವರ್ ಪ್ರತಿಕ್ರಿಯಿಸಲಿಲ್ಲ. ಬದಲಿಗೆ ನಿಮ್ಮ ಸರ್ವರ್‌ನ ವಿಳಾಸ ನಮೂದಿಸಿ."
-          }
-        },
-        "ml" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ഈ നെറ്റ്‌വർക്കിൽ Jellyfin സെർവറുകളൊന്നും പ്രതികരിച്ചില്ല. പകരം നിങ്ങളുടെ സെർവറിന്റെ വിലാസം നൽകുക."
-          }
-        },
-        "pa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ਇਸ ਨੈੱਟਵਰਕ 'ਤੇ ਕਿਸੇ Jellyfin ਸਰਵਰ ਨੇ ਜਵਾਬ ਨਹੀਂ ਦਿੱਤਾ। ਇਸਦੀ ਬਜਾਏ ਆਪਣੇ ਸਰਵਰ ਦਾ ਪਤਾ ਦਰਜ ਕਰੋ।"
-          }
-        },
-        "or" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ଏହି ନେଟୱର୍କରେ କୌଣସି Jellyfin ସର୍ଭର ଉତ୍ତର ଦେଲା ନାହିଁ। ଏହା ବଦଳରେ ଆପଣଙ୍କ ସର୍ଭରର ଠିକଣା ଲେଖନ୍ତୁ।"
-          }
-        }
-      }
-    },
     "No ads" : {
       "localizations" : {
         "es" : {
@@ -60360,6 +60656,154 @@
         }
       }
     },
+    "Or ask a server owner for a Plex invitation or a Jellyfin address and login." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "También puedes pedir a quien administra el servidor una invitación de Plex o la dirección y los datos de acceso de Jellyfin."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ou peça ao administrador do servidor um convite do Plex ou o endereço e os dados de acesso do Jellyfin."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous pouvez aussi demander au propriétaire du serveur une invitation Plex ou une adresse et des identifiants Jellyfin."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In alternativa, chiedi al proprietario del server un invito Plex o l’indirizzo e le credenziali di Jellyfin."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oder bitte den Serverbetreiber um eine Plex-Einladung oder um die Adresse und Zugangsdaten für Jellyfin."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Of vraag de serverbeheerder om een Plex-uitnodiging of het adres en de inloggegevens voor Jellyfin."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du kan också be serverägaren om en Plex-inbjudan eller adress och inloggningsuppgifter till Jellyfin."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Możesz też poprosić właściciela serwera o zaproszenie do Plex lub adres i dane logowania do Jellyfin."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nebo požádejte majitele serveru o pozvánku do Plexu či adresu a přihlašovací údaje pro Jellyfin."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Или попросите у владельца сервера приглашение в Plex либо адрес и данные для входа в Jellyfin."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サーバーの所有者に Plex の招待、または Jellyfin のアドレスとログイン情報を依頼することもできます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "또는 서버 소유자에게 Plex 초대나 Jellyfin 주소 및 로그인 정보를 요청하세요."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你也可以向服务器所有者索取 Plex 邀请或 Jellyfin 地址和登录信息。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你也可以向伺服器擁有者索取 Plex 邀請或 Jellyfin 位址和登入資訊。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "या सर्वर के मालिक से Plex का आमंत्रण या Jellyfin का पता और लॉगिन विवरण माँगें।"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "অথবা সার্ভারের মালিকের কাছে Plex-এর আমন্ত্রণ বা Jellyfin-এর ঠিকানা ও লগইন তথ্য চান।"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "किंवा सर्व्हरच्या मालकाकडून Plex चे आमंत्रण किंवा Jellyfin चा पत्ता आणि लॉगिन तपशील मागा."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "அல்லது சேவையக உரிமையாளரிடம் Plex அழைப்பு அல்லது Jellyfin முகவரி மற்றும் உள்நுழைவு விவரங்களைக் கேட்கவும்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "లేదా సర్వర్ యజమానిని Plex ఆహ్వానం లేదా Jellyfin చిరునామా, లాగిన్ వివరాలు అడగండి."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "અથવા સર્વરના માલિક પાસે Plex નું આમંત્રણ અથવા Jellyfin નું સરનામું અને લૉગિન વિગતો માગો."
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಅಥವಾ ಸರ್ವರ್ ಮಾಲೀಕರಿಂದ Plex ಆಹ್ವಾನ ಅಥವಾ Jellyfin ವಿಳಾಸ ಮತ್ತು ಲಾಗಿನ್ ವಿವರಗಳನ್ನು ಕೇಳಿ."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "അല്ലെങ്കിൽ സെർവർ ഉടമയോട് Plex ക്ഷണമോ Jellyfin വിലാസവും ലോഗിൻ വിവരങ്ങളോ ചോദിക്കുക."
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਜਾਂ ਸਰਵਰ ਦੇ ਮਾਲਕ ਤੋਂ Plex ਦਾ ਸੱਦਾ ਜਾਂ Jellyfin ਦਾ ਪਤਾ ਅਤੇ ਲੌਗਇਨ ਵੇਰਵੇ ਮੰਗੋ।"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "କିମ୍ବା ସର୍ଭର ମାଲିକଙ୍କୁ Plex ନିମନ୍ତ୍ରଣ ବା Jellyfin ଠିକଣା ଓ ଲଗ୍‌ଇନ୍ ବିବରଣୀ ମାଗନ୍ତୁ।"
+          }
+        }
+      }
+    },
     "Or publish the server with HTTPS and a domain name." : {
       "localizations" : {
         "es" : {
@@ -63911,6 +64355,154 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Plex ନିଜେ ବାଟ ଖୋଜିନିଏ। Jellyfinକୁ ଏକ ବାହାର ଠିକଣା ଦରକାର।"
+          }
+        }
+      }
+    },
+    "Preview Guide" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver guía"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver guia"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aperçu du guide"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anteprima guida"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorschau"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gids bekijken"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visa tablån"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podgląd programu"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Náhled programu"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открыть программу"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "番組表を試す"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "편성표 미리보기"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "预览节目表"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "預覽節目表"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "गाइड देखें"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "গাইড দেখুন"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मार्गदर्शक पहा"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "வழிகாட்டியைப் பார்"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "గైడ్ చూడండి"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ગાઇડ જુઓ"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಗೈಡ್ ನೋಡಿ"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ഗൈഡ് കാണുക"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਗਾਈਡ ਵੇਖੋ"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଗାଇଡ୍ ଦେଖନ୍ତୁ"
           }
         }
       }
@@ -71773,154 +72365,6 @@
         }
       }
     },
-    "RetroGuide.TV turns your Plex or Jellyfin library into live TV channels with a program guide. Flip through channels, drop into whatever is on, and let the schedule do the choosing." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RetroGuide.TV convierte tu biblioteca de Plex o Jellyfin en canales de TV en vivo con guía de programación. Cambia de canal, entra en lo que se esté emitiendo y deja que la programación elija por ti."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O RetroGuide.TV transforma sua biblioteca do Plex ou Jellyfin em canais de TV ao vivo com guia de programação. Zapeie pelos canais, entre no que estiver passando e deixe a programação escolher por você."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RetroGuide.TV transforme votre bibliothèque Plex ou Jellyfin en chaînes de télé en direct avec un guide des programmes. Zappez d'une chaîne à l'autre, tombez sur ce qui passe et laissez la programmation choisir pour vous."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RetroGuide.TV trasforma la tua libreria Plex o Jellyfin in canali TV in diretta con una guida ai programmi. Fai zapping tra i canali, sintonizzati su quello che c'è in onda e lascia che sia il palinsesto a scegliere."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RetroGuide.TV verwandelt deine Plex- oder Jellyfin-Bibliothek in Live-TV-Kanäle mit TV-Programm. Zappe durch die Kanäle, steig ein, wo gerade etwas läuft, und lass den Sendeplan entscheiden."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RetroGuide.TV maakt van je Plex- of Jellyfin-bibliotheek live-tv-zenders met een tv-gids. Zap door de zenders, val in bij wat er op is en laat het schema de keuze maken."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RetroGuide.TV gör ditt Plex- eller Jellyfin-bibliotek till direktsända tv-kanaler med programguide. Zappa mellan kanalerna, hoppa in i det som sänds och låt tablån välja åt dig."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RetroGuide.TV zamienia twoją bibliotekę Plex lub Jellyfin w kanały telewizyjne na żywo z przewodnikiem po programach. Przełączaj kanały, włączaj to, co akurat leci, i pozwól, by ramówka wybierała za ciebie."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RetroGuide.TV promění tvou knihovnu Plex nebo Jellyfin v živé TV kanály s TV programem. Přepínej kanály, naskoč do čehokoli, co právě běží, a nech výběr na programu."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RetroGuide.TV превращает вашу медиатеку Plex или Jellyfin в телеканалы с телегидом. Переключайте каналы, смотрите то, что идёт сейчас, и пусть выбирает расписание."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RetroGuide.TVは、PlexまたはJellyfinのライブラリを番組表付きのライブテレビチャンネルに変えます。チャンネルを切り替えて放送中の番組を途中から楽しみ、何を見るかは番組編成におまかせ。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RetroGuide.TV는 Plex 또는 Jellyfin 라이브러리를 편성표가 있는 실시간 TV 채널로 바꿔 줍니다. 채널을 돌리다 방송 중인 프로그램에 바로 들어가고, 무엇을 볼지는 편성에 맡기십시오."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RetroGuide.TV 将你的 Plex 或 Jellyfin 媒体库变成带节目表的直播电视频道。随意转台，看到什么就看什么，让节目表替你做选择。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RetroGuide.TV 將你的 Plex 或 Jellyfin 媒體庫變成附節目表的直播電視頻道。隨意轉台，看到什麼就看什麼，讓節目表幫你決定。"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RetroGuide.TV आपकी Plex या Jellyfin लाइब्रेरी को प्रोग्राम गाइड वाले लाइव टीवी चैनलों में बदल देता है। चैनल बदलते रहें, जो चल रहा हो वहीं से देखें, और चुनने का काम शेड्यूल पर छोड़ दें।"
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RetroGuide.TV আপনার Plex বা Jellyfin লাইব্রেরিকে অনুষ্ঠান গাইডসহ লাইভ টিভি চ্যানেলে বদলে দেয়। চ্যানেল বদলাতে থাকুন, যা চলছে সেখান থেকেই দেখুন, আর বাছাইয়ের কাজটা শিডিউলের উপর ছেড়ে দিন।"
-          }
-        },
-        "mr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RetroGuide.TV तुमची Plex किंवा Jellyfin लायब्ररी कार्यक्रम गाइडसह लाइव्ह टीव्ही चॅनेलमध्ये बदलते. चॅनेल बदलत राहा, जे सुरू आहे ते पाहायला लागा, आणि काय पाहायचे ते वेळापत्रकावर सोडा."
-          }
-        },
-        "ta" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RetroGuide.TV உங்கள் Plex அல்லது Jellyfin லைப்ரரியை நிகழ்ச்சி வழிகாட்டியுடன் கூடிய நேரலை டிவி சேனல்களாக மாற்றுகிறது. சேனல்களை மாற்றிப் பாருங்கள், ஒளிபரப்பாவதில் நேரடியாக இணையுங்கள், எதைப் பார்ப்பது என்பதை அட்டவணையே தேர்வுசெய்யட்டும்."
-          }
-        },
-        "te" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RetroGuide.TV మీ Plex లేదా Jellyfin లైబ్రరీని ప్రోగ్రామ్ గైడ్‌తో లైవ్ TV ఛానెల్‌లుగా మారుస్తుంది. ఛానెల్‌లు మారుస్తూ, ప్రసారమవుతున్న దాంట్లోకి నేరుగా వెళ్లండి, ఏం చూడాలో షెడ్యూల్‌కే వదిలేయండి."
-          }
-        },
-        "gu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RetroGuide.TV તમારી Plex કે Jellyfin લાઇબ્રેરીને પ્રોગ્રામ ગાઇડ સાથેની લાઇવ ટીવી ચેનલોમાં ફેરવે છે. ચેનલો બદલતા રહો, જે ચાલતું હોય તેમાં જોડાઈ જાઓ, અને શું જોવું તે શેડ્યૂલને નક્કી કરવા દો."
-          }
-        },
-        "kn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RetroGuide.TV ನಿಮ್ಮ Plex ಅಥವಾ Jellyfin ಲೈಬ್ರರಿಯನ್ನು ಕಾರ್ಯಕ್ರಮ ಗೈಡ್ ಇರುವ ಲೈವ್ ಟಿವಿ ಚಾನಲ್‌ಗಳಾಗಿ ಪರಿವರ್ತಿಸುತ್ತದೆ. ಚಾನಲ್‌ಗಳನ್ನು ಬದಲಿಸಿ, ಏನು ಪ್ರಸಾರವಾಗುತ್ತಿದೆಯೋ ಅದನ್ನು ನೋಡಿ, ಆಯ್ಕೆಯನ್ನು ವೇಳಾಪಟ್ಟಿಗೆ ಬಿಡಿ."
-          }
-        },
-        "ml" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RetroGuide.TV നിങ്ങളുടെ Plex അല്ലെങ്കിൽ Jellyfin ലൈബ്രറിയെ പ്രോഗ്രാം ഗൈഡുള്ള ലൈവ് ടിവി ചാനലുകളാക്കി മാറ്റുന്നു. ചാനലുകൾ മാറ്റി നോക്കൂ, നടക്കുന്ന പരിപാടിയിലേക്ക് നേരെ കടക്കൂ, എന്ത് കാണണമെന്ന് ഷെഡ്യൂൾ തീരുമാനിക്കട്ടെ."
-          }
-        },
-        "pa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RetroGuide.TV ਤੁਹਾਡੀ Plex ਜਾਂ Jellyfin ਲਾਇਬ੍ਰੇਰੀ ਨੂੰ ਪ੍ਰੋਗਰਾਮ ਗਾਈਡ ਵਾਲੇ ਲਾਈਵ TV ਚੈਨਲਾਂ ਵਿੱਚ ਬਦਲਦਾ ਹੈ। ਚੈਨਲ ਬਦਲੋ, ਜੋ ਵੀ ਚੱਲ ਰਿਹਾ ਹੋਵੇ ਉਸ ਨਾਲ ਜੁੜੋ, ਅਤੇ ਚੋਣ ਸ਼ਡਿਊਲ 'ਤੇ ਛੱਡ ਦਿਓ।"
-          }
-        },
-        "or" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RetroGuide.TV ଆପଣଙ୍କ Plex ବା Jellyfin ଲାଇବ୍ରେରୀକୁ ପ୍ରୋଗ୍ରାମ ଗାଇଡ୍ ସହ ଲାଇଭ୍ TV ଚ୍ୟାନେଲରେ ପରିଣତ କରେ। ଚ୍ୟାନେଲ ବଦଳାନ୍ତୁ, ଯାହା ଚାଲୁଛି ସେଥିରେ ଯୋଗ ଦିଅନ୍ତୁ, ଏବଂ କ'ଣ ଦେଖିବେ ତାହା ସୂଚୀକୁ ବାଛିବାକୁ ଦିଅନ୍ତୁ।"
-          }
-        }
-      }
-    },
     "Retrying automatically…" : {
       "localizations" : {
         "es" : {
@@ -72657,6 +73101,154 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ତଳର ଚୟନ ସମୀକ୍ଷା କରନ୍ତୁ, ତା'ପରେ ଏଠାରେ ଲାଗୁ କରିବାକୁ ସେଭ୍ କରନ୍ତୁ। ଆପଣଙ୍କ PIN ଓ ଅଭିଭାବକ ନିୟନ୍ତ୍ରଣ ଚାଲୁ ଅଛି କି ନାହିଁ, ତାହା ବଦଳେ ନାହିଁ।"
+          }
+        }
+      }
+    },
+    "Sample guide" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guía de ejemplo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guia de exemplo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exemple de guide"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guida di esempio"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beispielprogramm"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voorbeeldgids"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exempeltablå"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przykładowy program"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ukázkový program"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пример телепрограммы"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "番組表のサンプル"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "편성표 예시"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "示例节目表"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "節目表示例"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नमूना गाइड"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "নমুনা গাইড"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नमुना मार्गदर्शक"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "மாதிரி வழிகாட்டி"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "నమూనా గైడ్"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "નમૂનાની ગાઇડ"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಮಾದರಿ ಗೈಡ್"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "മാതൃകാ ഗൈഡ്"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਨਮੂਨਾ ਗਾਈਡ"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ନମୁନା ଗାଇଡ୍"
           }
         }
       }
@@ -103533,154 +104125,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ଆପଣଙ୍କ iCloud ଷ୍ଟୋରେଜ୍ ପୂର୍ଣ୍ଣ। କିଛି ସ୍ଥାନ ଖାଲି କରନ୍ତୁ, ତା'ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
-          }
-        }
-      }
-    },
-    "Your library, on the air." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tu biblioteca, en emisión."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sua biblioteca, no ar."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Votre bibliothèque, à l'antenne."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La tua libreria, in onda."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Deine Bibliothek, auf Sendung."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Je bibliotheek, in de lucht."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ditt bibliotek, i sändning."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Twoja biblioteka na antenie."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tvoje knihovna ve vysílání."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ваша медиатека в эфире."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ライブラリが、オンエア。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "내 라이브러리, 지금 방송 중."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "你的媒体库，正在播出。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "你的媒體庫，正在播出。"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "आपकी लाइब्रेरी, अब टीवी पर।"
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "আপনার লাইব্রেরি, এবার টিভিতে।"
-          }
-        },
-        "mr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "तुमची लायब्ररी, आता ऑन एअर."
-          }
-        },
-        "ta" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "உங்கள் லைப்ரரி, இப்போது ஒளிபரப்பில்."
-          }
-        },
-        "te" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "మీ లైబ్రరీ, ఇప్పుడు ప్రసారంలో."
-          }
-        },
-        "gu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "તમારી લાઇબ્રેરી, હવે પ્રસારણમાં."
-          }
-        },
-        "kn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ನಿಮ್ಮ ಲೈಬ್ರರಿ, ಈಗ ಪ್ರಸಾರದಲ್ಲಿ."
-          }
-        },
-        "ml" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "നിങ്ങളുടെ ലൈബ്രറി, ഇപ്പോൾ സംപ്രേഷണത്തിൽ."
-          }
-        },
-        "pa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ਤੁਹਾਡੀ ਲਾਇਬ੍ਰੇਰੀ, ਹੁਣ ਟੀਵੀ 'ਤੇ।"
-          }
-        },
-        "or" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ଆପଣଙ୍କ ଲାଇବ୍ରେରୀ, ଏବେ ପ୍ରସାରଣରେ।"
           }
         }
       }
