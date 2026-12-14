@@ -5,6 +5,11 @@ import SwiftUI
 struct SettingsView: View {
     /// The product name, shown untranslated.
     private static let proName = "RetroGuide Pro"
+    #if os(tvOS)
+    private static let appSectionName = AppIdentity.productName
+    #else
+    private static let appSectionName = proName
+    #endif
 
     let onClose: () -> Void
 
@@ -18,7 +23,7 @@ struct SettingsView: View {
         ParentalSettingsGate(onCancel: onClose) {
             NavigationStack {
                 SettingsPage(title: String(localized: "Settings"), onExit: onClose) {
-                    SettingsSection(Self.proName) {
+                    SettingsSection(Self.appSectionName) {
                         NavigationLink {
                             ProUpgradeView().proEntry(.settings)
                         } label: {
@@ -28,6 +33,9 @@ struct SettingsView: View {
                                 value: proSummary
                             )
                         }
+                        #if os(tvOS)
+                        RateAppRow(source: .settings)
+                        #endif
                     }
                     SettingsSection(String(localized: "Channels")) {
                         NavigationLink { ChannelManagerView() } label: {
@@ -91,7 +99,9 @@ struct SettingsView: View {
                         NavigationLink { HelpAboutView() } label: {
                             SettingsRowLabel(title: String(localized: "Help and About"), systemImage: "questionmark.circle", value: nil)
                         }
-                        RateAppRow()
+                        #if os(iOS)
+                        RateAppRow(source: .settings)
+                        #endif
                     }
                 }
                 #if DEBUG

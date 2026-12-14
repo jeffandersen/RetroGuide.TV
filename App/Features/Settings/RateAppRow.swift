@@ -4,6 +4,12 @@ import SwiftUI
 /// Apple TV can't open it, so it shows a code to scan with a phone. Someone
 /// who chooses to rate is never asked automatically again.
 struct RateAppRow: View {
+    enum Source: String {
+        case settings, help
+    }
+
+    let source: Source
+
     @Environment(AppModel.self) private var app
     #if os(iOS)
     @Environment(\.openURL) private var openURL
@@ -15,14 +21,14 @@ struct RateAppRow: View {
         #if os(tvOS)
         NavigationLink {
             RateAppCodeView()
-                .onAppear { app.recordUsage(.rateTapped) }
+                .onAppear { app.recordUsage(.rateTapped, detail: source.rawValue) }
         } label: {
             SettingsRowLabel(title: title, systemImage: "star.bubble", value: nil)
         }
         #else
         Button {
             RatingPrompter.choseToRate()
-            app.recordUsage(.rateTapped)
+            app.recordUsage(.rateTapped, detail: source.rawValue)
             openURL(AppIdentity.writeReviewURL)
         } label: {
             SettingsRowLabel(title: title, systemImage: "star.bubble", value: nil, accessory: nil)

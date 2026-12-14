@@ -16,6 +16,8 @@ struct HelpAboutView: View {
             SettingsSection(String(localized: "About")) {
                 #if os(iOS)
                 PrivacyChoicesRow()
+                #elseif os(tvOS)
+                RateAppRow(source: .help)
                 #endif
                 NavigationLink { AcknowledgementsView() } label: {
                     SettingsRowLabel(title: String(localized: "Acknowledgements"), systemImage: "doc.text", value: nil)
