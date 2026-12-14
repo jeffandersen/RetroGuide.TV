@@ -274,3 +274,23 @@ def test_player_events_and_system_version_are_kept(tmp_path, setup):
         c.execute('CREATE TABLE installation_context (installation TEXT PRIMARY KEY, storefront TEXT, language TEXT, updated_at INTEGER NOT NULL)')
     with Database(str(old)).connection() as c:
         assert 'os' in {r['name'] for r in c.execute('PRAGMA table_info(installation_context)')}
+
+
+@pytest.mark.parametrize('platform, name, allowed, rejected', [
+    ('AppleTV', 'rateTapped', ('', 'settings', 'help'), ('reviewed',)),
+    ('iPhone', 'ratingRequested', ('',), ('shown',)),
+    ('iPad', 'ratingDeferred', ('watchTime', 'settling', 'cooldown', 'playback', 'ad'), ('', 'unrecognized')),
+])
+def test_rating_events_keep_only_known_details(setup, platform, name, allowed, rejected):
+    from datetime import datetime, timezone
+    db, _, client, identifier = setup
+    assert register(client, identifier).status_code == 200
+    today = datetime.now(timezone.utc).date().isoformat()
+    events = [{'name': name, 'detail': detail, 'day': today} for detail in allowed + rejected]
+    response = client.post(f'/v1/installations/{identifier}/usage',
+                           headers={'Authorization': f'Bearer {SECRET}'},
+                           json={'platform': platform, 'version': '1.11', 'events': events})
+    assert response.json() == {'accepted': len(allowed)}
+    with db.connection() as connection:
+        rows = connection.execute('SELECT platform, name, detail FROM usage_events')
+        assert {tuple(row) for row in rows} == {(platform, name, detail) for detail in allowed}

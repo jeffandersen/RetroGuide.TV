@@ -74,6 +74,30 @@ struct RatingPromptPacingTests {
     private let minute = ScheduleConstants.secondsPerMinute
     private let day: TimeInterval = 86_400
 
+    @Test("A guide return records only the first reason a prompt was deferred")
+    func guideReturnDecision() throws {
+        let (calendar, now) = try chicagoEvening()
+        var pacing = RatingPromptPacing()
+        func decide(optedOut: Bool = false, purchase: Bool = false, settled: Bool = true,
+                    playing: Bool = true, ad: Bool = false) -> RatingPromptPacing.Decision {
+            pacing.decision(version: "1", choseToRate: optedOut, boughtPro: purchase,
+                            hasSettled: settled, isPlaying: playing, blockedByAd: ad, now: now)
+        }
+        #expect(decide(settled: false, playing: false) == .deferred(.watchTime))
+        #expect(decide(purchase: true, settled: false) == .request)
+        #expect(decide(optedOut: true, purchase: true) == .skip)
+        #expect(decide(purchase: true, playing: false) == .deferred(.playback))
+        #expect(decide(purchase: true, ad: true) == .deferred(.ad))
+        pacing.recordWatching(RatingPromptPacing.firstRequestAfter, at: now, calendar: calendar)
+        #expect(decide(settled: false) == .deferred(.settling))
+        #expect(decide(playing: false, ad: true) == .deferred(.playback))
+        #expect(decide(ad: true) == .deferred(.ad))
+        #expect(decide() == .request)
+        pacing.requested(version: "1", at: now)
+        #expect(decide(purchase: true) == .deferred(.cooldown))
+        #expect(decide(ad: true) == .deferred(.cooldown))
+    }
+
     private func chicagoEvening() throws -> (Calendar, Date) {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = try #require(TimeZone(identifier: "America/Chicago"))

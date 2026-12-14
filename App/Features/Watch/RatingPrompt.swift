@@ -28,33 +28,37 @@ private struct RatingPrompt: ViewModifier {
         scenePhase == .active && tuner.signal == .live
     }
 
-    private var isGoodMoment: Bool {
-        scenePhase == .active
-            && tuner.signal == .live
-            && !ads.isPresentingInterstitial
-            && !app.parentalControls.policy.isEnabled
-            && !(app.pro.access.showsAds && ads.isInterstitialDue)
+    private func returnedToGuide() {
+        guard scenePhase == .active, !app.parentalControls.policy.isEnabled else { return }
+        let blockedByAd = ads.isPresentingInterstitial || (app.pro.access.showsAds && ads.isInterstitialDue)
+        switch prompter.decisionOnGuideReturn(isPlaying: tuner.signal == .live, blockedByAd: blockedByAd) {
+        case .skip:
+            break
+        case let .deferred(reason):
+            app.recordUsage(.ratingDeferred, detail: reason.rawValue)
+        case .request:
+            prompter.requested()
+            app.recordUsage(.ratingRequested)
+            requestReview()
+        }
     }
 
     func body(content: Content) -> some View {
         content
+            .onChange(of: isCountingWatchTime, initial: true) { _, watching in
+                prompter.setWatching(watching)
+            }
+            .onDisappear { prompter.setWatching(false) }
             .task(id: isCountingWatchTime) {
                 guard isCountingWatchTime else { return }
-                var counted = ContinuousClock.now
                 while !Task.isCancelled {
-                    // Ends early when counting stops; the partial time is still saved.
-                    try? await Task.sleep(for: Timing.saveInterval)
-                    let now = ContinuousClock.now
-                    prompter.recordWatching((now - counted) / .seconds(1))
-                    counted = now
+                    do {
+                        try await Task.sleep(for: Timing.saveInterval)
+                    } catch { return }
+                    prompter.flushWatching()
                 }
             }
-            .onChange(of: finishedTasks) {
-                guard isGoodMoment, prompter.isRequestDue else { return }
-                prompter.requested()
-                app.recordUsage(.ratingRequested)
-                requestReview()
-            }
+            .onChange(of: finishedTasks) { returnedToGuide() }
     }
 }
 

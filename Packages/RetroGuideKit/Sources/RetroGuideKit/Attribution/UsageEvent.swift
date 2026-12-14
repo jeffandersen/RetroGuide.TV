@@ -53,7 +53,9 @@ public struct UsageEvent: Codable, Hashable, Sendable {
         /// The app asked the system to show its rating prompt (the system decides
         /// whether it appears; there's no way to know if someone rated).
         case ratingRequested
-        /// The viewer chose Rate in Settings.
+        /// The first unmet condition on a guide return. Detail: ``RatingPromptPacing/Deferral``.
+        case ratingDeferred
+        /// The viewer opened Rate from Settings or Help. Older versions sent no detail.
         case rateTapped
     }
 

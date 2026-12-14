@@ -4,6 +4,18 @@ import Testing
 
 @Suite("Usage ledger")
 struct UsageLedgerTests {
+    @Test("Repeated visits to the guide send each deferral reason at most once per day")
+    func ratingDeferrals() async {
+        let ledger = UsageLedger(file: file())
+        let now = Date.now
+        for reason in RatingPromptPacing.Deferral.allCases {
+            let event = UsageEvent(.ratingDeferred, detail: reason.rawValue, on: now)
+            #expect(await ledger.record(event))
+            #expect(await !ledger.record(event))
+        }
+        #expect(await ledger.pendingCount == RatingPromptPacing.Deferral.allCases.count)
+    }
+
     private func file() -> URL {
         FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString).appendingPathComponent("usage.json")
     }

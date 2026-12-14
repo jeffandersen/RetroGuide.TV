@@ -21,6 +21,7 @@ final class RatingPrompter {
 
     private var pacing: RatingPromptPacing
     private let defaults: UserDefaults
+    private var watchingSince: ContinuousClock.Instant?
     private let createdAt = Date.now
 
     init(defaults: UserDefaults = .standard) {
@@ -29,15 +30,26 @@ final class RatingPrompter {
         self.pacing = stored ?? RatingPromptPacing()
     }
 
-    var isRequestDue: Bool {
-        guard !defaults.bool(forKey: Key.choseToRate) else { return false }
-        if defaults.bool(forKey: Key.boughtPro), pacing.allowsRequestAfterPurchase() { return true }
-        return Date.now.timeIntervalSince(createdAt) >= Timing.settleTime
-            && pacing.isRequestDue(version: AppIdentity.version)
+    func decisionOnGuideReturn(isPlaying: Bool, blockedByAd: Bool) -> RatingPromptPacing.Decision {
+        flushWatching()
+        let now = Date.now
+        return pacing.decision(version: AppIdentity.version,
+                               choseToRate: defaults.bool(forKey: Key.choseToRate),
+                               boughtPro: defaults.bool(forKey: Key.boughtPro),
+                               hasSettled: now.timeIntervalSince(createdAt) >= Timing.settleTime,
+                               isPlaying: isPlaying, blockedByAd: blockedByAd, now: now)
     }
 
-    func recordWatching(_ duration: TimeInterval) {
-        pacing.recordWatching(duration)
+    func setWatching(_ watching: Bool, now: ContinuousClock.Instant = .now) {
+        flushWatching(now: now)
+        watchingSince = watching ? now : nil
+    }
+
+    /// Include the time since the last save before deciding on a guide return.
+    func flushWatching(now: ContinuousClock.Instant = .now) {
+        guard let start = watchingSince, now > start else { return }
+        watchingSince = now
+        pacing.recordWatching((now - start) / .seconds(1))
         save()
     }
 

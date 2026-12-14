@@ -60,7 +60,8 @@ EVENTS = {
     'libraryLoad': {f'{k}.{o}.{t}' for k in LOAD_KINDS for o in LOAD_OUTCOMES for t in LOAD_TIMES},
     'proPurchase': PURCHASE_STEPS,
     'ratingRequested': {''},
-    'rateTapped': {''},
+    'ratingDeferred': {'watchTime', 'settling', 'cooldown', 'playback', 'ad'},
+    'rateTapped': {'', 'settings', 'help'},
 }
 # Crashes and hangs MetricKit reported (iPhone and iPad), by the build they happened in.
 BUILD = re.compile(r'[0-9]{8}\.[0-9]{1,3}')

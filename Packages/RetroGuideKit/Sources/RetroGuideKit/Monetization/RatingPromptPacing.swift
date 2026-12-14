@@ -9,6 +9,16 @@ import Foundation
 ///   shows the request at most three times a year).
 /// - After that: rarely (more viewing time, a new version and a long cooldown).
 public struct RatingPromptPacing: Codable, Sendable, Hashable {
+    public enum Deferral: String, Sendable, CaseIterable {
+        case watchTime, settling, cooldown, playback, ad
+    }
+
+    public enum Decision: Equatable, Sendable {
+        case skip
+        case deferred(Deferral)
+        case request
+    }
+
     /// Watching time before the first request.
     public static let firstRequestAfter: TimeInterval = 30 * ScheduleConstants.secondsPerMinute
     /// Calendar time between the first request and the follow-up. Apple's
@@ -55,6 +65,22 @@ public struct RatingPromptPacing: Codable, Sendable, Hashable {
     /// whether to show it, at most three times a year).
     public func allowsRequestAfterPurchase(now: Date = .now) -> Bool {
         watchedAtLastRequest == nil || hasPassed(days: Self.daysBeforeFollowUp, by: now)
+    }
+
+    /// Evaluate the viewing requirements before transient blockers so a tune or ad
+    /// is only counted when a request would otherwise have been due.
+    public func decision(version: String, choseToRate: Bool, boughtPro: Bool, hasSettled: Bool,
+                         isPlaying: Bool, blockedByAd: Bool, now: Date = .now) -> Decision {
+        guard !choseToRate else { return .skip }
+        if !boughtPro || !allowsRequestAfterPurchase(now: now) {
+            guard isRequestDue(version: version, now: now) else {
+                return .deferred(watchedAtLastRequest == nil ? .watchTime : .cooldown)
+            }
+            guard hasSettled else { return .deferred(.settling) }
+        }
+        guard isPlaying else { return .deferred(.playback) }
+        guard !blockedByAd else { return .deferred(.ad) }
+        return .request
     }
 
     /// Only the first request has been made. Pacing saved before requests
