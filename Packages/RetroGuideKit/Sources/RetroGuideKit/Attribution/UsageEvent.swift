@@ -179,10 +179,16 @@ public struct UsageEvent: Codable, Hashable, Sendable {
         /// Plex's sign-in page or plex.tv/link was opened from setup.
         case plexSignInOpened
         case plexServers
+        case plexSearchAgain
+        case plexSwitchAccount
+        case guidePreview
+        case noServerHelp
         case jellyfinFind
         /// The Jellyfin search found at least one server it can connect to.
         case jellyfinFound
         case jellyfinAddress
+        case jellyfinSearchAgain
+        case jellyfinAddressSubmitted
         case jellyfinSignIn
         case libraries
         case failed
@@ -194,6 +200,7 @@ public struct UsageEvent: Codable, Hashable, Sendable {
         case plexNoServers
         /// The Jellyfin search found nothing on this network.
         case jellyfinFoundNone
+        case jellyfinInvalidAddress
         /// The Jellyfin search found only servers that don't offer HTTPS.
         case jellyfinFoundNotSecure
         /// The Jellyfin search found only servers whose certificate isn't trusted.

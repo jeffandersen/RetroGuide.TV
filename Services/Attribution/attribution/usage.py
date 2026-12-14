@@ -15,13 +15,14 @@ SERVERS = {'none', 'plex', 'jellyfin', 'jellyfin+plex'}
 REASONS = {'timeout', 'offline', 'unreachable', 'notSecure', 'certificate', 'unauthorized',
            'serverError', 'rejected', 'unreadable', 'badAddress', 'cancelled', 'interrupted',
            'noLibraries', 'player', 'didNotStart', 'other'}
-PROBLEMS = {'plexNoServers', 'jellyfinFoundNone', 'jellyfinFoundNotSecure', 'jellyfinFoundUntrusted',
+PROBLEMS = {'plexNoServers', 'jellyfinFoundNone', 'jellyfinInvalidAddress', 'jellyfinFoundNotSecure', 'jellyfinFoundUntrusted',
             'jellyfinNotSecure', 'jellyfinUntrusted', 'jellyfinNoAnswer', 'jellyfinUnencryptedChosen',
             'jellyfinNotSecureInternet', 'jellyfinLocalNetworkBlocked', 'plexLocalNetworkBlocked',
             'jellyfinLocalNetworkRefused', 'plexLocalNetworkRefused', 'plexSignInClosed', 'plexCodeExpired'}
 # UsageEvent.SetupStep and UsageEvent.Location in the app.
 STEPS = {'welcome', 'plexLink', 'plexSignInOpened', 'plexServers', 'jellyfinFind', 'jellyfinFound',
-         'jellyfinAddress', 'jellyfinSignIn', 'libraries', 'failed'}
+         'plexSearchAgain', 'plexSwitchAccount', 'guidePreview', 'noServerHelp',
+         'jellyfinSearchAgain', 'jellyfinAddressSubmitted', 'jellyfinAddress', 'jellyfinSignIn', 'libraries', 'failed'}
 LOCATIONS = {'home', 'away'}
 # UsageEvent.Player, TuneTime, WatchTime, ProEntry and PurchaseStep in the app.
 PLAYERS = ('retroguide', 'apple')
