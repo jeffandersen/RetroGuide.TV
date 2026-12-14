@@ -1,7 +1,33 @@
 import json
 from datetime import date, datetime, timedelta, timezone
 
-from attribution.dashboard_data import app_store, take_home
+from attribution.dashboard_data import app_store, pro, take_home
+
+
+def test_rating_activity_counts_distinct_installations_in_range():
+    def row(install, platform, name, detail='', day='2026-01-10'):
+        return dict(installation=install, platform=platform, name=name, detail=detail, day=day)
+
+    usage = [
+        row('old', 'iPad', 'ratingRequested', day='2026-01-09'),
+        row('tv', 'AppleTV', 'rateTapped'),
+        row('tv', 'AppleTV', 'rateTapped', 'settings'),
+        row('tv', 'AppleTV', 'rateTapped', 'help'),
+        row('phone', 'iPhone', 'ratingDeferred', 'ad'),
+        row('phone', 'iPhone', 'ratingDeferred', 'ad', '2026-01-11'),
+        row('phone', 'iPhone', 'ratingDeferred', 'playback'),
+        row('phone', 'iPhone', 'ratingRequested'),
+        row('phone', 'iPhone', 'ratingRequested', day='2026-01-11'),
+    ]
+    rating = pro(usage, date(2026, 1, 10))['rating']
+    assert rating['ratingRequested'] == rating['rateTapped'] == 1
+    assert rating['deferred'] == {'ad': 1, 'playback': 1}
+    assert rating['tvSources'] == {'help': 1, 'settings': 1}
+    assert rating['byPlatform'] == [
+        {'platform': 'iPhone', 'requests': 1, 'manual': 0},
+        {'platform': 'iPad', 'requests': 0, 'manual': 0},
+        {'platform': 'AppleTV', 'requests': 0, 'manual': 1},
+    ]
 
 
 def test_store_separates_product_page_and_list_downloads(tmp_path):

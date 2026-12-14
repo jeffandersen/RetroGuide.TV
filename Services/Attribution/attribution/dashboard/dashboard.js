@@ -435,6 +435,34 @@ const PURCHASE_STEPS = {
   started: 'Tapped Buy', completed: 'Bought', pending: 'Waiting for approval', cancelled: 'Cancelled',
   failed: 'Failed', unverified: 'Paid, not verified',
 };
+const RATING_DEFERRALS = {
+  watchTime: 'Too little watch time',
+  settling: 'First two minutes',
+  cooldown: 'Between requests',
+  playback: 'Playback not live',
+  ad: 'Ad due or showing',
+};
+
+function renderRatings(rating) {
+  const store = latest?.appStore?.ratings ?? [];
+  const rows = store.map(r => [countryName({ country: r.region, region: r.region }), count(r.count), `${r.average.toFixed(1)} ★`]);
+  document.getElementById('ratings').replaceChildren(table([['Storefront'], ['Ratings', true], ['Average', true]], rows));
+  const platforms = (rating.byPlatform ?? []).map(r => [
+    PLATFORM_NAMES[r.platform] ?? r.platform,
+    r.platform === 'AppleTV' ? '—' : count(r.requests), count(r.manual),
+  ]);
+  platforms.push(['All devices', count(rating.ratingRequested), count(rating.rateTapped)]);
+  document.getElementById('rating-platforms').replaceChildren(
+    table([['Device'], ['Requested', true], ['Opened Rate', true]], platforms));
+  const routes = rating.tvSources ?? {};
+  const tv = document.getElementById('rating-tv');
+  tv.textContent = `Apple TV devices by source · Settings ${count(routes.settings ?? 0)} · Help and About ${count(routes.help ?? 0)}`;
+  tv.hidden = !Object.keys(routes).length;
+  const deferrals = Object.entries(rating.deferred ?? {}).sort((a, b) => b[1] - a[1]);
+  document.getElementById('rating-deferrals').replaceChildren(deferrals.length
+    ? table([['Reason'], ['Devices', true]], deferrals.map(([k, n]) => [RATING_DEFERRALS[k] ?? k, count(n)]))
+    : el('p', { class: 'empty' }, 'No deferral reports in this period.'));
+}
 
 /** Each share uses the preceding step unless the rows are independent totals. */
 function steps(container, rows, showShares = true) {
@@ -520,14 +548,7 @@ function renderProAndStability(pro, s) {
   byId('pro-entries').replaceChildren(table([['From'], ['Devices', true]], pro.entries.map(([e, n]) => [PRO_ENTRIES[e] ?? e, count(n)])));
   byId('pro-steps').replaceChildren(table([['Step'], ['Devices', true]],
     pro.steps.filter(([, n]) => n).map(([step, n]) => [PURCHASE_STEPS[step] ?? step, count(n)])));
-  const asked = pro.rating;
-  byId('ratings-note').textContent = 'App Store star ratings, all versions, refreshed every 3 hours · and what the app did in the range (from 1.11.5)';
-  const store = latest?.appStore?.ratings ?? [];
-  byId('ratings').replaceChildren(table([['Where'], ['Count', true], ['Average', true]], [
-    ...store.map(r => [countryName({ country: r.region, region: r.region }), count(r.count), `${r.average.toFixed(1)} ★`]),
-    ['Devices the app asked to rate', count(asked.ratingRequested), ''],
-    ['Devices that tapped Rate in Settings', count(asked.rateTapped), ''],
-  ]));
+  renderRatings(pro.rating);
   byId('crashes').replaceChildren(table([['Build'], ['Crashed', true], ['Hung', true]],
     s.builds.map(b => [b.build, count(b.crashed), count(b.hung)])));
   byId('systems').replaceChildren(table([['System'], ['Devices', true]], s.systems.map(([name, n]) => [name, count(n)])));

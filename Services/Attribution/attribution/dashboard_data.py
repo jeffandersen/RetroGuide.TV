@@ -252,6 +252,8 @@ def pro(usage, usage_start):
     Where-from and purchase steps are recorded from 1.11.4 on (earlier: 'unknown')."""
     start = usage_start.isoformat()
     entries, steps, rating = defaultdict(set), defaultdict(set), defaultdict(set)
+    by_platform = {platform: defaultdict(set) for platform in PLATFORMS}
+    deferred, tv_sources = defaultdict(set), defaultdict(set)
     for r in usage:
         if r['day'] < start:
             continue
@@ -261,9 +263,24 @@ def pro(usage, usage_start):
             steps[r['detail']].add(r['installation'])
         elif r['name'] in ('ratingRequested', 'rateTapped'):
             rating[r['name']].add(r['installation'])
+            if r['platform'] in by_platform:
+                by_platform[r['platform']][r['name']].add(r['installation'])
+            if r['name'] == 'rateTapped' and r['platform'] == 'AppleTV':
+                # The original QR code was available only from the main Settings screen.
+                tv_sources[r['detail'] or 'settings'].add(r['installation'])
+        elif r['name'] == 'ratingDeferred':
+            deferred[r['detail']].add(r['installation'])
     return {'entries': sorted(((e, len(i)) for e, i in entries.items()), key=lambda x: -x[1]),
             'steps': [(s, len(steps.get(s, ()))) for s in PURCHASE_STEPS],
-            'rating': {k: len(rating.get(k, ())) for k in ('ratingRequested', 'rateTapped')}}
+            'rating': {
+                'ratingRequested': len(rating['ratingRequested']),
+                'rateTapped': len(rating['rateTapped']),
+                'byPlatform': [{'platform': platform, 'requests': len(events['ratingRequested']),
+                                'manual': len(events['rateTapped'])}
+                               for platform, events in by_platform.items() if platform != 'Mac' or events],
+                'tvSources': {k: len(v) for k, v in sorted(tv_sources.items())},
+                'deferred': {k: len(v) for k, v in sorted(deferred.items())},
+            }}
 
 def stability(usage, systems, usage_start):
     """Devices with a crash or hang (MetricKit, iPhone and iPad) per build, and devices
