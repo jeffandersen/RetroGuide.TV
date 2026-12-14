@@ -146,3 +146,6 @@ tr.group td { color: var(--ink-2); font-weight: 600; padding-top: 10px; border-b
 .weekly summary .note { display: inline; margin-left: 6px; font-weight: 400; }
 .weekly summary:focus-visible { outline: 2px solid currentColor; }
 .weekly .grid { margin-top: 8px; }
+.weekly td:first-child, .weekly th { white-space: normal; overflow-wrap: anywhere; }
+.weekly th.n { text-wrap: balance; }
+.weekly th:first-child { width: 48%; }
