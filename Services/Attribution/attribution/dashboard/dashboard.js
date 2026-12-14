@@ -25,6 +25,7 @@ const REASONS = {
   noLibraries: 'No libraries', player: 'Player error', didNotStart: 'Picture never started', other: 'Other',
   plexNoServers: 'Plex: no servers on account', plexSignInClosed: 'Plex: sign-in closed', plexCodeExpired: 'Plex: code expired',
   plexLocalNetworkBlocked: 'Plex: asked for local network', plexLocalNetworkRefused: 'Plex: local network refused',
+  jellyfinInvalidAddress: 'Jellyfin address format',
   jellyfinFoundNone: 'Jellyfin: none found', jellyfinFoundNotSecure: 'Jellyfin: found, not secure',
   jellyfinFoundUntrusted: 'Jellyfin: found, untrusted', jellyfinNotSecure: 'Jellyfin: not secure',
   jellyfinNotSecureInternet: 'Jellyfin: not secure (internet)', jellyfinUntrusted: 'Jellyfin: untrusted',
@@ -107,11 +108,11 @@ function renderStatus(data) {
   const starts = dayStarts(data);
   document.querySelectorAll('[data-day]').forEach(span => { span.textContent = `day starts ${starts[span.dataset.day]}`; });
   document.getElementById('days-note').textContent =
-    `Days don't all start at the same time. Installs and purchases: ${starts.local}. ` +
-    `App activity: ${starts.usage}` + (data.usageDays === 'local' ? '' : ', because the app counts world-clock (UTC) days') +
+    `Installs and purchases reset at ${starts.local}. ` +
+    `Activity resets at ${starts.usage}. Versions before 1.11.7 send UTC dates. Newer versions send US Central dates` +
     (data.since.activity ? ` (recorded since ${shortDay(data.since.activity)})` : '') + '. ' +
-    `Take-home: ${starts.pacific}, Apple's Pacific days, a day behind. ` +
-    `Apple's store numbers: ${starts.apple}, one to two days behind. Ratings: refreshed every 3 hours.`;
+    `Apple reports proceeds on Pacific days starting at ${starts.pacific}. ` +
+    `Store reports use UTC days starting at ${starts.apple} and may lag by several days. Ratings refresh every 3 hours.`;
 }
 
 /** The time on the dashboard's clock when a day starts in each kind of day the page counts (moves with daylight saving). */
@@ -534,6 +535,54 @@ function renderProAndStability(pro, s) {
 
 // ---- Loading ----------------------------------------------------------------
 
+function renderWeekly(report) {
+  const box = document.getElementById('weekly');
+  box.hidden = !report;
+  if (!report) return;
+  const period = row => shortDay(row.start) + ' – ' + shortDay(row.end);
+  const updated = new Date(report.asOf * 1000);
+  const current = report.reach.at(-1);
+  const change = current.searchDownloads - report.reach[0].searchDownloads;
+  const delta = change > 0 ? '+' + count(change) : count(change);
+  document.getElementById('weekly-note').textContent =
+    `${period(current)} · ${count(current.searchDownloads)} search downloads (${delta}) · Updated ${updated.toLocaleString()}`;
+  document.getElementById('weekly-dates').textContent =
+    `Discovery through ${shortDay(report.discoveryThrough)} · Downloads through ${shortDay(report.downloadsThrough)}`;
+  function compare(id, data, fields) {
+    const headers = [['Measure'], ...data.map(r => [period(r), true])];
+    const rows = fields.map(([label, key]) => [label, ...data.map(r => {
+      const value = typeof key === 'function' ? key(r) : r[key];
+      return value == null ? NOT_REPORTED : typeof value === 'number' ? count(value) : value;
+    })]);
+    document.getElementById(id).replaceChildren(table(headers, rows));
+  }
+  compare('weekly-search', report.reach, [
+    ['Search impressions', 'searchImpressions'], ['First downloads from search', 'searchDownloads'],
+    ['US iPhone search impressions', 'phoneImpressions'], ['US iPhone search downloads', 'phoneDownloads'],
+    ['US iPhone downloads per 100 impressions', r => r.phoneImpressions ? (100*r.phoneDownloads/r.phoneImpressions).toFixed(2) : null],
+    ['First downloads from web and app links', 'referrals'], ['All first downloads', 'allDownloads']
+  ]);
+  document.getElementById('weekly-website').hidden = !report.website?.length;
+  if (report.website?.length) {
+    compare('weekly-links', report.website, [['Plex', 'plex'], ['Jellyfin', 'jellyfin'], ['Retro TV', 'retro']]);
+  }
+  compare('weekly-pages', report.pages, [
+    ['Impressions', 'impressions'], ['Page views', 'views'], ['First downloads', 'downloads'],
+    ['From search', 'search'], ['Pro purchases', 'purchases']
+  ]);
+  const action = key => row => row.milestones ? row[key] : null;
+  compare('weekly-setup', report.setup, [
+    ['Registrations', 'registrations'], ['Played a program', 'watched'],
+    ['Started watching', r => percent(r.watched, r.registrations)], ['Watched 15 minutes', 'minutes15'],
+    ['No server found', 'noServer'], ['Empty Plex account', 'plexEmpty'], ['Empty Jellyfin search', 'jellyfinEmpty'],
+    ['Both empty', 'both'], ['Opened address entry after empty search', 'manual'],
+    ['Connected despite empty results', 'connected'], ['Watched despite empty results', 'recovered'],
+    ['Tried another connection after empty results', action('retries')], ['Also connected', action('retryConnected')],
+    ['Opened server help', action('help')], ['Previewed guide', action('preview')],
+    ['Previewed and watched', action('previewWatched')], ['Paid purchases', 'paid'], ['Refunds processed', 'refunds']
+  ]);
+}
+
 function render(data) {
   latest = data;
   renderStatus(data);
@@ -546,6 +595,7 @@ function render(data) {
   renderFunnel(data.funnel);
   renderTables(data);
   renderStore(data.appStore);
+  renderWeekly(data.weekly);
   renderRetention(data.retention);
   renderPlayback(data.playback);
   renderProAndStability(data.pro, data.stability);

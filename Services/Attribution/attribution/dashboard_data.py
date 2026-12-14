@@ -113,11 +113,46 @@ def summary(path, days, now=None):
         'recent': recent(paid, usage, zone, start),
         'takeHome': take_home(os.getenv('DASHBOARD_PROCEEDS_FILE'), paid, today, usage_today, usage_start),
         'appStore': app_store(os.getenv('DASHBOARD_STORE_FILE'), usage_start if days else None),
+        'weekly': weekly_comparison(os.getenv('DASHBOARD_WEEKLY_FILE')),
         'retention': retention(installs, usage, usage_start, usage_today, since['activity']),
         'playback': playback(usage, usage_start),
         'pro': pro(usage, usage_start),
         'stability': stability(usage, systems, usage_start),
     }
+
+def weekly_comparison(path):
+    """Expose only the dates and counts used by the optional weekly tables."""
+    if not path:
+        return None
+
+    def period(row, fields, required=False):
+        dates = {k: date.fromisoformat(row[k]).isoformat() for k in ('start', 'end')}
+        values = {k: row[k] for k in fields.split() if required or k in row}
+        if any(type(v) is not int for v in values.values()):
+            raise ValueError('Invalid weekly count')
+        return {**dates, **values}
+
+    try:
+        data = json.loads(Path(path).read_text())
+        if (type(data['asOf']) is not int or len(data['reach']) != 2 or len(data['setup']) != 2
+                or not data['pages']):
+            return None
+        reach = 'allDownloads searchImpressions searchDownloads phoneImpressions phoneDownloads referrals'
+        setup = ('registrations watched minutes15 noServer plexEmpty jellyfinEmpty both manual '
+                 'connected recovered paid refunds retries retryConnected preview help previewWatched')
+        return {
+            'asOf': data['asOf'],
+            'discoveryThrough': date.fromisoformat(data['discoveryThrough']).isoformat(),
+            'downloadsThrough': date.fromisoformat(data['downloadsThrough']).isoformat(),
+            'reach': [period(row, reach, True) for row in data['reach']],
+            'setup': [dict(period(row, setup, True), milestones=row.get('milestones') is True)
+                      for row in data['setup']],
+            'pages': [period(row, 'impressions views downloads search purchases') for row in data['pages']],
+            'website': [period(row, 'plex jellyfin retro') for row in data.get('website', [])],
+        }
+    except (ValueError, OSError, KeyError, TypeError, AttributeError):
+        return None
+
 
 def app_store(path, usage_start):
     """Apple's App Store reports over the range: totals, and the App Store figures by

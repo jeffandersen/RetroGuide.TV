@@ -49,3 +49,27 @@ def test_estimates_stay_provisional_after_stable_payouts_and_refunds(tmp_path):
     assert amounts['today'] == {'amount': 8.49, 'estimated': True}
     assert amounts['yesterday'] == {'amount': 0, 'estimated': False}
     assert amounts['allTime'] == {'amount': 30.98, 'estimated': True}
+
+
+def test_weekly_tables_expose_only_aggregate_counts(tmp_path):
+    from attribution.dashboard_data import weekly_comparison
+    path = tmp_path / 'weekly.json'
+    period = dict(start='2025-02-03', end='2025-02-09')
+    search = dict(period, allDownloads=10, searchImpressions=100, searchDownloads=5,
+                  phoneImpressions=60, phoneDownloads=4, referrals=1)
+    setup = dict(period, registrations=10, watched=3, minutes15=2, noServer=3, plexEmpty=2,
+                 jellyfinEmpty=2, both=1, manual=1, connected=1, recovered=1, paid=1, refunds=0,
+                 retries=1, retryConnected=1, preview=2, help=1, previewWatched=1, milestones=True)
+    data = dict(asOf=100, discoveryThrough=period['end'], downloadsThrough=period['end'],
+                reach=[search, search], setup=[setup, setup], pages=[dict(period, downloads=3)],
+                website=[dict(period, plex=1, other='unused')], notes='unused')
+    path.write_text(json.dumps(data))
+    result = weekly_comparison(path)
+    assert 'unused' not in json.dumps(result)
+    assert result['pages'] == [dict(period, downloads=3)]
+    assert result['website'] == [dict(period, plex=1)]
+    assert result['setup'][0]['milestones'] is True
+    assert 'purchases' not in result['pages'][0]
+    for invalid in (None, {}, dict(data, reach=[None, search]), dict(data, pages=[dict(period, views='bad')])):
+        path.write_text(json.dumps(invalid))
+        assert weekly_comparison(path) is None

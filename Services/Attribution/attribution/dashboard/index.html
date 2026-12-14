@@ -38,6 +38,32 @@
   <h2 class="section">Today <span class="note">so far · each card says when its day starts</span></h2>
   <section class="tiles" id="tiles" aria-label="Today"></section>
 
+  <details class="weekly" id="weekly" hidden>
+    <summary>Weekly comparisons <span class="note" id="weekly-note"></span></summary>
+    <section class="grid two">
+      <article class="card">
+        <h2>App Store search</h2>
+        <p class="note">Seven days with both reports available. The latest counts can change. Dates use UTC.</p>
+        <div id="weekly-search"></div>
+        <div id="weekly-website" hidden>
+          <h2 class="spaced">First downloads from website links</h2>
+          <p class="note">Apple reports campaign results only when enough downloads qualify. Missing counts are unknown.</p>
+          <div id="weekly-links"></div>
+        </div>
+        <h2 class="spaced">Retro product page</h2>
+        <p class="note" id="weekly-dates"></p>
+        <div id="weekly-pages"></div>
+        <p class="note">A dash means Apple reported no figure. The page and search can count the same download. Purchases are net of refunds.</p>
+      </article>
+      <article class="card">
+        <h2>First eight hours after registration</h2>
+        <p class="note">Full weeks by local registration time. Counts include each installation once per row, using the time events arrived.</p>
+        <div id="weekly-setup"></div>
+        <p class="note">An empty server list can mean missing access or no server. Setup actions appear once reported by an updated app. Sales cover all installations for the full week.</p>
+      </article>
+    </section>
+  </details>
+
   <div class="range-row">
     <div class="ranges" role="group" aria-label="Range for the charts and tables below">
       <button type="button" data-days="7">7 days</button>
