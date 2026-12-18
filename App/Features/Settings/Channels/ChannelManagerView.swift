@@ -10,6 +10,7 @@ struct ChannelManagerView: View {
 
     @Environment(AppModel.self) private var app
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.scenePhase) private var scenePhase
     @Environment(\.theme) private var theme
     @State private var query = ""
     @State private var filter = Filter.all
@@ -17,9 +18,17 @@ struct ChannelManagerView: View {
     @State private var confirmsDiscard = false
     @FocusState private var orderFocus: ChannelOrderFocus?
 
+    private var shouldRefreshOrder: Bool {
+        scenePhase == .active && app.settingsSync.canWatchChannelOrder
+    }
+
     var body: some View {
         SettingsPage(title: String(localized: "Channels"), onExit: remoteExit) {
             channelBrowser
+        }
+        .task(id: shouldRefreshOrder) {
+            guard shouldRefreshOrder else { return }
+            await app.settingsSync.watchChannelOrder()
         }
         #if os(iOS)
         .navigationBarBackButtonHidden(orderDraft != nil)

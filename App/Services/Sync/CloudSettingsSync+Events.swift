@@ -74,20 +74,25 @@ extension CloudSettingsSync: CKSyncEngineDelegate {
                     try replica.merge(value)
                     fields[record.recordID.recordName] = CloudSettingsRecords.fields(record)
                 }
+                let priorOrder = state.replica.records[SharedSettings.channelOrderKey]?.revision
                 state.replica = replica
                 state.systemFields = fields
                 try persist()
+                channelDiagnostics.downloaded(replica, after: priorOrder)
                 settingsRevision += 1
             case .sentRecordZoneChanges(let sent):
                 for record in sent.savedRecords {
                     let setting = try CloudSettingsRecords.decode(record, zoneID: zoneID)
                     state.replica.acknowledge(setting)
+                    channelDiagnostics.uploaded(setting)
                     state.systemFields[record.recordID.recordName] = CloudSettingsRecords.fields(record)
                 }
                 for failed in sent.failedRecordSaves {
                     if failed.error.code == .serverRecordChanged, let record = failed.error.serverRecord {
                         let setting = try CloudSettingsRecords.decode(record, zoneID: zoneID)
+                        let priorOrder = state.replica.records[SharedSettings.channelOrderKey]?.revision
                         try state.replica.merge(setting)
+                        channelDiagnostics.downloaded(state.replica, after: priorOrder)
                         state.systemFields[record.recordID.recordName] = CloudSettingsRecords.fields(record)
                         // The local value may still be the winner. Re-submit it
                         // with the server's change tag, not a blind overwrite.

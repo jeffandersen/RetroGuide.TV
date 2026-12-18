@@ -3,6 +3,10 @@ import Foundation
 /// The portable part of a viewer's setup. No server addresses, tokens, media
 /// files, generated timelines, PINs, entitlements or playback sessions are stored.
 public struct SharedSettings: Sendable {
+    private static let lineupPrefix = "lineup"
+    private static let orderSuffix = "/customChannelOrder"
+    public static let channelOrderKey = lineupPrefix + orderSuffix
+
     public var themeID: String?
     public var showsScanlines = true
     public var scheduleGrid = ScheduleGrid.continuous
@@ -28,7 +32,7 @@ public struct SharedSettings: Sendable {
         try result.put(commercials.count, "commercials/count")
         try Self.putMembers(commercials.libraryIDs, "commercialLibraries", into: &result)
         try Self.putMembers(favoriteIDs, "favorites", into: &result)
-        try Self.putLineup(lineup, prefix: "lineup", into: &result)
+        try Self.putLineup(lineup, prefix: Self.lineupPrefix, into: &result)
         for (id, value) in audioRules { try result.put(value, SettingsValues.key("audio", id)) }
         for (id, value) in subtitleRules { try result.put(value, SettingsValues.key("subtitles", id)) }
         for (id, value) in subtitleOffsets { try result.put(value, SettingsValues.key("subtitleOffsets", id)) }
@@ -53,7 +57,7 @@ public struct SharedSettings: Sendable {
         commercials.count = try values.get(CommercialBreakSettings.Count.self, "commercials/count") ?? .one
         commercials.libraryIDs = Set(try values.members(Bool.self, "commercialLibraries").filter(\.value).keys)
         favoriteIDs = Set(try values.members(Bool.self, "favorites").filter(\.value).keys)
-        lineup = try Self.lineup(in: values, prefix: "lineup")
+        lineup = try Self.lineup(in: values, prefix: Self.lineupPrefix)
         audioRules = try values.members(AudioRule.self, "audio")
         subtitleRules = try values.members(SubtitleRule.self, "subtitles")
         subtitleOffsets = try values.members(TimeInterval.self, "subtitleOffsets")
@@ -77,7 +81,7 @@ public struct SharedSettings: Sendable {
         try putMembers(lineup.hiddenChannelIDs, prefix + "/hidden", into: &values)
         try putMembers(Set(lineup.disabledSources.map(\.rawValue)), prefix + "/disabled", into: &values)
         if let order = lineup.customChannelOrder {
-            try values.put(order, prefix + "/customChannelOrder")
+            try values.put(order, prefix + orderSuffix)
         }
         for channel in lineup.customChannels {
             var legacy = channel
@@ -106,7 +110,7 @@ public struct SharedSettings: Sendable {
         result.simulcastLimit = try values.get(SimulcastLimit.self, prefix + "/simulcast") ?? .two
         result.hiddenChannelIDs = Set(try values.members(Bool.self, prefix + "/hidden").filter(\.value).keys)
         result.disabledSources = Set(try values.members(Bool.self, prefix + "/disabled").filter(\.value).keys.compactMap(ChannelSource.init(rawValue:)))
-        result.customChannelOrder = try values.get([String].self, prefix + "/customChannelOrder")
+        result.customChannelOrder = try values.get([String].self, prefix + orderSuffix)
         result.orderingOverrides = try values.members(String.self, prefix + "/order")
             .reduce(into: [:]) { overrides, entry in
                 if let ordering = SyncedOrdering.read(entry.value, full: flags[entry.key]) { overrides[entry.key] = ordering }

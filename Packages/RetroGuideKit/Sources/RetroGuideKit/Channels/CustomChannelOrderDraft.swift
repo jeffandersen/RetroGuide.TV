@@ -30,7 +30,9 @@ public struct CustomChannelOrderDraft: Sendable {
         guard source != target else { return false }
         var ids = preview(in: lineup).map(\.id)
         guard let start = ids.firstIndex(of: source), let end = ids.firstIndex(of: target) else { return false }
-        if change(in: lineup) == nil { original = ids }
+        // A remote reorder may have arrived since the last drag. Keep the
+        // preview, but compare this move with what is now saved on the device.
+        original = lineup.orderedCustomChannels(preferredOrder: lineup.customChannelOrder).map(\.id)
         ids.remove(at: start)
         ids.insert(source, at: end)
         moved = ids

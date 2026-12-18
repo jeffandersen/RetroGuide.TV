@@ -1,6 +1,7 @@
 import CloudKit
 import CryptoKit
 import Foundation
+import OSLog
 import RetroGuideKit
 
 /// Stored independently of the app's local configuration so turning sync off
@@ -60,5 +61,38 @@ enum CloudSettingsRecords {
         record.encodeSystemFields(with: encoder)
         encoder.finishEncoding()
         return encoder.encodedData
+    }
+}
+
+/// Local diagnostic counts only. No account, channel identifiers or titles.
+struct ChannelOrderDiagnostics {
+    private static let log = Logger(subsystem: "com.adamhunt.retroguide", category: "ChannelOrderSync")
+    private(set) var uploads = 0
+    private(set) var downloads = 0
+    private(set) var checks = 0
+    private(set) var missedUpdates = 0
+
+    mutating func uploaded(_ setting: SyncedSetting) {
+        guard setting.key == SharedSettings.channelOrderKey else { return }
+        uploads += 1
+        Self.log.info("Uploaded order revision \(setting.revision.counter, privacy: .public)")
+    }
+
+    mutating func downloaded(_ replica: SettingsReplica, after previous: SettingsRevision?) {
+        guard let current = replica.records[SharedSettings.channelOrderKey]?.revision, current != previous else { return }
+        downloads += 1
+        Self.log.info("Received order revision \(current.counter, privacy: .public)")
+    }
+
+    mutating func checked(missed revision: SettingsRevision?) {
+        checks += 1
+        if let revision {
+            missedUpdates += 1
+            Self.log.info("Channel check found unapplied remote revision \(revision.counter, privacy: .public)")
+        }
+    }
+
+    func checkFailed(_ error: Error) {
+        Self.log.debug("Order check failed with code \((error as NSError).code, privacy: .public)")
     }
 }

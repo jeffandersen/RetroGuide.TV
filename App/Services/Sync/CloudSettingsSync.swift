@@ -53,6 +53,15 @@ final class CloudSettingsSync {
     @ObservationIgnored private var generation = 0
     @ObservationIgnored private var corruptState = false
     @ObservationIgnored private var accountWatch: Task<Void, Never>?
+    @ObservationIgnored var channelRefresh = ChannelOrderRefresh()
+    @ObservationIgnored var channelDiagnostics = ChannelOrderDiagnostics()
+
+    var syncInFlight: Bool { task != nil }
+
+    var canWatchChannelOrder: Bool {
+        _ = settingsRevision
+        return isEnabled && !isWaitingForICloud && !needsInitialChoice && state.joined
+    }
 
     init(defaults: UserDefaults = .standard, storage: CloudSettingsStorage = CloudSettingsStorage(), zoneID: CKRecordZone.ID = CloudSettingsRecords.zoneID, automaticallySync: Bool = true) {
         self.defaults = defaults
@@ -152,6 +161,9 @@ final class CloudSettingsSync {
                 try await refreshFromServer(container.privateCloudDatabase, using: active)
                 guard isEnabled, engine === active, generation == self.generation else { return }
                 if !state.joined {
+                    // This first fetch also covers Channels. A second fetch
+                    // can race creation of the new iCloud zone.
+                    channelRefresh.initialFetchCompleted(at: .now)
                     if state.replica.records.isEmpty { try finishJoining(useLocal: true) }
                     else if hasLocalSetup?() == false { try finishJoining(useLocal: false) }
                     else { needsInitialChoice = true }
@@ -280,6 +292,9 @@ final class CloudSettingsSync {
     }
 
     func report(_ error: Error) {
+        if let pause = (error as? CKError)?.retryAfterSeconds {
+            channelRefresh.failed(at: .now, retryAfter: pause)
+        }
         let failure = error as NSError
         Logger(subsystem: "com.adamhunt.retroguide", category: "SettingsSync")
             .error("Sync failed: \(failure.domain, privacy: .public) \(failure.code, privacy: .public)")
