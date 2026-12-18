@@ -31,6 +31,17 @@ struct HelpAboutView: View {
                     SettingsRowLabel(title: String(localized: "Acknowledgements"), systemImage: "doc.text", value: nil)
                 }
             }
+            SettingsSection(String(localized: "Contributors")) {
+                VStack(alignment: .leading, spacing: DesignTokens.Spacing.xs) {
+                    Text(verbatim: "Jeff Andersen")
+                        .font(Typography.settingsBodyEmphasis)
+                        .foregroundStyle(theme.textPrimary)
+                    Text("Custom channel ordering")
+                        .font(Typography.settingsCaption)
+                        .foregroundStyle(theme.textSecondary)
+                }
+                .accessibilityElement(children: .combine)
+            }
             Text("\(AppIdentity.productName) \(AppIdentity.version) (\(AppIdentity.build)) · Open source under the MIT License")
                 .font(Typography.caption)
                 .foregroundStyle(theme.textSecondary)

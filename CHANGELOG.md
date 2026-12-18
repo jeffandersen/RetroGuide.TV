@@ -9,7 +9,8 @@ All notable changes to this project are documented here. The format is based on
 ### Added
 
 - Reorder custom channels in Settings → Channels → My Channels on iPhone,
-  iPad and Apple TV.
+  iPad and Apple TV. Thanks to [Jeff Andersen](https://github.com/jeffandersen)
+  for [contributing this feature](https://github.com/shikyo13/RetroGuide.TV/pull/3).
 - iPhone and iPad app with touch controls: swipe to change channels, tap for
   the info banner and on-screen controls, a scrollable touch guide with time
   paging, and layouts for portrait and landscape
