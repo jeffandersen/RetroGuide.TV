@@ -60,9 +60,28 @@ extension AppModel {
 
     /// Buffering, or a stream cut off and rejoined, at home or away.
     func recordStall(at location: UsageEvent.Location) {
+        #if os(iOS)
+        notePlayback(.stalled)
+        #endif
         recordUsage(.playbackStalled, detail: location.rawValue)
         recordPlayerUsage(.playerStalled, location)
     }
+
+    #if os(iOS)
+    func notePlayback(_ state: PlaybackDiagnostics.State) {
+        CrashReports.shared.note(state, player: currentPlayer == .retroguide ? .retroguide : .apple)
+    }
+
+    func noteSignal() {
+        switch tuner.signal {
+        case .off: notePlayback(.off)
+        case .tuning: notePlayback(.tuning)
+        case .live: notePlayback(.playing)
+        case .intermission: notePlayback(.intermission)
+        case .noSignal: notePlayback(.noSignal)
+        }
+    }
+    #endif
 
     /// Starts or stops counting today's playing time with the signal. Out of
     /// sight, only Picture in Picture counts: iOS and tvOS suspend the app soon

@@ -201,6 +201,9 @@ final class AppModel {
         ))
         tuner.onSignalChanged = { [weak self] in
             guard let self else { return }
+            #if os(iOS)
+            noteSignal()
+            #endif
             nowPlaying?.update(channel: tuner.channel, program: tuner.program, isPlaying: tuner.signal == .live, independentPosition: tuner.independentPlaybackPosition)
             if tuner.signal == .live { recordWatching() }
             countWatchTime()
@@ -392,6 +395,9 @@ final class AppModel {
     /// the grace period (or when it comes back, if it was suspended meanwhile).
     /// Picture in Picture keeps the channel on however long the app is away.
     func enteredBackground() {
+        #if os(iOS)
+        notePlayback(.background)
+        #endif
         parentalControls.endAuthorization()
         isInBackground = true
         // The app may be closed from here: count the playing time so far, and
@@ -415,6 +421,9 @@ final class AppModel {
     /// Back from the background: the stream carries on after a short time
     /// away, and rejoins live after a longer one.
     func becameActive(resumePlayback: Bool = true) {
+        #if os(iOS)
+        notePlayback(.foreground)
+        #endif
         // Restart the clock for a stream that carries on without changing signal.
         defer { countWatchTime() }
         recordActive()

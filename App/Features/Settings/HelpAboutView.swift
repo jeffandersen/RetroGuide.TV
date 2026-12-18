@@ -12,6 +12,14 @@ struct HelpAboutView: View {
                 link(String(localized: "Support"), systemImage: "questionmark.circle", url: AppIdentity.supportURL)
                 link(String(localized: "What's new"), systemImage: "sparkles", url: AppIdentity.changelogURL)
                 link(String(localized: "Privacy policy"), systemImage: "hand.raised", url: AppIdentity.privacyURL)
+                #if os(iOS)
+                if let report = CrashReports.shared.shareText {
+                    ShareLink(item: report) {
+                        SettingsRowLabel(title: String(localized: "Share crash details"),
+                                         systemImage: "square.and.arrow.up", value: nil, accessory: nil)
+                    }
+                }
+                #endif
             }
             SettingsSection(String(localized: "About")) {
                 #if os(iOS)
