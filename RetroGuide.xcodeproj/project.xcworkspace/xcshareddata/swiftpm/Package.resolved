@@ -6,8 +6,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/shikyo13/MPVKit",
       "state" : {
-        "revision" : "e7b59a8b32115ca1f13f8e66e695a5bb4f678e27",
-        "version" : "1.0.0-retroguide.5"
+        "revision" : "4ee02c4ec23bf461d3c7514e8f9aef4bbe8c0c7f",
+        "version" : "1.0.0-retroguide.6"
       }
     },
     {

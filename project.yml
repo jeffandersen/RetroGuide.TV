@@ -11,8 +11,8 @@ options:
 settings:
   base:
     SWIFT_VERSION: "6.0"
-    MARKETING_VERSION: "1.11.7"
-    CURRENT_PROJECT_VERSION: "20261211.1"
+    MARKETING_VERSION: "1.11.8"
+    CURRENT_PROJECT_VERSION: "20261218.1"
     SWIFT_STRICT_CONCURRENCY: complete
     ENABLE_USER_SCRIPT_SANDBOXING: YES
     DEAD_CODE_STRIPPING: YES
@@ -22,12 +22,12 @@ settings:
 packages:
   RetroGuideKit:
     path: Packages/RetroGuideKit
-  # MPVKit 1.0.0 with libmpv patched: audio route changes can't crash playback, the
-  # AVFoundation audio output is paced, and HomePod/AirPlay sound stays in sync on tvOS 27.
+  # The libmpv patches handle audio route changes, pace AVFoundation playback
+  # and restore queued audio after a renderer reset on tvOS 27 and later.
   # FFmpeg also reads external VobSub pairs on iOS/tvOS.
   MPVKit:
     url: https://github.com/shikyo13/MPVKit
-    exactVersion: 1.0.0-retroguide.5
+    exactVersion: 1.0.0-retroguide.6
   # Ads in the free version on iPhone and iPad (not Apple TV); includes Google's consent SDK.
   GoogleMobileAds:
     url: https://github.com/googleads/swift-package-manager-google-mobile-ads
