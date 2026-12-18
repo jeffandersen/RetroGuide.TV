@@ -894,10 +894,9 @@ final class AppModel {
         }
     }
 
-    func saveCustomChannelOrder(_ ids: [String]) -> Bool {
-        updateCustomization { customization in
-            customization.customChannelOrder = customization.orderedCustomChannels(preferredOrder: ids).map(\.id)
-        }
+    func saveCustomChannelOrder(_ draft: CustomChannelOrderDraft) -> Bool {
+        guard let order = draft.change(in: customization) else { return true }
+        return updateCustomization { $0.customChannelOrder = order }
     }
 
     func deleteCustomChannel(id: String) {

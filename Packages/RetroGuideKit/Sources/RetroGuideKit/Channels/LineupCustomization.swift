@@ -70,8 +70,9 @@ public struct LineupCustomization: Codable, Sendable, Hashable {
     /// Projects guide numbers before resolving media so devices with different
     /// libraries still agree on a channel's number.
     public var numberedCustomChannels: [ChannelDefinition] {
-        guard let customChannelOrder else { return customChannels }
-        return orderedCustomChannels(preferredOrder: customChannelOrder).enumerated().map { index, definition in
+        let ordered = orderedCustomChannels(preferredOrder: customChannelOrder)
+        guard customChannelOrder != nil else { return ordered }
+        return ordered.enumerated().map { index, definition in
             var channel = definition
             channel.number = ChannelNumbering.custom.lowerBound + index
             return channel

@@ -204,6 +204,32 @@ struct SettingsSyncTests {
         }
     }
 
+    @Test("Reordering offline converges with a simultaneous deletion and addition on another device")
+    func orderAndMembership() throws {
+        var settings = SharedSettings()
+        settings.lineup.customChannels = [channel("a"), channel("b", number: 505), channel("c", number: 510)]
+        let baseline = try settings.encoded()
+        var phone = SettingsReplica(device: firstDevice)
+        var tv = SettingsReplica(device: secondDevice)
+        try phone.capture(baseline, comparedTo: SettingsValues())
+        try merge(phone, into: &tv)
+        var draft = CustomChannelOrderDraft()
+        draft.move(from: "c", to: "a", in: settings.lineup)
+        var reordered = settings
+        reordered.lineup.customChannelOrder = draft.change(in: settings.lineup)
+        try phone.capture(reordered.encoded(), comparedTo: baseline)
+        settings.lineup.customChannels.removeAll { $0.id == "b" }
+        settings.lineup.customChannels.append(channel("d", number: 501))
+        try tv.capture(settings.encoded(), comparedTo: baseline)
+        let offline = tv
+        try merge(phone, into: &tv)
+        try merge(offline, into: &phone)
+        #expect(phone.values == tv.values)
+        let result = try SharedSettings(values: phone.values).lineup
+        #expect(result.numberedCustomChannels.map(\.id) == ["c", "a", "d"])
+        #expect(result.numberedCustomChannels.map(\.number) == [500, 501, 502])
+    }
+
     @Test("Oversized changes are rejected without partial edits")
     func oversizedRecord() throws {
         var a = SettingsReplica(device: firstDevice)

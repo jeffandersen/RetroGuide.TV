@@ -93,6 +93,54 @@ struct LineupBuilderTests {
         #expect(customization.customChannels.map(\.number) == [503, 506, 510])
     }
 
+    @Test("Preview and Save agree, and moving back restores legacy gaps without a write")
+    func previewCustomOrder() {
+        let a = ChannelDefinition(id: "a", number: 503, name: "Drama", rule: ChannelRule(), source: .custom)
+        let b = ChannelDefinition(id: "b", number: 510, name: "Comedy", rule: ChannelRule(), source: .custom)
+        let lineup = LineupCustomization(customChannels: [b, a])
+        var draft = CustomChannelOrderDraft()
+        #expect(draft.change(in: lineup) == nil)
+        #expect(draft.preview(in: lineup) == [a, b])
+        let invalidMove = draft.move(from: a.id, to: "deleted", in: lineup)
+        #expect(!invalidMove)
+        let moved = draft.move(from: a.id, to: b.id, in: lineup)
+        #expect(moved)
+        let preview = draft.preview(in: lineup)
+        #expect(preview.map(\.name) == ["Comedy", "Drama"])
+        #expect(preview.map(\.number) == [500, 501])
+        var saved = lineup
+        saved.customChannelOrder = draft.change(in: lineup)
+        let guide = build(saved).filter { $0.definition.source == .custom }
+        #expect(guide.map(\.id) == preview.map(\.id))
+        #expect(guide.map(\.number) == preview.map(\.number))
+        let previousSigns = Dictionary(uniqueKeysWithValues: build(lineup).map { ($0.id, $0.definition.callSign) })
+        #expect(guide.allSatisfy { previousSigns[$0.id] == $0.definition.callSign })
+        #expect(draft.change(in: saved) == nil)
+        let movedBack = draft.move(from: a.id, to: b.id, in: lineup)
+        #expect(movedBack)
+        #expect(draft.change(in: lineup) == nil)
+        #expect(draft.preview(in: lineup) == [a, b])
+    }
+
+    @Test("An untouched draft follows incoming order and a deleted move cannot renumber the survivors")
+    func draftTracksLineup() {
+        let a = ChannelDefinition(id: "a", number: 504, name: "Drama", rule: ChannelRule(), source: .custom)
+        let b = ChannelDefinition(id: "b", number: 512, name: "Comedy", rule: ChannelRule(), source: .custom)
+        let c = ChannelDefinition(id: "c", number: 525, name: "News", rule: ChannelRule(), source: .custom)
+        var lineup = LineupCustomization(customChannels: [a, b])
+        var draft = CustomChannelOrderDraft()
+        lineup.customChannelOrder = [b.id, a.id]
+        #expect(draft.preview(in: lineup).map(\.id) == [b.id, a.id])
+        #expect(draft.change(in: lineup) == nil)
+        draft.move(from: b.id, to: a.id, in: lineup)
+        lineup.customChannels.append(c)
+        lineup.customChannels[0].name = "Western"
+        #expect(draft.preview(in: lineup).map(\.name) == ["Western", "Comedy", "News"])
+        lineup.customChannels.removeAll { $0.id == b.id }
+        #expect(draft.change(in: lineup) == nil)
+        #expect(draft.preview(in: lineup).map(\.id) == [a.id, c.id])
+    }
+
     @Test("Call signs are made unique")
     func uniqueCallSigns() {
         var used: Set<String> = []

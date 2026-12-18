@@ -8,23 +8,12 @@ struct ChannelManagerView: View {
         case all, favorites, hidden
     }
 
-    private struct OrderDraft {
-        let session = UUID()
-        let originalIDs: [String]
-        var ids: [String]
-
-        init(ids: [String]) {
-            originalIDs = ids
-            self.ids = ids
-        }
-    }
-
     @Environment(AppModel.self) private var app
     @Environment(\.dismiss) private var dismiss
     @Environment(\.theme) private var theme
     @State private var query = ""
     @State private var filter = Filter.all
-    @State private var orderDraft: OrderDraft?
+    @State private var orderDraft: CustomChannelOrderDraft?
     @State private var confirmsDiscard = false
     @FocusState private var orderFocus: ChannelOrderFocus?
 
@@ -72,11 +61,11 @@ struct ChannelManagerView: View {
                 if !group.isEmpty || draft != nil || (source == .custom && canEditOrder) {
                     SettingsSection(source.displayName) {
                         if source == .custom && (canEditOrder || draft != nil) {
-                            Button(draft == nil ? "Edit Order" : "Save Order") {
+                            Button(draft == nil ? String(localized: "Edit Order") : String(localized: "Save Order")) {
                                 if let draft {
-                                    if app.saveCustomChannelOrder(draft.ids) { orderDraft = nil }
+                                    if app.saveCustomChannelOrder(draft) { orderDraft = nil }
                                 } else {
-                                    beginOrder()
+                                    orderDraft = CustomChannelOrderDraft()
                                 }
                             }
                             .buttonStyle(RetroButtonStyle(
@@ -113,10 +102,10 @@ struct ChannelManagerView: View {
         }
     }
 
-    private func orderRows(_ draft: OrderDraft) -> some View {
-        let definitions = app.customization.orderedCustomChannels(preferredOrder: draft.ids)
-        let displayed = Dictionary(uniqueKeysWithValues: app.customization.numberedCustomChannels.map { ($0.id, $0) })
-        let resolved = Dictionary(uniqueKeysWithValues: app.lineup.filter { $0.definition.source == .custom }.map { ($0.id, $0) })
+    private func orderRows(_ draft: CustomChannelOrderDraft) -> some View {
+        let definitions = draft.preview(in: app.customization)
+        let resolved = Dictionary(app.lineup.filter { $0.definition.source == .custom }.map { ($0.id, $0) },
+                                  uniquingKeysWith: { first, _ in first })
         return Group {
             #if os(tvOS)
             Text("Press Select to pick up a channel, Up or Down to move it, and Select again to drop it.")
@@ -139,16 +128,10 @@ struct ChannelManagerView: View {
                             return move(from: id, to: definition.id)
                         }
                     )
-                    ChannelListRow(definition: displayed[definition.id] ?? definition, channel: resolved[definition.id], reorder: actions)
+                    ChannelListRow(definition: definition, channel: resolved[definition.id], reorder: actions)
                 }
             }
         }
-    }
-
-    private func beginOrder() {
-        let customization = app.customization
-        let definitions = customization.orderedCustomChannels(preferredOrder: customization.customChannelOrder)
-        orderDraft = OrderDraft(ids: definitions.map(\.id))
     }
 
     private func focusSaveOrder() {
@@ -158,7 +141,7 @@ struct ChannelManagerView: View {
     @discardableResult
     private func focusFirstOrderHandle() -> Bool {
         guard let orderDraft,
-              let first = app.customization.orderedCustomChannels(preferredOrder: orderDraft.ids).first
+              let first = orderDraft.preview(in: app.customization).first
         else { return false }
         orderFocus = .handle(first.id)
         return true
@@ -175,18 +158,13 @@ struct ChannelManagerView: View {
 
     private func cancelOrder() {
         guard let orderDraft else { return }
-        if orderDraft.ids == orderDraft.originalIDs { self.orderDraft = nil }
+        if orderDraft.change(in: app.customization) == nil { self.orderDraft = nil }
         else { confirmsDiscard = true }
     }
 
     @discardableResult
     private func move(from source: String, to target: String) -> Bool {
-        guard var draft = orderDraft, source != target else { return false }
-        var ids = app.customization.orderedCustomChannels(preferredOrder: draft.ids).map(\.id)
-        guard let start = ids.firstIndex(of: source), let end = ids.firstIndex(of: target) else { return false }
-        ids.remove(at: start)
-        ids.insert(source, at: end)
-        draft.ids = ids
+        guard var draft = orderDraft, draft.move(from: source, to: target, in: app.customization) else { return false }
         #if os(tvOS)
         orderDraft = draft
         #else
@@ -297,7 +275,7 @@ private struct ChannelListRow: View {
             NavigationLink {
                 ChannelDetailView(channelID: definition.id)
             } label: {
-                label
+                label.lineLimit(1)
             }
         }
     }
@@ -341,7 +319,7 @@ private struct ChannelRowLabel: View {
                     .lineLimit(1)
                 Text(detail)
                     .secondaryText()
-                    .lineLimit(1)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             Spacer(minLength: DesignTokens.Spacing.sm)
         }
