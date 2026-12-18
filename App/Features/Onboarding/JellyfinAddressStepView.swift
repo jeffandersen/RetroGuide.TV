@@ -25,7 +25,7 @@ struct JellyfinAddressStepView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: DesignTokens.Spacing.lg) {
-            Text("Enter your server's address")
+            Text("Server address")
                 .font(Typography.title)
                 .foregroundStyle(theme.textPrimary)
             // Verbatim (not Markdown), so the example addresses aren't links to sites that don't exist.

@@ -25,7 +25,7 @@ struct JellyfinFindStepView: View {
 
     let scan: JellyfinScan
     let existingServer: String?
-    let offersHelp: Bool
+    let onSharedLibrary: ((ServerKind) -> Void)?
     let isSearching: Bool
     let onChoose: (JellyfinServerInfo) -> Void
     /// A server found without HTTPS, by host: offers connecting anyway.
@@ -73,8 +73,8 @@ struct JellyfinFindStepView: View {
                 HStack(spacing: DesignTokens.Spacing.md) { actions }
                 VStack(alignment: .leading, spacing: DesignTokens.Spacing.md) { actions }
             }
-            if noResults, offersHelp {
-                ServerHelpButtons()
+            if noResults, let onSharedLibrary {
+                ServerHelpButtons(onSharedLibrary: onSharedLibrary)
             }
         }
         .columnWidth(Layout.listWidth)

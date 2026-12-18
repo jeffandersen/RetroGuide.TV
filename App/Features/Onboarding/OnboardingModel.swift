@@ -65,6 +65,7 @@ final class OnboardingModel {
     private enum Flow {
         case plex
         case jellyfin
+        case sharedJellyfin(returnTo: Step)
     }
 
     /// How a Plex account is linked.
@@ -163,6 +164,27 @@ final class OnboardingModel {
         findJellyfinServers()
     }
 
+    /// A shared Jellyfin server can be on another network. Go straight to
+    /// the address without searching the LAN or requesting permission.
+    func connectSharedLibrary(_ kind: ServerKind) {
+        switch kind {
+        case .plex:
+            beginPlex()
+        case .jellyfin:
+            flow = .sharedJellyfin(returnTo: step)
+            enterJellyfinAddress()
+        }
+    }
+
+    func backFromJellyfinAddress() {
+        guard case let .sharedJellyfin(previous) = flow else {
+            beginJellyfin()
+            return
+        }
+        if case .findingJellyfin = previous { flow = .jellyfin } else { flow = .plex }
+        step = previous
+    }
+
     /// Links the Plex account with the other method (sign-in page or code).
     func switchPlexSignIn() {
         plexSignIn = plexSignIn == .code ? .signInPage : .code
@@ -182,6 +204,7 @@ final class OnboardingModel {
         switch flow {
         case .plex: beginPlex()
         case .jellyfin: beginJellyfin()
+        case .sharedJellyfin: enterJellyfinAddress()
         }
     }
 

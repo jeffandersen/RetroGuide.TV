@@ -8,6 +8,7 @@ struct WelcomeStepView: View {
 
     let onPlex: () -> Void
     let onJellyfin: () -> Void
+    let onSharedLibrary: (ServerKind) -> Void
 
     @Environment(\.theme) private var theme
 
@@ -16,18 +17,17 @@ struct WelcomeStepView: View {
             Image(systemName: "sparkles.tv")
                 .font(Typography.display)
                 .foregroundStyle(theme.accent)
-            Text("Add a Plex or Jellyfin server")
+            Text("Connect to Plex or Jellyfin")
                 .font(Typography.title)
                 .foregroundStyle(theme.textPrimary)
                 .multilineTextAlignment(.center)
-            ServerKindButtons(onPlex: onPlex, onJellyfin: onJellyfin)
-            // Said before setup, so nobody signs in only to find out at the end.
-            Label("Needs a Plex or Jellyfin server, yours or one shared with you. No videos are included.", systemImage: "server.rack")
-                .font(Typography.caption)
+            Text(ServerHelpButtons.accessExplanation)
+                .font(Typography.body)
                 .foregroundStyle(theme.textSecondary)
                 .multilineTextAlignment(.center)
                 .columnWidth(Layout.textWidth)
-            ServerHelpButtons()
+            ServerKindButtons(onPlex: onPlex, onJellyfin: onJellyfin)
+            ServerHelpButtons(onSharedLibrary: onSharedLibrary)
         }
     }
 }

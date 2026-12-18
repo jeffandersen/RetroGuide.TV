@@ -10807,6 +10807,154 @@
         }
       }
     },
+    "Accept your friend’s Plex invitation, then sign in with the Plex account they invited." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acepta la invitación de tu amigo en Plex e inicia sesión con la cuenta de Plex que recibió la invitación."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aceite o convite do seu amigo no Plex e entre com a conta do Plex que recebeu o convite."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acceptez l’invitation de votre ami sur Plex, puis connectez-vous avec le compte Plex qui l’a reçue."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accetta l’invito del tuo amico su Plex e accedi con l’account Plex che ha ricevuto l’invito."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nimm die Plex-Einladung deines Freundes an und melde dich mit dem eingeladenen Plex-Konto an."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accepteer de Plex-uitnodiging van je vriend en meld je aan met het Plex-account dat de uitnodiging kreeg."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tacka ja till din väns Plex-inbjudan och logga in med det Plex-konto som fick inbjudan."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przyjmij zaproszenie od znajomego w Plex i zaloguj się na konto Plex, na które wysłano zaproszenie."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Přijměte pozvánku od přítele v Plexu a přihlaste se k účtu Plex, na který pozvánka přišla."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Примите приглашение друга в Plex и войдите в ту учётную запись Plex, на которую оно пришло."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "友達からの Plex の招待を承認し、招待を受けた Plex アカウントでサインインしてください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "친구가 보낸 Plex 초대를 수락한 다음 초대를 받은 Plex 계정으로 로그인하세요."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "接受朋友发来的 Plex 邀请，然后用收到邀请的 Plex 账号登录。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "接受朋友傳來的 Plex 邀請，再用收到邀請的 Plex 帳號登入。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अपने दोस्त का Plex आमंत्रण स्वीकार करें और उसी Plex खाते से साइन इन करें जिसे आमंत्रण मिला था।"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "বন্ধুর পাঠানো Plex আমন্ত্রণ গ্রহণ করুন। যে Plex অ্যাকাউন্টে আমন্ত্রণ পেয়েছেন, সেটি দিয়ে সাইন ইন করুন।"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मित्राचे Plex आमंत्रण स्वीकारा आणि ज्या Plex खात्यावर आमंत्रण मिळाले त्याच खात्याने साइन इन करा."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "நண்பர் அனுப்பிய Plex அழைப்பை ஏற்று, அழைப்பு வந்த Plex கணக்கில் உள்நுழையவும்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "స్నేహితులు పంపిన Plex ఆహ్వానాన్ని అంగీకరించి, ఆహ్వానం అందుకున్న Plex ఖాతాతో సైన్ ఇన్ చేయండి."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "મિત્રનું Plex આમંત્રણ સ્વીકારો અને જે Plex ખાતામાં આમંત્રણ મળ્યું હતું તેનાથી સાઇન ઇન કરો."
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಸ್ನೇಹಿತರ Plex ಆಹ್ವಾನವನ್ನು ಸ್ವೀಕರಿಸಿ. ಆಹ್ವಾನ ಬಂದ Plex ಖಾತೆಯ ಮೂಲಕ ಸೈನ್ ಇನ್ ಮಾಡಿ."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "സുഹൃത്തിന്റെ Plex ക്ഷണം സ്വീകരിച്ച് അതേ ക്ഷണം ലഭിച്ച Plex അക്കൗണ്ട് ഉപയോഗിച്ച് സൈൻ ഇൻ ചെയ്യുക."
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਆਪਣੇ ਦੋਸਤ ਦਾ Plex ਸੱਦਾ ਸਵੀਕਾਰ ਕਰੋ ਅਤੇ ਉਸੇ Plex ਖਾਤੇ ਨਾਲ ਸਾਈਨ ਇਨ ਕਰੋ ਜਿਸ ਨੂੰ ਸੱਦਾ ਮਿਲਿਆ ਸੀ।"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ବନ୍ଧୁଙ୍କ Plex ନିମନ୍ତ୍ରଣ ଗ୍ରହଣ କରନ୍ତୁ ଏବଂ ଯେଉଁ Plex ଆକାଉଣ୍ଟକୁ ନିମନ୍ତ୍ରଣ ଆସିଥିଲା ସେଥିରେ ସାଇନ୍ ଇନ୍ କରନ୍ତୁ।"
+          }
+        }
+      }
+    },
     "Account and Security" : {
       "localizations" : {
         "es" : {
@@ -16437,6 +16585,154 @@
         }
       }
     },
+    "Ask your friend for their Jellyfin server address and an account of your own." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pídele a tu amigo la dirección de su servidor Jellyfin y una cuenta para ti."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peça ao seu amigo o endereço do servidor Jellyfin e uma conta só para você."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demandez à votre ami l’adresse de son serveur Jellyfin et un compte personnel."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chiedi al tuo amico l’indirizzo del suo server Jellyfin e un account per te."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bitte deinen Freund um die Adresse seines Jellyfin-Servers und ein eigenes Benutzerkonto."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vraag je vriend om het adres van de Jellyfin-server en een eigen account."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Be din vän om adressen till Jellyfin-servern och ett eget konto."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poproś znajomego o adres jego serwera Jellyfin i osobne konto dla siebie."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Požádejte přítele o adresu jeho serveru Jellyfin a o vlastní účet."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Попросите друга дать вам адрес его сервера Jellyfin и создать для вас отдельную учётную запись."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "友達に Jellyfin サーバーのアドレスを教えてもらい、自分用のアカウントを作成してもらってください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "친구에게 Jellyfin 서버 주소를 알려 달라고 하고 본인용 계정을 만들어 달라고 하세요."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "向朋友索取 Jellyfin 服务器地址，并请对方为你创建一个独立账号。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請朋友提供 Jellyfin 伺服器位址，並為你建立專屬帳號。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अपने दोस्त से उनके Jellyfin सर्वर का पता और अपने लिए अलग खाता माँगें।"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "বন্ধুর কাছে তাঁর Jellyfin সার্ভারের ঠিকানা এবং আপনার জন্য আলাদা একটি অ্যাকাউন্ট চান।"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मित्राकडे त्याच्या Jellyfin सर्व्हरचा पत्ता आणि तुमच्यासाठी स्वतंत्र खाते मागा."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "நண்பரிடம் அவருடைய Jellyfin சேவையக முகவரியையும் உங்களுக்கான தனிக் கணக்கையும் கேளுங்கள்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "మీ స్నేహితులను వారి Jellyfin సర్వర్ చిరునామా, మీ కోసం ప్రత్యేక ఖాతా అడగండి."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "મિત્ર પાસે તેમના Jellyfin સર્વરનું સરનામું અને તમારા માટે અલગ ખાતું માગો."
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಸ್ನೇಹಿತರ ಬಳಿ ಅವರ Jellyfin ಸರ್ವರ್ ವಿಳಾಸ ಮತ್ತು ನಿಮಗಾಗಿ ಪ್ರತ್ಯೇಕ ಖಾತೆ ಕೇಳಿ."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "സുഹൃത്തിനോട് അവരുടെ Jellyfin സെർവർ വിലാസവും നിങ്ങൾക്കായി പ്രത്യേക അക്കൗണ്ടും ചോദിക്കുക."
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਆਪਣੇ ਦੋਸਤ ਤੋਂ ਉਸ ਦੇ Jellyfin ਸਰਵਰ ਦਾ ਪਤਾ ਅਤੇ ਆਪਣੇ ਲਈ ਵੱਖਰਾ ਖਾਤਾ ਮੰਗੋ।"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ବନ୍ଧୁଙ୍କୁ ତାଙ୍କ Jellyfin ସର୍ଭରର ଠିକଣା ଓ ଆପଣଙ୍କ ପାଇଁ ଏକ ଅଲଗା ଆକାଉଣ୍ଟ ମାଗନ୍ତୁ।"
+          }
+        }
+      }
+    },
     "At home" : {
       "localizations" : {
         "es" : {
@@ -20140,6 +20436,154 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ଆପଣଙ୍କ କ୍ରୟ ଯାଞ୍ଚ ହେଉଛି…"
+          }
+        }
+      }
+    },
+    "Connect to Plex or Jellyfin" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conéctate a Plex o Jellyfin"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conecte-se ao Plex ou Jellyfin"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se connecter à Plex ou Jellyfin"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connettiti a Plex o Jellyfin"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit Plex oder Jellyfin verbinden"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbinden met Plex of Jellyfin"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anslut till Plex eller Jellyfin"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Połącz z Plex lub Jellyfin"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Připojit k Plexu nebo Jellyfinu"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подключение к Plex или Jellyfin"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex または Jellyfin に接続"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex 또는 Jellyfin에 연결"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "连接 Plex 或 Jellyfin"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "連線至 Plex 或 Jellyfin"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex या Jellyfin से कनेक्ट करें"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex বা Jellyfin-এ সংযোগ করুন"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex किंवा Jellyfin शी कनेक्ट करा"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex அல்லது Jellyfin உடன் இணையுங்கள்"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex లేదా Jellyfinకు కనెక్ట్ అవ్వండి"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex અથવા Jellyfin સાથે જોડાઓ"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex ಅಥವಾ Jellyfin ಗೆ ಸಂಪರ್ಕಿಸಿ"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex അല്ലെങ്കിൽ Jellyfin കണക്‌റ്റ് ചെയ്യുക"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex ਜਾਂ Jellyfin ਨਾਲ ਕਨੈਕਟ ਕਰੋ"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex କିମ୍ବା Jellyfin ସହ ଯୋଡ଼ନ୍ତୁ"
           }
         }
       }
@@ -40485,154 +40929,6 @@
         }
       }
     },
-    "Enter your server's address" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ingresa la dirección de tu servidor"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Digite o endereço do seu servidor"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Saisissez l'adresse de votre serveur"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Inserisci l'indirizzo del server"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gib die Adresse deines Servers ein"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Voer het adres van je server in"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ange serverns adress"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wpisz adres serwera"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zadej adresu serveru"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Введите адрес сервера"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "サーバのアドレスを入力"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "서버 주소 입력"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "输入服务器地址"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "輸入伺服器位址"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "अपने सर्वर का पता डालें"
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "আপনার সার্ভারের ঠিকানা লিখুন"
-          }
-        },
-        "mr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "तुमच्या सर्व्हरचा पत्ता टाका"
-          }
-        },
-        "ta" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "உங்கள் சர்வர் முகவரியை உள்ளிடவும்"
-          }
-        },
-        "te" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "మీ సర్వర్ అడ్రస్ నమోదు చేయండి"
-          }
-        },
-        "gu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "તમારા સર્વરનું સરનામું દાખલ કરો"
-          }
-        },
-        "kn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ನಿಮ್ಮ ಸರ್ವರ್‌ನ ವಿಳಾಸ ನಮೂದಿಸಿ"
-          }
-        },
-        "ml" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "നിങ്ങളുടെ സെർവറിന്റെ വിലാസം നൽകുക"
-          }
-        },
-        "pa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ਆਪਣੇ ਸਰਵਰ ਦਾ ਪਤਾ ਦਰਜ ਕਰੋ"
-          }
-        },
-        "or" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ଆପଣଙ୍କ ସର୍ଭରର ଠିକଣା ଲେଖନ୍ତୁ"
-          }
-        }
-      }
-    },
     "Every Plex server on this account is already added." : {
       "localizations" : {
         "es" : {
@@ -42852,6 +43148,154 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ଏକ ଚ୍ୟାନେଲ ଖୋଜନ୍ତୁ"
+          }
+        }
+      }
+    },
+    "For your own videos, install Plex Media Server or Jellyfin on your computer and add your folders." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para ver tus propios vídeos, instala Plex Media Server o Jellyfin en tu ordenador y añade tus carpetas."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para assistir aos seus próprios vídeos, instale o Plex Media Server ou o Jellyfin no computador e adicione suas pastas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour vos propres vidéos, installez Plex Media Server ou Jellyfin sur votre ordinateur et ajoutez vos dossiers."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per i tuoi video, installa Plex Media Server o Jellyfin sul computer e aggiungi le tue cartelle."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für eigene Videos installiere Plex Media Server oder Jellyfin auf deinem Computer und füge deine Ordner hinzu."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installeer voor je eigen video’s Plex Media Server of Jellyfin op je computer en voeg je mappen toe."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "För egna videor kan du installera Plex Media Server eller Jellyfin på datorn och lägga till dina mappar."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aby oglądać własne filmy, zainstaluj Plex Media Server lub Jellyfin na komputerze i dodaj swoje foldery."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro vlastní videa si do počítače nainstalujte Plex Media Server nebo Jellyfin a přidejte své složky."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для просмотра своих видео установите Plex Media Server или Jellyfin на компьютер и добавьте папки с видео."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自分の動画を使うには、パソコンに Plex Media Server または Jellyfin をインストールし、動画のフォルダを追加してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "내 동영상을 보려면 컴퓨터에 Plex Media Server 또는 Jellyfin을 설치하고 동영상 폴더를 추가하세요."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要观看自己的视频，请在电脑上安装 Plex Media Server 或 Jellyfin，并添加视频文件夹。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "若要觀看自己的影片，請在電腦上安裝 Plex Media Server 或 Jellyfin，並加入影片資料夾。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अपने वीडियो देखने के लिए कंप्यूटर पर Plex Media Server या Jellyfin इंस्टॉल करें और अपने फ़ोल्डर जोड़ें।"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "নিজের ভিডিও দেখতে কম্পিউটারে Plex Media Server বা Jellyfin ইনস্টল করে আপনার ফোল্ডারগুলো যোগ করুন।"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "स्वतःचे व्हिडिओ पाहण्यासाठी संगणकावर Plex Media Server किंवा Jellyfin इंस्टॉल करा आणि तुमचे फोल्डर जोडा."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "உங்கள் வீடியோக்களைப் பார்க்கக் கணினியில் Plex Media Server அல்லது Jellyfin ஐ நிறுவி, உங்கள் கோப்புறைகளைச் சேர்க்கவும்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "మీ వీడియోలు చూడటానికి కంప్యూటర్‌లో Plex Media Server లేదా Jellyfin ఇన్‌స్టాల్ చేసి మీ ఫోల్డర్‌లను జోడించండి."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "તમારા વીડિયો જોવા માટે કમ્પ્યુટર પર Plex Media Server અથવા Jellyfin ઇન્સ્ટૉલ કરો અને તમારાં ફોલ્ડર ઉમેરો."
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ನಿಮ್ಮ ವೀಡಿಯೊಗಳನ್ನು ನೋಡಲು ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ Plex Media Server ಅಥವಾ Jellyfin ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ ಮತ್ತು ನಿಮ್ಮ ಫೋಲ್ಡರ್‌ಗಳನ್ನು ಸೇರಿಸಿ."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "സ്വന്തം വീഡിയോകൾ കാണാൻ കമ്പ്യൂട്ടറിൽ Plex Media Server അല്ലെങ്കിൽ Jellyfin ഇൻസ്റ്റാൾ ചെയ്‌ത് നിങ്ങളുടെ ഫോൾഡറുകൾ ചേർക്കുക."
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਆਪਣੀਆਂ ਵੀਡੀਓ ਦੇਖਣ ਲਈ ਕੰਪਿਊਟਰ ਉੱਤੇ Plex Media Server ਜਾਂ Jellyfin ਇੰਸਟਾਲ ਕਰੋ ਅਤੇ ਆਪਣੇ ਫੋਲਡਰ ਸ਼ਾਮਲ ਕਰੋ।"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ନିଜ ଭିଡିଓ ପାଇଁ କମ୍ପ୍ୟୁଟରରେ Plex Media Server କିମ୍ବା Jellyfin ଇନଷ୍ଟଲ୍ କରି ନିଜ ଫୋଲ୍ଡରଗୁଡ଼ିକ ଯୋଡ଼ନ୍ତୁ।"
           }
         }
       }
@@ -45970,154 +46414,6 @@
         }
       }
     },
-    "I don’t have a server" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No tengo servidor"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Não tenho servidor"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Je n’ai pas de serveur"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Non ho un server"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ich habe keinen Server"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ik heb geen server"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jag har ingen server"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nie mam serwera"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nemám server"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "У меня нет сервера"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "サーバーがありません"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "서버가 없어요"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "我没有服务器"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "我沒有伺服器"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "मेरे पास सर्वर नहीं है"
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "আমার সার্ভার নেই"
-          }
-        },
-        "mr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "माझ्याकडे सर्व्हर नाही"
-          }
-        },
-        "ta" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "என்னிடம் சேவையகம் இல்லை"
-          }
-        },
-        "te" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "నా దగ్గర సర్వర్ లేదు"
-          }
-        },
-        "gu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "મારી પાસે સર્વર નથી"
-          }
-        },
-        "kn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ನನ್ನ ಬಳಿ ಸರ್ವರ್ ಇಲ್ಲ"
-          }
-        },
-        "ml" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "എനിക്ക് സെർവർ ഇല്ല"
-          }
-        },
-        "pa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ਮੇਰੇ ਕੋਲ ਸਰਵਰ ਨਹੀਂ ਹੈ"
-          }
-        },
-        "or" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ମୋର ସର୍ଭର ନାହିଁ"
-          }
-        }
-      }
-    },
     "In Jellyfin on your phone or computer, open your profile, choose Quick Connect and enter this code:" : {
       "localizations" : {
         "es" : {
@@ -46707,154 +47003,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ ବଢ଼ାନ୍ତୁ"
-          }
-        }
-      }
-    },
-    "Install Plex Media Server or Jellyfin on the computer with your videos, add your folders, then connect here." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Instala Plex Media Server o Jellyfin en el equipo donde tienes tus vídeos, añade las carpetas y conéctate aquí."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Instale o Plex Media Server ou o Jellyfin no computador com seus vídeos, adicione as pastas e conecte-se aqui."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Installez Plex Media Server ou Jellyfin sur l’ordinateur contenant vos vidéos, ajoutez vos dossiers, puis connectez-vous ici."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Installa Plex Media Server o Jellyfin sul computer con i tuoi video, aggiungi le cartelle e connettiti qui."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Installiere Plex Media Server oder Jellyfin auf dem Computer mit deinen Videos. Füge deine Ordner hinzu und verbinde dich hier."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Installeer Plex Media Server of Jellyfin op de computer met je video's, voeg je mappen toe en maak hier verbinding."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Installera Plex Media Server eller Jellyfin på datorn med dina videor, lägg till mapparna och anslut här."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zainstaluj Plex Media Server lub Jellyfin na komputerze z filmami, dodaj foldery i połącz się tutaj."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Na počítač s videi nainstalujte Plex Media Server nebo Jellyfin, přidejte složky a připojte se zde."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Установите Plex Media Server или Jellyfin на компьютер с видео, добавьте папки и подключитесь здесь."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "動画を保存しているパソコンに Plex Media Server または Jellyfin をインストールし、フォルダを追加してからここで接続します。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "동영상이 있는 컴퓨터에 Plex Media Server 또는 Jellyfin을 설치하고 폴더를 추가한 다음 여기에서 연결하세요."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在存放视频的电脑上安装 Plex Media Server 或 Jellyfin，添加视频文件夹，然后在这里连接。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在存放影片的電腦上安裝 Plex Media Server 或 Jellyfin，加入影片資料夾，然後在這裡連線。"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "अपने वीडियो वाले कंप्यूटर पर Plex Media Server या Jellyfin इंस्टॉल करें, फ़ोल्डर जोड़ें और यहाँ कनेक्ट करें।"
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "যে কম্পিউটারে আপনার ভিডিও আছে তাতে Plex Media Server বা Jellyfin ইনস্টল করুন, ফোল্ডার যোগ করে এখানে সংযোগ করুন।"
-          }
-        },
-        "mr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "तुमचे व्हिडिओ असलेल्या संगणकावर Plex Media Server किंवा Jellyfin इंस्टॉल करा, फोल्डर जोडा आणि येथे कनेक्ट करा."
-          }
-        },
-        "ta" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "உங்கள் வீடியோக்கள் உள்ள கணினியில் Plex Media Server அல்லது Jellyfin ஐ நிறுவி, கோப்புறைகளைச் சேர்த்து இங்கே இணைக்கவும்."
-          }
-        },
-        "te" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "మీ వీడియోలు ఉన్న కంప్యూటర్‌లో Plex Media Server లేదా Jellyfin ఇన్‌స్టాల్ చేసి, ఫోల్డర్‌లను జోడించి, ఇక్కడ కనెక్ట్ చేయండి."
-          }
-        },
-        "gu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "તમારા વીડિયો ધરાવતા કમ્પ્યુટર પર Plex Media Server અથવા Jellyfin ઇન્સ્ટોલ કરો, ફોલ્ડર ઉમેરો અને અહીં કનેક્ટ કરો."
-          }
-        },
-        "kn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ನಿಮ್ಮ ವೀಡಿಯೊಗಳಿರುವ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ Plex Media Server ಅಥವಾ Jellyfin ಸ್ಥಾಪಿಸಿ, ಫೋಲ್ಡರ್‌ಗಳನ್ನು ಸೇರಿಸಿ ಮತ್ತು ಇಲ್ಲಿ ಸಂಪರ್ಕಿಸಿ."
-          }
-        },
-        "ml" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "വീഡിയോകളുള്ള കമ്പ്യൂട്ടറിൽ Plex Media Server അല്ലെങ്കിൽ Jellyfin ഇൻസ്റ്റാൾ ചെയ്ത് ഫോൾഡറുകൾ ചേർക്കുക. തുടർന്ന് ഇവിടെ കണക്റ്റ് ചെയ്യുക."
-          }
-        },
-        "pa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ਜਿਸ ਕੰਪਿਊਟਰ ਵਿੱਚ ਤੁਹਾਡੇ ਵੀਡੀਓ ਹਨ ਉਸ ’ਤੇ Plex Media Server ਜਾਂ Jellyfin ਇੰਸਟਾਲ ਕਰੋ, ਫੋਲਡਰ ਜੋੜੋ ਅਤੇ ਇੱਥੇ ਕਨੈਕਟ ਕਰੋ।"
-          }
-        },
-        "or" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ଆପଣଙ୍କ ଭିଡିଓ ଥିବା କମ୍ପ୍ୟୁଟରରେ Plex Media Server କିମ୍ବା Jellyfin ଇନଷ୍ଟଲ୍ କରନ୍ତୁ, ଫୋଲ୍ଡର ଯୋଡ଼ନ୍ତୁ ଏବଂ ଏଠାରେ ସଂଯୋଗ କରନ୍ତୁ।"
           }
         }
       }
@@ -52784,154 +52932,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ନାମ"
-          }
-        }
-      }
-    },
-    "Needs a Plex or Jellyfin server, yours or one shared with you. No videos are included." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Requiere un servidor Plex o Jellyfin, tuyo o compartido contigo. No incluye videos."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Requer um servidor Plex ou Jellyfin, seu ou compartilhado com você. Nenhum vídeo incluído."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nécessite un serveur Plex ou Jellyfin, le vôtre ou un serveur partagé avec vous. Aucune vidéo n'est incluse."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Richiede un server Plex o Jellyfin, tuo o condiviso con te. Nessun video incluso."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Erfordert einen Plex- oder Jellyfin-Server, deinen eigenen oder einen mit dir geteilten. Es sind keine Videos enthalten."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vereist een Plex- of Jellyfin-server, van jezelf of een die met je is gedeeld. Er zijn geen video’s inbegrepen."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kräver en Plex- eller Jellyfin-server, din egen eller en som delats med dig. Inga videor ingår."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wymaga serwera Plex lub Jellyfin – twojego lub udostępnionego ci. Aplikacja nie zawiera filmów."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vyžaduje server Plex nebo Jellyfin, vlastní nebo sdílený s tebou. Neobsahuje žádná videa."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Нужен сервер Plex или Jellyfin — ваш собственный или тот, к которому вам открыли доступ. Видео не входят в комплект."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "PlexまたはJellyfinサーバ（ご自身のもの、または共有されたもの）が必要です。ビデオは含まれていません。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "본인 소유이거나 공유받은 Plex 또는 Jellyfin 서버가 필요합니다. 비디오는 포함되어 있지 않습니다."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "需要 Plex 或 Jellyfin 服务器，可以是你自己的，也可以是别人共享给你的。不含任何视频。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "需要 Plex 或 Jellyfin 伺服器，可以是你自己的，也可以是別人分享給你的。不含任何影片。"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Plex या Jellyfin सर्वर चाहिए — आपका अपना या आपके साथ शेयर किया गया। कोई वीडियो शामिल नहीं है।"
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "একটি Plex বা Jellyfin সার্ভার লাগবে — আপনার নিজের, বা আপনার সাথে শেয়ার করা। কোনো ভিডিও সঙ্গে দেওয়া হয় না।"
-          }
-        },
-        "mr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Plex किंवा Jellyfin सर्व्हर आवश्यक, तुमचा स्वतःचा किंवा तुमच्यासोबत शेअर केलेला. कोणतेही व्हिडिओ समाविष्ट नाहीत."
-          }
-        },
-        "ta" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Plex அல்லது Jellyfin சர்வர் தேவை, உங்களுடையதோ உங்களுடன் பகிரப்பட்டதோ. வீடியோக்கள் எதுவும் சேர்க்கப்படவில்லை."
-          }
-        },
-        "te" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Plex లేదా Jellyfin సర్వర్ అవసరం, మీది లేదా మీతో షేర్ చేసినది. వీడియోలు ఏవీ చేర్చబడలేదు."
-          }
-        },
-        "gu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Plex કે Jellyfin સર્વર જરૂરી છે, તમારું પોતાનું કે તમારી સાથે શેર કરેલું. કોઈ વીડિયો સામેલ નથી."
-          }
-        },
-        "kn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Plex ಅಥವಾ Jellyfin ಸರ್ವರ್ ಬೇಕು, ನಿಮ್ಮದು ಅಥವಾ ನಿಮ್ಮೊಂದಿಗೆ ಹಂಚಿಕೊಂಡದ್ದು. ಯಾವುದೇ ವೀಡಿಯೊಗಳು ಸೇರಿಲ್ಲ."
-          }
-        },
-        "ml" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ഒരു Plex അല്ലെങ്കിൽ Jellyfin സെർവർ വേണം, നിങ്ങളുടേതോ നിങ്ങളുമായി പങ്കിട്ടതോ. വീഡിയോകളൊന്നും ഉൾപ്പെടുന്നില്ല."
-          }
-        },
-        "pa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Plex ਜਾਂ Jellyfin ਸਰਵਰ ਚਾਹੀਦਾ ਹੈ, ਤੁਹਾਡਾ ਆਪਣਾ ਜਾਂ ਤੁਹਾਡੇ ਨਾਲ ਸਾਂਝਾ ਕੀਤਾ। ਕੋਈ ਵੀਡੀਓ ਸ਼ਾਮਲ ਨਹੀਂ।"
-          }
-        },
-        "or" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ଏକ Plex ବା Jellyfin ସର୍ଭର ଦରକାର, ଆପଣଙ୍କ ନିଜର ବା ଆପଣଙ୍କ ସହ ସେୟାର୍ ହୋଇଥିବା। କୌଣସି ଭିଡିଓ ସାମିଲ ନାହିଁ।"
           }
         }
       }
@@ -60652,154 +60652,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ବିକଳ୍ପ"
-          }
-        }
-      }
-    },
-    "Or ask a server owner for a Plex invitation or a Jellyfin address and login." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "También puedes pedir a quien administra el servidor una invitación de Plex o la dirección y los datos de acceso de Jellyfin."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ou peça ao administrador do servidor um convite do Plex ou o endereço e os dados de acesso do Jellyfin."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vous pouvez aussi demander au propriétaire du serveur une invitation Plex ou une adresse et des identifiants Jellyfin."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "In alternativa, chiedi al proprietario del server un invito Plex o l’indirizzo e le credenziali di Jellyfin."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Oder bitte den Serverbetreiber um eine Plex-Einladung oder um die Adresse und Zugangsdaten für Jellyfin."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Of vraag de serverbeheerder om een Plex-uitnodiging of het adres en de inloggegevens voor Jellyfin."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Du kan också be serverägaren om en Plex-inbjudan eller adress och inloggningsuppgifter till Jellyfin."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Możesz też poprosić właściciela serwera o zaproszenie do Plex lub adres i dane logowania do Jellyfin."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nebo požádejte majitele serveru o pozvánku do Plexu či adresu a přihlašovací údaje pro Jellyfin."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Или попросите у владельца сервера приглашение в Plex либо адрес и данные для входа в Jellyfin."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "サーバーの所有者に Plex の招待、または Jellyfin のアドレスとログイン情報を依頼することもできます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "또는 서버 소유자에게 Plex 초대나 Jellyfin 주소 및 로그인 정보를 요청하세요."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "你也可以向服务器所有者索取 Plex 邀请或 Jellyfin 地址和登录信息。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "你也可以向伺服器擁有者索取 Plex 邀請或 Jellyfin 位址和登入資訊。"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "या सर्वर के मालिक से Plex का आमंत्रण या Jellyfin का पता और लॉगिन विवरण माँगें।"
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "অথবা সার্ভারের মালিকের কাছে Plex-এর আমন্ত্রণ বা Jellyfin-এর ঠিকানা ও লগইন তথ্য চান।"
-          }
-        },
-        "mr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "किंवा सर्व्हरच्या मालकाकडून Plex चे आमंत्रण किंवा Jellyfin चा पत्ता आणि लॉगिन तपशील मागा."
-          }
-        },
-        "ta" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "அல்லது சேவையக உரிமையாளரிடம் Plex அழைப்பு அல்லது Jellyfin முகவரி மற்றும் உள்நுழைவு விவரங்களைக் கேட்கவும்."
-          }
-        },
-        "te" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "లేదా సర్వర్ యజమానిని Plex ఆహ్వానం లేదా Jellyfin చిరునామా, లాగిన్ వివరాలు అడగండి."
-          }
-        },
-        "gu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "અથવા સર્વરના માલિક પાસે Plex નું આમંત્રણ અથવા Jellyfin નું સરનામું અને લૉગિન વિગતો માગો."
-          }
-        },
-        "kn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ಅಥವಾ ಸರ್ವರ್ ಮಾಲೀಕರಿಂದ Plex ಆಹ್ವಾನ ಅಥವಾ Jellyfin ವಿಳಾಸ ಮತ್ತು ಲಾಗಿನ್ ವಿವರಗಳನ್ನು ಕೇಳಿ."
-          }
-        },
-        "ml" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "അല്ലെങ്കിൽ സെർവർ ഉടമയോട് Plex ക്ഷണമോ Jellyfin വിലാസവും ലോഗിൻ വിവരങ്ങളോ ചോദിക്കുക."
-          }
-        },
-        "pa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ਜਾਂ ਸਰਵਰ ਦੇ ਮਾਲਕ ਤੋਂ Plex ਦਾ ਸੱਦਾ ਜਾਂ Jellyfin ਦਾ ਪਤਾ ਅਤੇ ਲੌਗਇਨ ਵੇਰਵੇ ਮੰਗੋ।"
-          }
-        },
-        "or" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "କିମ୍ବା ସର୍ଭର ମାଲିକଙ୍କୁ Plex ନିମନ୍ତ୍ରଣ ବା Jellyfin ଠିକଣା ଓ ଲଗ୍‌ଇନ୍ ବିବରଣୀ ମାଗନ୍ତୁ।"
           }
         }
       }
@@ -78909,6 +78761,302 @@
         }
       }
     },
+    "Setup Help" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayuda de configuración"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajuda de configuração"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aide à la configuration"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guida alla configurazione"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einrichtungshilfe"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hulp bij instellen"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hjälp med inställningar"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pomoc w konfiguracji"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pomoc s nastavením"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Помощь с настройкой"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定のヘルプ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설정 도움말"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "设置帮助"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定說明"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सेटअप में मदद"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "সেটআপের সহায়তা"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सेटअपसाठी मदत"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "அமைக்க உதவி"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "సెటప్ సహాయం"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "સેટઅપમાં મદદ"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಸೆಟಪ್ ಸಹಾಯ"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "സജ്ജീകരണ സഹായം"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸੈੱਟਅੱਪ ਵਿੱਚ ਮਦਦ"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ସେଟଅପ୍ ସହାୟତା"
+          }
+        }
+      }
+    },
+    "Share crash details" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartir detalles del cierre inesperado"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartilhar detalhes da falha"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partager les détails du plantage"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Condividi dettagli dell’arresto anomalo"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Absturzdetails teilen"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crashgegevens delen"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dela kraschinformation"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Udostępnij szczegóły awarii"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sdílet podrobnosti o pádu aplikace"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поделиться сведениями о сбое"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "クラッシュの詳細を共有"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "충돌 세부 정보 공유"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "共享崩溃详情"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分享當機詳細資訊"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "क्रैश का विवरण शेयर करें"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ক্র্যাশের বিবরণ শেয়ার করুন"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "क्रॅशचे तपशील शेअर करा"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "செயலிழப்பு விவரங்களைப் பகிரவும்"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "క్రాష్ వివరాలను షేర్ చేయండి"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ક્રૅશની વિગતો શેર કરો"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಕ್ರ್ಯಾಶ್ ವಿವರಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳಿ"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ക്രാഷ് വിശദാംശങ്ങൾ പങ്കിടുക"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਕ੍ਰੈਸ਼ ਦੇ ਵੇਰਵੇ ਸਾਂਝੇ ਕਰੋ"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "କ୍ରାସ୍ ବିବରଣୀ ସେୟାର କରନ୍ତୁ"
+          }
+        }
+      }
+    },
     "Shared settings" : {
       "localizations" : {
         "es" : {
@@ -96691,6 +96839,154 @@
         }
       }
     },
+    "Use a shared library" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usar biblioteca compartida"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usar biblioteca compartilhada"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utiliser une bibliothèque partagée"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa una libreria condivisa"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geteilte Mediathek nutzen"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gedeelde bibliotheek gebruiken"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Använd ett delat bibliotek"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Użyj udostępnionej biblioteki"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Použít sdílenou knihovnu"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открыть общую медиатеку"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "共有ライブラリを使う"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "공유 라이브러리 사용"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用共享媒体库"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用共享媒體庫"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "शेयर की गई लाइब्रेरी इस्तेमाल करें"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "শেয়ার করা লাইব্রেরি ব্যবহার করুন"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "शेअर केलेली लायब्ररी वापरा"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "பகிர்ந்த நூலகத்தைப் பயன்படுத்தவும்"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "షేర్ చేసిన లైబ్రరీని వాడండి"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "શેર કરેલી લાઇબ્રેરી વાપરો"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಹಂಚಿಕೊಂಡ ಲೈಬ್ರರಿ ಬಳಸಿ"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "പങ്കിട്ട ലൈബ്രറി ഉപയോഗിക്കുക"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸਾਂਝੀ ਲਾਇਬ੍ਰੇਰੀ ਵਰਤੋ"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଶେୟାର ହୋଇଥିବା ଲାଇବ୍ରେରୀ ବ୍ୟବହାର କରନ୍ତୁ"
+          }
+        }
+      }
+    },
     "Use iCloud setup" : {
       "localizations" : {
         "es" : {
@@ -97723,6 +98019,154 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ଏହି ଡିଭାଇସର ସେଟଅପ୍ ବ୍ୟବହାର କରନ୍ତୁ"
+          }
+        }
+      }
+    },
+    "Use your own library or one shared with you. No videos are included." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa tu propia biblioteca o una que hayan compartido contigo. No se incluyen vídeos."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use sua própria biblioteca ou uma compartilhada com você. O app não inclui vídeos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utilisez votre propre bibliothèque ou une bibliothèque partagée avec vous. Aucune vidéo n’est fournie."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa la tua libreria o una condivisa con te. Non sono inclusi video."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verwende deine eigene Mediathek oder eine, die für dich freigegeben wurde. Es sind keine Videos enthalten."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gebruik je eigen bibliotheek of een die met je is gedeeld. De app bevat geen video’s."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Använd ditt eget bibliotek eller ett som delats med dig. Inga videor ingår."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Użyj własnej biblioteki lub takiej, którą Ci udostępniono. Aplikacja nie zawiera filmów."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Použijte vlastní knihovnu nebo knihovnu, kterou s vámi někdo sdílí. Aplikace neobsahuje žádná videa."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Используйте свою медиатеку или ту, к которой вам открыли доступ. В приложении нет готовых видео."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自分のライブラリまたは共有されたライブラリを使えます。動画は付属していません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "내 라이브러리나 나에게 공유된 라이브러리를 사용하세요. 동영상은 제공되지 않습니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用自己的媒体库或他人与你共享的媒体库。本应用不提供视频。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用自己的媒體庫或別人與你共享的媒體庫。本 App 不提供影片。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अपनी लाइब्रेरी या आपके साथ शेयर की गई लाइब्रेरी इस्तेमाल करें। ऐप में वीडियो शामिल नहीं हैं।"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "নিজের লাইব্রেরি বা আপনার সঙ্গে শেয়ার করা লাইব্রেরি ব্যবহার করুন। অ্যাপে কোনো ভিডিও দেওয়া হয় না।"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "तुमची स्वतःची किंवा तुमच्यासोबत शेअर केलेली लायब्ररी वापरा. अ‍ॅपमध्ये व्हिडिओ दिलेले नाहीत."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "உங்கள் சொந்த நூலகத்தையோ உங்களுடன் பகிரப்பட்ட நூலகத்தையோ பயன்படுத்தலாம். செயலியில் வீடியோக்கள் இல்லை."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "మీ సొంత లైబ్రరీని లేదా మీతో పంచుకున్న లైబ్రరీని వాడండి. యాప్‌లో వీడియోలు ఉండవు."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "તમારી પોતાની લાઇબ્રેરી અથવા તમારી સાથે શેર કરેલી લાઇબ્રેરી વાપરો. ઍપમાં વીડિયો સામેલ નથી."
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ನಿಮ್ಮ ಸ್ವಂತ ಲೈಬ್ರರಿ ಅಥವಾ ನಿಮ್ಮೊಂದಿಗೆ ಹಂಚಿಕೊಂಡ ಲೈಬ್ರರಿ ಬಳಸಿ. ಆ್ಯಪ್‌ನಲ್ಲಿ ವೀಡಿಯೊಗಳಿಲ್ಲ."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "സ്വന്തം ലൈബ്രറിയോ നിങ്ങളുമായി പങ്കിട്ട ലൈബ്രറിയോ ഉപയോഗിക്കാം. ആപ്പിൽ വീഡിയോകൾ ഉൾപ്പെടുത്തിയിട്ടില്ല."
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਆਪਣੀ ਲਾਇਬ੍ਰੇਰੀ ਜਾਂ ਤੁਹਾਡੇ ਨਾਲ ਸਾਂਝੀ ਕੀਤੀ ਲਾਇਬ੍ਰੇਰੀ ਵਰਤੋ। ਐਪ ਵਿੱਚ ਵੀਡੀਓ ਸ਼ਾਮਲ ਨਹੀਂ ਹਨ।"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ନିଜ ଲାଇବ୍ରେରୀ କିମ୍ବା ଆପଣଙ୍କ ସହ ଶେୟାର ହୋଇଥିବା ଲାଇବ୍ରେରୀ ବ୍ୟବହାର କରନ୍ତୁ। ଆପ୍‌ରେ ଭିଡିଓ ଦିଆଯାଏ ନାହିଁ।"
           }
         }
       }

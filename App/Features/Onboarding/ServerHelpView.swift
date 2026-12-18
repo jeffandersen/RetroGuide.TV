@@ -1,9 +1,13 @@
 import RetroGuideKit
 import SwiftUI
 
-/// A viewer can explore the guide or learn how to get a server without
-/// leaving the current setup step, even after linking a Plex account.
+/// Dismissing the guide returns to the same setup step unless the viewer
+/// selected a sign-in option for a shared library.
 struct ServerHelpButtons: View {
+    static let accessExplanation = String(localized: "Use your own library or one shared with you. No videos are included.")
+
+    let onSharedLibrary: (ServerKind) -> Void
+    @State private var selectedService: ServerKind?
     @State private var showsHelp = false
     @State private var showsGuide = false
 
@@ -13,16 +17,25 @@ struct ServerHelpButtons: View {
             VStack(spacing: DesignTokens.Spacing.sm) { actions }
         }
         .buttonStyle(.retro)
-        .appSheet(isPresented: $showsHelp) {
-            ServerHelpView(showsGuide: $showsGuide)
+        .appSheet(isPresented: $showsHelp, onDismiss: connectIfSelected) {
+            ServerHelpView(showsGuide: $showsGuide) { kind in
+                selectedService = kind
+                showsHelp = false
+            }
         }
     }
 
     @ViewBuilder private var actions: some View {
         Button("Preview Guide", systemImage: "rectangle.grid.3x2") { open(guide: true) }
             .accessibilityIdentifier("preview-guide")
-        Button("I don’t have a server") { open(guide: false) }
+        Button("Setup Help", systemImage: "questionmark.circle") { open(guide: false) }
             .accessibilityIdentifier("no-server-help")
+    }
+
+    private func connectIfSelected() {
+        guard let selectedService else { return }
+        self.selectedService = nil
+        onSharedLibrary(selectedService)
     }
 
     private func open(guide: Bool) {
@@ -37,6 +50,7 @@ private struct ServerHelpView: View {
     }
 
     @Binding var showsGuide: Bool
+    let connect: (ServerKind) -> Void
     @Environment(\.dismiss) private var dismiss
     @Environment(\.theme) private var theme
 
@@ -44,7 +58,7 @@ private struct ServerHelpView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: DesignTokens.Spacing.lg) {
                 HStack(spacing: DesignTokens.Spacing.md) {
-                    Text(showsGuide ? String(localized: "Sample guide") : String(localized: "Add a Plex or Jellyfin server"))
+                    Text(showsGuide ? String(localized: "Sample guide") : String(localized: "Setup Help"))
                         .font(Typography.title)
                         .foregroundStyle(theme.textPrimary)
                         .accessibilityAddTraits(.isHeader)
@@ -55,16 +69,21 @@ private struct ServerHelpView: View {
                 }
                 if showsGuide {
                     SampleGuideView()
-                    Text("Needs a Plex or Jellyfin server, yours or one shared with you. No videos are included.")
+                    Text(ServerHelpButtons.accessExplanation)
                         .secondaryText()
-                    Button("I don’t have a server") { showsGuide = false }
+                    Button("Setup Help", systemImage: "questionmark.circle") { showsGuide = false }
                         .accessibilityIdentifier("sample-no-server-help")
                         .buttonStyle(.retro)
                 } else {
+                    Label("For your own videos, install Plex Media Server or Jellyfin on your computer and add your folders.", systemImage: "desktopcomputer")
+                        .secondaryText()
+                    Text("Use a shared library")
+                        .font(Typography.headline)
+                        .foregroundStyle(theme.textPrimary)
                     instructions
                     Button("Preview Guide", systemImage: "rectangle.grid.3x2") { showsGuide = true }
                         .accessibilityIdentifier("help-preview-guide")
-                        .buttonStyle(.retroPrimary)
+                        .buttonStyle(.retro)
                 }
             }
             .frame(maxWidth: Layout.width, alignment: .leading)
@@ -80,9 +99,15 @@ private struct ServerHelpView: View {
 
     private var instructions: some View {
         VStack(alignment: .leading, spacing: DesignTokens.Spacing.lg) {
-            Label("Install Plex Media Server or Jellyfin on the computer with your videos, add your folders, then connect here.", systemImage: "desktopcomputer")
+            Text("Accept your friend’s Plex invitation, then sign in with the Plex account they invited.")
+            Button("Connect Plex", systemImage: "link") { connect(.plex) }
+                .accessibilityIdentifier("shared-plex")
+                .buttonStyle(.retroPrimary)
             Divider()
-            Label("Or ask a server owner for a Plex invitation or a Jellyfin address and login.", systemImage: "person.2")
+            Text("Ask your friend for their Jellyfin server address and an account of your own.")
+            Button("Enter Address", systemImage: "keyboard") { connect(.jellyfin) }
+                .accessibilityIdentifier("shared-jellyfin")
+                .buttonStyle(.retroPrimary)
         }
         .font(Typography.body)
         .foregroundStyle(theme.textPrimary)

@@ -9,11 +9,20 @@ struct ServerSetupStepsView: View {
     var libraryConfirmTitle = String(localized: "Build My Channels")
     let onComplete: (OnboardingModel.PendingServer, Set<String>) -> Void
 
+    private var sharedLibraryAction: ((ServerKind) -> Void)? {
+        guard model.excludedServerIDs.isEmpty else { return nil }
+        return { kind in model.connectSharedLibrary(kind) }
+    }
+
     var body: some View {
         Group {
             switch model.step {
             case .welcome:
-                WelcomeStepView(onPlex: model.beginPlex, onJellyfin: model.beginJellyfin)
+                WelcomeStepView(
+                    onPlex: model.beginPlex,
+                    onJellyfin: model.beginJellyfin,
+                    onSharedLibrary: model.connectSharedLibrary
+                )
             case .choosingKind:
                 ServerKindStepView(onPlex: model.beginPlex, onJellyfin: model.beginJellyfin, onCancel: onCancel)
             case let .linking(code):
@@ -30,7 +39,7 @@ struct ServerSetupStepsView: View {
                 ServerPickerStepView(
                     servers: servers,
                     accountHasServers: accountHasServers,
-                    offersHelp: model.excludedServerIDs.isEmpty,
+                    onSharedLibrary: sharedLibraryAction,
                     onChoose: model.choose,
                     onSearchAgain: {
                         model.record(UsageEvent.SetupStep.plexSearchAgain)
@@ -47,7 +56,7 @@ struct ServerSetupStepsView: View {
                 JellyfinFindStepView(
                     scan: scan,
                     existingServer: model.existingJellyfinServer,
-                    offersHelp: model.excludedServerIDs.isEmpty,
+                    onSharedLibrary: sharedLibraryAction,
                     isSearching: isSearching,
                     onChoose: model.chooseJellyfin,
                     onChooseNotSecure: model.offerPlainHTTP,
@@ -76,7 +85,7 @@ struct ServerSetupStepsView: View {
                     address: model.lastJellyfinAddress,
                     message: message,
                     onConnect: model.connectToJellyfin,
-                    onBack: model.beginJellyfin
+                    onBack: model.backFromJellyfinAddress
                 )
             case let .jellyfinSignIn(signIn):
                 JellyfinSignInStepView(
