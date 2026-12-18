@@ -21,7 +21,7 @@ final class CrashReports: NSObject, MXMetricManagerSubscriber, Sendable {
 
     @MainActor private var registered = false
     @MainActor private var current = PlaybackDiagnostics(build: AppIdentity.build)
-    @MainActor private lazy var previous: PlaybackDiagnostics? = {
+    private let previous: PlaybackDiagnostics? = {
         guard let data = UserDefaults.standard.data(forKey: Key.history) else { return nil }
         return try? JSONDecoder().decode(PlaybackDiagnostics.self, from: data)
     }()
@@ -29,12 +29,10 @@ final class CrashReports: NSObject, MXMetricManagerSubscriber, Sendable {
     @MainActor func start() {
         guard !registered else { return }
         registered = true
-        _ = previous
         MXMetricManager.shared.add(self)
     }
 
     @MainActor func note(_ state: PlaybackDiagnostics.State, player: PlaybackDiagnostics.Player) {
-        _ = previous
         guard current.record(state, player: player),
               let data = try? JSONEncoder().encode(current) else { return }
         UserDefaults.standard.set(data, forKey: Key.history)
