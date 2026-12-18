@@ -11,15 +11,17 @@ struct RetroButtonStyle: ButtonStyle {
     }
 
     var prominence: Prominence = .secondary
+    var scaleAnchor: UnitPoint = .center
 
     func makeBody(configuration: Configuration) -> some View {
-        RetroButtonBody(configuration: configuration, prominence: prominence)
+        RetroButtonBody(configuration: configuration, prominence: prominence, scaleAnchor: scaleAnchor)
     }
 }
 
 private struct RetroButtonBody: View {
     let configuration: ButtonStyleConfiguration
     let prominence: RetroButtonStyle.Prominence
+    let scaleAnchor: UnitPoint
 
     @Environment(\.isFocused) private var isFocused
     @Environment(\.isEnabled) private var isEnabled
@@ -34,7 +36,7 @@ private struct RetroButtonBody: View {
             .frame(minHeight: DesignTokens.Control.minimumHeight)
             .background(background)
             .clipShape(Capsule())
-            .scaleEffect(scale)
+            .scaleEffect(scale, anchor: scaleAnchor)
             .shadow(
                 color: .black.opacity(isFocused ? DesignTokens.Shadow.opacity : .zero),
                 radius: DesignTokens.Shadow.radius,

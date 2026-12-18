@@ -13,6 +13,8 @@ public struct LineupCustomization: Codable, Sendable, Hashable {
     /// How many channels may air the same show at the same time.
     public var simulcastLimit: SimulcastLimit
     public var customChannels: [ChannelDefinition]
+    /// Preferred display order by channel ID. Nil keeps legacy channel numbers.
+    public var customChannelOrder: [String]?
     /// Automatic channel groups the user turned off (custom channels are never disabled).
     public var disabledSources: Set<ChannelSource>
     /// Shows and movies removed from a channel by hand, by channel id: the show's
@@ -25,6 +27,7 @@ public struct LineupCustomization: Codable, Sendable, Hashable {
         defaultOrdering: ScheduleOrdering? = nil,
         simulcastLimit: SimulcastLimit = .two,
         customChannels: [ChannelDefinition] = [],
+        customChannelOrder: [String]? = nil,
         disabledSources: Set<ChannelSource> = [],
         removedTitles: [String: Set<String>] = [:]
     ) {
@@ -33,6 +36,7 @@ public struct LineupCustomization: Codable, Sendable, Hashable {
         self.defaultOrdering = defaultOrdering.map(ScheduleOrdering.forAllChannels)
         self.simulcastLimit = simulcastLimit
         self.customChannels = customChannels
+        self.customChannelOrder = customChannelOrder
         self.disabledSources = disabledSources
         self.removedTitles = removedTitles
     }
@@ -48,8 +52,31 @@ public struct LineupCustomization: Codable, Sendable, Hashable {
             .flatMap(ScheduleOrdering.init(rawValue:)).map(ScheduleOrdering.forAllChannels)
         simulcastLimit = try container.decodeIfPresent(SimulcastLimit.self, forKey: .simulcastLimit) ?? .two
         customChannels = try container.decodeIfPresent([ChannelDefinition].self, forKey: .customChannels) ?? []
+        customChannelOrder = try container.decodeIfPresent([String].self, forKey: .customChannelOrder)
         disabledSources = try container.decodeIfPresent(Set<ChannelSource>.self, forKey: .disabledSources) ?? []
         removedTitles = try container.decodeIfPresent([String: Set<String>].self, forKey: .removedTitles) ?? [:]
+    }
+
+    /// Resolves a saved or draft order against all current definitions. Channels
+    /// added elsewhere follow the listed channels in their legacy number order.
+    public func orderedCustomChannels(preferredOrder: [String]?) -> [ChannelDefinition] {
+        let legacy = customChannels.sorted { ($0.number, $0.id) < ($1.number, $1.id) }
+        guard let preferredOrder else { return legacy }
+        var remaining = Dictionary(legacy.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        let ordered = preferredOrder.compactMap { remaining.removeValue(forKey: $0) }
+        return ordered + legacy.compactMap { remaining.removeValue(forKey: $0.id) }
+    }
+
+    /// Projects guide numbers before resolving media so devices with different
+    /// libraries still agree on a channel's number.
+    public var numberedCustomChannels: [ChannelDefinition] {
+        let ordered = orderedCustomChannels(preferredOrder: customChannelOrder)
+        guard customChannelOrder != nil else { return ordered }
+        return ordered.enumerated().map { index, definition in
+            var channel = definition
+            channel.number = ChannelNumbering.custom.lowerBound + index
+            return channel
+        }
     }
 
     /// Puts every channel on `ordering` at once: automatic channels through

@@ -178,6 +178,58 @@ struct SettingsSyncTests {
         #expect(Set(first.map(\.number)).count == 2)
     }
 
+    @Test("Custom order syncs independently from edits to channel definitions")
+    func customChannelOrder() throws {
+        var initial = SharedSettings()
+        initial.lineup.customChannels = [channel("custom.a", number: 500), channel("custom.b", number: 501)]
+        let baseline = try initial.encoded()
+        #expect(try SharedSettings(values: baseline).lineup.customChannelOrder == nil)
+        var ordering = SettingsReplica(device: firstDevice)
+        var editing = SettingsReplica(device: secondDevice)
+        try ordering.capture(baseline, comparedTo: SettingsValues())
+        try merge(ordering, into: &editing)
+        var reordered = initial
+        reordered.lineup.customChannelOrder = ["custom.b", "custom.a"]
+        try ordering.capture(reordered.encoded(), comparedTo: baseline)
+        initial.lineup.customChannels[0].name = "Renamed"
+        try editing.capture(initial.encoded(), comparedTo: baseline)
+        try merge(editing, into: &ordering)
+        try merge(ordering, into: &editing)
+
+        for replica in [ordering, editing] {
+            let lineup = try SharedSettings(values: replica.values).lineup
+            #expect(lineup.customChannelOrder == ["custom.b", "custom.a"])
+            #expect(lineup.numberedCustomChannels.map(\.name) == ["custom.b", "Renamed"])
+            #expect(lineup.numberedCustomChannels.map(\.number) == [500, 501])
+        }
+    }
+
+    @Test("Reordering offline converges with a simultaneous deletion and addition on another device")
+    func orderAndMembership() throws {
+        var settings = SharedSettings()
+        settings.lineup.customChannels = [channel("a"), channel("b", number: 505), channel("c", number: 510)]
+        let baseline = try settings.encoded()
+        var phone = SettingsReplica(device: firstDevice)
+        var tv = SettingsReplica(device: secondDevice)
+        try phone.capture(baseline, comparedTo: SettingsValues())
+        try merge(phone, into: &tv)
+        var draft = CustomChannelOrderDraft()
+        draft.move(from: "c", to: "a", in: settings.lineup)
+        var reordered = settings
+        reordered.lineup.customChannelOrder = draft.change(in: settings.lineup)
+        try phone.capture(reordered.encoded(), comparedTo: baseline)
+        settings.lineup.customChannels.removeAll { $0.id == "b" }
+        settings.lineup.customChannels.append(channel("d", number: 501))
+        try tv.capture(settings.encoded(), comparedTo: baseline)
+        let offline = tv
+        try merge(phone, into: &tv)
+        try merge(offline, into: &phone)
+        #expect(phone.values == tv.values)
+        let result = try SharedSettings(values: phone.values).lineup
+        #expect(result.numberedCustomChannels.map(\.id) == ["c", "a", "d"])
+        #expect(result.numberedCustomChannels.map(\.number) == [500, 501, 502])
+    }
+
     @Test("Oversized changes are rejected without partial edits")
     func oversizedRecord() throws {
         var a = SettingsReplica(device: firstDevice)
