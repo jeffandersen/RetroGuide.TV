@@ -86,9 +86,12 @@ public struct LineupBuilder: Sendable {
         for position in resolved.indices {
             resolved[position].definition.callSign = CallSign.unique(resolved[position].definition.callSign, avoiding: &usedCallSigns)
         }
+        let customNumbers = Dictionary(customization.numberedCustomChannels.map { ($0.id, $0.number) },
+                                       uniquingKeysWith: { first, _ in first })
         for var definition in customization.customChannels {
             let items = Self.removing(customization.removedTitles[definition.id], from: schedulableItems(for: definition.rule, in: index, includingSmallCollections: true))
             guard !items.isEmpty else { continue }
+            definition.number = customNumbers[definition.id] ?? definition.number
             definition.callSign = CallSign.unique(definition.callSign, avoiding: &usedCallSigns)
             resolved.append((definition, items))
         }

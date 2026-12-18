@@ -69,27 +69,39 @@ struct SettingsPage<Content: View>: View {
 }
 
 /// A titled group of settings rows.
-struct SettingsSection<Content: View>: View {
+struct SettingsSection<Content: View, Action: View>: View {
     let title: String
+    @ViewBuilder var action: () -> Action
     @ViewBuilder var content: () -> Content
 
     @Environment(\.theme) private var theme
 
-    init(_ title: String, @ViewBuilder content: @escaping () -> Content) {
+    init(_ title: String, @ViewBuilder action: @escaping () -> Action, @ViewBuilder content: @escaping () -> Content) {
         self.title = title
+        self.action = action
         self.content = content
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: DesignTokens.Spacing.sm) {
-            Text(title.localizedUppercase)
-                .font(Typography.captionEmphasis)
-                .foregroundStyle(theme.accentSecondary)
+            HStack(spacing: DesignTokens.Spacing.sm) {
+                Text(title.localizedUppercase)
+                    .font(Typography.captionEmphasis)
+                    .foregroundStyle(theme.accentSecondary)
+                Spacer(minLength: 0)
+                action()
+            }
             VStack(spacing: DesignTokens.Spacing.sm) {
                 content()
             }
             .buttonStyle(.retroRow)
         }
+    }
+}
+
+extension SettingsSection where Action == EmptyView {
+    init(_ title: String, @ViewBuilder content: @escaping () -> Content) {
+        self.init(title, action: { EmptyView() }, content: content)
     }
 }
 

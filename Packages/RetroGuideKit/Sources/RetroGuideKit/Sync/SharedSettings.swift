@@ -76,6 +76,9 @@ public struct SharedSettings: Sendable {
         try values.put(lineup.simulcastLimit, prefix + "/simulcast")
         try putMembers(lineup.hiddenChannelIDs, prefix + "/hidden", into: &values)
         try putMembers(Set(lineup.disabledSources.map(\.rawValue)), prefix + "/disabled", into: &values)
+        if let order = lineup.customChannelOrder {
+            try values.put(order, prefix + "/customChannelOrder")
+        }
         for channel in lineup.customChannels {
             var legacy = channel
             let order = SyncedOrdering.stored(channel.ordering)
@@ -103,6 +106,7 @@ public struct SharedSettings: Sendable {
         result.simulcastLimit = try values.get(SimulcastLimit.self, prefix + "/simulcast") ?? .two
         result.hiddenChannelIDs = Set(try values.members(Bool.self, prefix + "/hidden").filter(\.value).keys)
         result.disabledSources = Set(try values.members(Bool.self, prefix + "/disabled").filter(\.value).keys.compactMap(ChannelSource.init(rawValue:)))
+        result.customChannelOrder = try values.get([String].self, prefix + "/customChannelOrder")
         result.orderingOverrides = try values.members(String.self, prefix + "/order")
             .reduce(into: [:]) { overrides, entry in
                 if let ordering = SyncedOrdering.read(entry.value, full: flags[entry.key]) { overrides[entry.key] = ordering }

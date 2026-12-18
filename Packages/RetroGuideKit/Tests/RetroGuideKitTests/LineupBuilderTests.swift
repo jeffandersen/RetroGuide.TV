@@ -75,6 +75,24 @@ struct LineupBuilderTests {
         #expect(build(LineupCustomization(customChannels: [custom])).contains { $0.id == custom.id })
     }
 
+    @Test("Custom order reserves numbers for hidden and locally unavailable channels")
+    func customChannelOrder() {
+        let first = ChannelDefinition(id: "custom.first", number: 503, name: "First", rule: ChannelRule(), source: .custom)
+        let missing = ChannelDefinition(id: "custom.missing", number: 506, name: "Missing",
+                                        rule: ChannelRule(seriesIDs: ["missing"]), source: .custom)
+        let last = ChannelDefinition(id: "custom.last", number: 510, name: "Last", rule: ChannelRule(), source: .custom)
+        var customization = LineupCustomization(hiddenChannelIDs: [last.id], customChannels: [first, missing, last])
+        let legacy = build(customization).filter { $0.definition.source == .custom }
+        #expect(legacy.map(\.number) == [503, 510])
+
+        customization.customChannelOrder = [last.id, missing.id, last.id, "custom.deleted"]
+        let reordered = build(customization).filter { $0.definition.source == .custom }
+        #expect(reordered.map(\.id) == [last.id, first.id])
+        #expect(reordered.map(\.number) == [500, 502])
+        #expect(reordered.map(\.isHidden) == [true, false])
+        #expect(customization.customChannels.map(\.number) == [503, 506, 510])
+    }
+
     @Test("Call signs are made unique")
     func uniqueCallSigns() {
         var used: Set<String> = []

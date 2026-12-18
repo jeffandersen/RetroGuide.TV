@@ -793,20 +793,22 @@ final class AppModel {
 
     // MARK: - Lineup
 
-    func updateCustomization(_ change: (inout LineupCustomization) -> Void) {
-        guard !parentalControls.needsAuthorization else { return }
+    @discardableResult
+    func updateCustomization(_ change: (inout LineupCustomization) -> Void) -> Bool {
+        guard !parentalControls.needsAuthorization else { return false }
         var updated = customization
         change(&updated)
         if parentalControls.policy.isEnabled && parentalControls.policy.usesCustomLineup {
             var policy = parentalControls.policy
             policy.channelCustomization = updated
-            guard parentalControls.save(policy) else { return }
+            guard parentalControls.save(policy) else { return false }
         } else {
             regularCustomization = updated
             store.customization = updated
         }
         recordSettingsChange()
         Task { await rebuildLineup() }
+        return true
     }
 
     func setHidden(_ isHidden: Bool, channelID: String) {
@@ -883,10 +885,18 @@ final class AppModel {
     func saveCustomChannel(_ definition: ChannelDefinition) {
         updateCustomization { customization in
             if let index = customization.customChannels.firstIndex(where: { $0.id == definition.id }) {
-                customization.customChannels[index] = definition
+                var updated = definition
+                updated.number = customization.customChannels[index].number
+                customization.customChannels[index] = updated
             } else {
                 customization.customChannels.append(definition)
             }
+        }
+    }
+
+    func saveCustomChannelOrder(_ ids: [String]) -> Bool {
+        updateCustomization { customization in
+            customization.customChannelOrder = customization.orderedCustomChannels(preferredOrder: ids).map(\.id)
         }
     }
 

@@ -178,6 +178,32 @@ struct SettingsSyncTests {
         #expect(Set(first.map(\.number)).count == 2)
     }
 
+    @Test("Custom order syncs independently from edits to channel definitions")
+    func customChannelOrder() throws {
+        var initial = SharedSettings()
+        initial.lineup.customChannels = [channel("custom.a", number: 500), channel("custom.b", number: 501)]
+        let baseline = try initial.encoded()
+        #expect(try SharedSettings(values: baseline).lineup.customChannelOrder == nil)
+        var ordering = SettingsReplica(device: firstDevice)
+        var editing = SettingsReplica(device: secondDevice)
+        try ordering.capture(baseline, comparedTo: SettingsValues())
+        try merge(ordering, into: &editing)
+        var reordered = initial
+        reordered.lineup.customChannelOrder = ["custom.b", "custom.a"]
+        try ordering.capture(reordered.encoded(), comparedTo: baseline)
+        initial.lineup.customChannels[0].name = "Renamed"
+        try editing.capture(initial.encoded(), comparedTo: baseline)
+        try merge(editing, into: &ordering)
+        try merge(ordering, into: &editing)
+
+        for replica in [ordering, editing] {
+            let lineup = try SharedSettings(values: replica.values).lineup
+            #expect(lineup.customChannelOrder == ["custom.b", "custom.a"])
+            #expect(lineup.numberedCustomChannels.map(\.name) == ["custom.b", "Renamed"])
+            #expect(lineup.numberedCustomChannels.map(\.number) == [500, 501])
+        }
+    }
+
     @Test("Oversized changes are rejected without partial edits")
     func oversizedRecord() throws {
         var a = SettingsReplica(device: firstDevice)
