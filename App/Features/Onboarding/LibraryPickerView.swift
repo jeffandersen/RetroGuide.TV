@@ -51,7 +51,7 @@ struct LibraryPickerView: View {
                             NavigationLink {
                                 filterDestination(library)
                             } label: {
-                                Image(systemName: "chevron.right")
+                                Image(systemName: "slider.horizontal.3")
                                     .accessibilityLabel("Filter What’s On for \(library.title)")
                             }
                             .buttonStyle(.retro)
