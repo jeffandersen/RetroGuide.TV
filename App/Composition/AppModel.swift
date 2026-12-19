@@ -17,6 +17,7 @@ final class AppModel {
     }
 
     private enum Refresh {
+        static let titleEditDelay: Duration = .milliseconds(180)
         /// Re-index automatically in the background when the cache is older than this.
         static let staleAfter: TimeInterval = 6 * ScheduleConstants.secondsPerHour
         /// How often server reachability is re-checked while the app is open.
@@ -77,6 +78,10 @@ final class AppModel {
     private(set) var lastRefreshed: Date?
     private(set) var refreshError: String?
     var regularCustomization: LineupCustomization
+    var libraryChannelFilters: [String: ChannelRule]
+    @ObservationIgnored var filterRebuild: Task<Void, Never>?
+    @ObservationIgnored private var titleRebuild: Task<Void, Never>?
+    @ObservationIgnored var pendingLibraryReload = false
     let settingsSync: CloudSettingsSync
     @ObservationIgnored var isApplyingSyncedSettings = false
     @ObservationIgnored var syncedSettingsRefresh: Task<Void, Never>?
@@ -145,6 +150,7 @@ final class AppModel {
         self.settingsSync = CloudSettingsSync(defaults: store.defaults)
         self.preferences = store.preferences
         self.regularCustomization = store.customization
+        self.libraryChannelFilters = store.libraryChannelFilters
         self.viewing = store.viewing
         let identities = ServerIdentities(installIdentifier: store.plexClientIdentifier)
         self.identities = identities
@@ -341,6 +347,7 @@ final class AppModel {
         // The bootstrap may have reset stored settings.
         preferences = store.preferences
         regularCustomization = store.customization
+        libraryChannelFilters = store.libraryChannelFilters
         #endif
         let restoreSession = sessionGeneration
         await servers.restore()
@@ -596,43 +603,6 @@ final class AppModel {
         await rebuildIndexAndLineup()
     }
 
-    private static func libraryFilterKey(_ libraryID: String, account: ServerAccount) -> String {
-        SettingsValues.key(sharedServerKey(account), libraryID)
-    }
-
-    func libraryChannelFilter(libraryID: String, account: ServerAccount) -> ChannelRule {
-        store.libraryChannelFilters[Self.libraryFilterKey(libraryID, account: account)] ?? ChannelRule()
-    }
-
-    func libraryFilterFacets(for library: MediaLibrary, account: ServerAccount) async throws -> LibraryFacets {
-        let snapshot = try await servers.snapshot(for: library, account: account)
-        let scoped = parentalControls.policy.filtering([snapshot])
-        return await Task.detached(priority: .userInitiated) {
-            LibraryIndex(items: scoped.flatMap(\.items), libraries: scoped.flatMap(\.libraries)).facets
-        }.value
-    }
-
-    func updateLibrarySelection(serverID: String, libraryIDs: Set<String>, filters: [String: ChannelRule]) async {
-        guard !parentalControls.needsAuthorization,
-              let account = servers.accounts.first(where: { $0.id == serverID }) else { return }
-        let selectionChanged = account.selectedLibraryIDs != libraryIDs
-        let previousFilters = store.libraryChannelFilters
-        var savedFilters = previousFilters
-        for (libraryID, rule) in filters {
-            savedFilters[Self.libraryFilterKey(libraryID, account: account)] = rule.isUnconstrained ? nil : rule
-        }
-        servers.setSelectedLibraries(libraryIDs, serverID: serverID)
-        store.sharedLibraries[Self.sharedServerKey(account)] = libraryIDs
-        store.libraryChannelFilters = savedFilters
-        recordSettingsChange()
-        guard !isManagingStartup else { return }
-        if !selectionChanged, savedFilters != previousFilters {
-            await rebuildIndexAndLineup()
-        } else {
-            await refreshLibrary()
-        }
-    }
-
     /// Applies a server's quality/buffering settings and rejoins the current channel.
     func updatePlayback(_ playback: ServerPlaybackSettings, serverID: String) async {
         guard !parentalControls.needsAuthorization else { return }
@@ -699,6 +669,10 @@ final class AppModel {
         automaticLibraryIndex = nil
         searchIndex = .empty
         regularCustomization = LineupCustomization()
+        libraryChannelFilters = [:]
+        filterRebuild?.cancel()
+        titleRebuild?.cancel()
+        pendingLibraryReload = false
         preferences = UserPreferences()
         viewing = ViewingPreferences()
         #if os(tvOS)
@@ -832,7 +806,7 @@ final class AppModel {
     // MARK: - Lineup
 
     @discardableResult
-    func updateCustomization(_ change: (inout LineupCustomization) -> Void) -> Bool {
+    func updateCustomization(coalescingTitleEdits: Bool = false, _ change: (inout LineupCustomization) -> Void) -> Bool {
         guard !parentalControls.needsAuthorization else { return false }
         var updated = customization
         change(&updated)
@@ -845,7 +819,15 @@ final class AppModel {
             store.customization = updated
         }
         recordSettingsChange()
-        Task { await rebuildLineup() }
+        titleRebuild?.cancel()
+        if coalescingTitleEdits {
+            titleRebuild = Task { [weak self] in
+                do { try await Task.sleep(for: Refresh.titleEditDelay) } catch { return }
+                await self?.rebuildLineup()
+            }
+        } else {
+            Task { [weak self] in await self?.rebuildLineup() }
+        }
         return true
     }
 
@@ -883,13 +865,25 @@ final class AppModel {
     }
 
     /// Takes a show (or movie) off one channel; it stays on every other channel.
-    func removeTitle(showID: String, fromChannel channelID: String) {
-        updateCustomization { $0.removedTitles[channelID, default: []].insert(showID) }
+    @discardableResult
+    func removeTitle(showID: String, fromChannel channelID: String) -> Bool {
+        guard pro.access.canRemoveFromChannels,
+              let channel = lineup.first(where: { $0.id == channelID }),
+              channel.definition.source != .series,
+              channel.items.contains(where: { $0.showID == showID }),
+              !customization.removals(for: channel.definition).contains(showID) else { return false }
+        return updateCustomization(coalescingTitleEdits: true) {
+            $0.removedTitles[channelID, default: []].insert(showID)
+        }
     }
 
     /// Puts a show removed from a channel back on it.
+    func restoreTitle(showID: String, on definition: ChannelDefinition) {
+        updateCustomization(coalescingTitleEdits: true) { $0.restore(showID, on: definition) }
+    }
+
     func restoreTitle(showID: String, toChannel channelID: String) {
-        updateCustomization { customization in
+        updateCustomization(coalescingTitleEdits: true) { customization in
             customization.removedTitles[channelID]?.remove(showID)
             if customization.removedTitles[channelID]?.isEmpty == true {
                 customization.removedTitles[channelID] = nil
@@ -963,7 +957,7 @@ final class AppModel {
         }
         let snapshots = policy.filtering(regularSnapshots)
         let allowedIDs = policy.isEnabled ? Set(snapshots.flatMap { $0.items.map(\.id) }) : []
-        let savedFilters = store.libraryChannelFilters
+        let savedFilters = libraryChannelFilters
         let accountsByID = Dictionary(uniqueKeysWithValues: servers.accounts.map { ($0.id, $0) })
         var automaticFilters: [String: [String: ChannelRule]] = [:]
         for snapshot in snapshots {

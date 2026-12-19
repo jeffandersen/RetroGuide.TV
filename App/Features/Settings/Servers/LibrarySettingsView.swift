@@ -1,7 +1,6 @@
 import RetroGuideKit
 import SwiftUI
 
-/// Lets the user change which libraries of a server feed the channels.
 struct LibrarySettingsView: View {
     let account: ServerAccount
 
@@ -10,46 +9,52 @@ struct LibrarySettingsView: View {
     @Environment(\.theme) private var theme
     @State private var libraries: [MediaLibrary]?
     @State private var errorMessage: String?
-    @State private var filterEdits: [String: ChannelRule] = [:]
+    @State private var opened: Set<String> = []
+    @State private var conflict = false
 
     var body: some View {
         SettingsPage(title: account.name) {
             if let libraries {
                 LibraryPickerView(
                     libraries: libraries,
-                    initiallySelected: account.selectedLibraryIDs,
-                    confirmTitle: saveTitle,
-                    filterDestination: filterDestination
+                    initiallySelected: opened,
+                    confirmTitle: app.isManagingStartup ? String(localized: "Save Libraries") : String(localized: "Save and Rebuild Channels"),
+                    filterDestination: filterDestination,
+                    filteredIDs: Set(libraries.filter { !app.libraryChannelFilter(libraryID: $0.id, account: account).isUnconstrained }.map(\.id))
                 ) { selection in
-                    let filters = filterEdits
-                    dismiss()
-                    Task { await app.updateLibrarySelection(serverID: account.id, libraryIDs: selection, filters: filters) }
+                    let update = app.updateLibrarySelection(account: account, selected: selection,
+                                                            available: Set(libraries.map(\.id)), opened: opened)
+                    if update == .conflict { conflict = true }
+                    else { dismiss() }
                 }
+                .id(opened)
             } else if let errorMessage {
-                Text(errorMessage)
-                    .font(Typography.body)
-                    .foregroundStyle(theme.textSecondary)
+                Text(errorMessage).font(Typography.body).foregroundStyle(theme.textSecondary)
             } else {
                 ProgressView()
             }
         }
         .task {
+            guard libraries == nil else { return }
             do {
-                libraries = try await app.servers.libraries(forServer: account.id).filter { !app.preferences.commercials.libraryIDs.contains($0.id) }
+                let available = try await app.servers.libraries(forServer: account.id)
+                opened = app.currentAccount(account)?.selectedLibraryIDs ?? account.selectedLibraryIDs
+                libraries = available.filter { !app.preferences.commercials.libraryIDs.contains($0.id) }
             } catch {
+                guard !Task.isCancelled else { return }
                 errorMessage = error.localizedDescription
             }
         }
-    }
-
-    private var saveTitle: String {
-        app.isManagingStartup ? String(localized: "Save Libraries") : String(localized: "Save and Rebuild Channels")
+        .alert("Libraries changed on another device", isPresented: $conflict) {
+            Button("Reload") { opened = app.currentAccount(account)?.selectedLibraryIDs ?? opened }
+            Button("Cancel", role: .cancel) { dismiss() }
+        }
     }
 
     private func filterDestination(_ library: MediaLibrary) -> LibraryFilterSettingsView {
-        LibraryFilterSettingsView(account: account, library: library, saveTitle: saveTitle, rule: Binding(
-            get: { filterEdits[library.id] ?? app.libraryChannelFilter(libraryID: library.id, account: account) },
-            set: { filterEdits[library.id] = $0 }
+        LibraryFilterSettingsView(account: account, library: library, rule: Binding(
+            get: { app.libraryChannelFilter(libraryID: library.id, account: account) },
+            set: { app.setLibraryChannelFilter($0, libraryID: library.id, account: account) }
         ))
     }
 }
@@ -57,7 +62,6 @@ struct LibrarySettingsView: View {
 struct LibraryFilterSettingsView: View {
     let account: ServerAccount
     let library: MediaLibrary
-    let saveTitle: String
     @Binding var rule: ChannelRule
 
     @Environment(AppModel.self) private var app
@@ -67,24 +71,30 @@ struct LibraryFilterSettingsView: View {
 
     var body: some View {
         SettingsPage(title: String(localized: "Filter What’s On")) {
-            SettingsSection(library.title) {
-                Text("Choose what’s eligible for automatic channels from this library. Go back to the library list, then choose \(saveTitle).")
-                    .font(Typography.body)
-                    .foregroundStyle(theme.textSecondary)
-            }
-            if let facets {
-                WhatsOnFilters(rule: $rule, facets: facets)
-            } else if let errorMessage {
-                Text(errorMessage)
-                    .font(Typography.body)
-                    .foregroundStyle(theme.textSecondary)
+            if app.parentalControls.needsAuthorization {
+                Text("Unlock Settings").secondaryText()
             } else {
-                ProgressView()
+                SettingsSection(library.title) {
+                    Text("Custom channels won’t change.").secondaryText()
+                    if !rule.isUnconstrained {
+                        Button("Clear filters") { rule = ChannelRule() }
+                            .buttonStyle(.retro)
+                    }
+                }
+                if let facets {
+                    WhatsOnFilters(rule: $rule, facets: facets, libraryKind: library.kind)
+                } else if let errorMessage {
+                    Text(errorMessage).font(Typography.body).foregroundStyle(theme.textSecondary)
+                } else {
+                    ProgressView()
+                }
             }
         }
         .task(id: library.id) {
             do {
-                facets = try await app.libraryFilterFacets(for: library, account: account)
+                let loaded = try await app.libraryFilterFacets(for: library, account: account)
+                guard !Task.isCancelled else { return }
+                facets = loaded
             } catch {
                 guard !Task.isCancelled else { return }
                 errorMessage = error.localizedDescription

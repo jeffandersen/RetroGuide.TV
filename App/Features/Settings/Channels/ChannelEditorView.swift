@@ -95,21 +95,32 @@ struct ChannelEditorView: View {
 struct WhatsOnFilters: View {
     @Binding var rule: ChannelRule
     let facets: LibraryFacets
+    var libraryKind: MediaLibrary.Kind?
 
     var body: some View {
         SettingsSection(String(localized: "What's on")) {
-            ForEach(MediaKind.allCases, id: \.self) { kind in
-                CheckmarkRow(title: kind.displayName, isSelected: rule.kinds.contains(kind)) {
-                    rule.kinds.formSymmetricDifference([kind])
+            if libraryKind == nil {
+                ForEach(MediaKind.allCases, id: \.self) { kind in
+                    CheckmarkRow(title: kind.displayName, isSelected: rule.kinds.contains(kind)) {
+                        rule.kinds.formSymmetricDifference([kind])
+                    }
                 }
             }
             filterLink(String(localized: "Genres"), systemImage: "theatermasks", options: facets.categories.map(FacetOption.init), selection: categorySelection)
-            filterLink(String(localized: "Shows"), systemImage: "tv", options: facets.series.map(FacetOption.init), selection: $rule.seriesIDs)
-            filterLink(String(localized: "Networks"), systemImage: "antenna.radiowaves.left.and.right", options: facets.networks.map(FacetOption.init), selection: $rule.networks)
-            filterLink(String(localized: "Collections"), systemImage: "square.stack", options: facets.collections.map(FacetOption.init), selection: $rule.collections)
+            if libraryKind != .movies {
+                filterLink(String(localized: "Shows"), systemImage: "tv", options: facets.series.map(FacetOption.init), selection: $rule.seriesIDs)
+            }
+            if libraryKind == nil || !facets.networks.isEmpty {
+                filterLink(String(localized: "Networks"), systemImage: "antenna.radiowaves.left.and.right", options: facets.networks.map(FacetOption.init), selection: $rule.networks)
+            }
+            if libraryKind == nil || !facets.collections.isEmpty {
+                filterLink(String(localized: "Collections"), systemImage: "square.stack", options: facets.collections.map(FacetOption.init), selection: $rule.collections)
+            }
             filterLink(String(localized: "Decades"), systemImage: "calendar", options: facets.decades.map(FacetOption.init), selection: decadeSelection)
             filterLink(String(localized: "Audience"), systemImage: "person.2", options: audienceOptions, selection: audienceSelection)
-            filterLink(String(localized: "Libraries"), systemImage: "books.vertical", options: facets.libraries.map(FacetOption.init), selection: $rule.libraryIDs)
+            if libraryKind == nil {
+                filterLink(String(localized: "Libraries"), systemImage: "books.vertical", options: facets.libraries.map(FacetOption.init), selection: $rule.libraryIDs)
+            }
         }
     }
 
@@ -131,7 +142,7 @@ struct WhatsOnFilters: View {
     private func summary(of selection: Set<String>, in options: [FacetOption]) -> String {
         guard !selection.isEmpty else { return FacetPickerView.anyTitle }
         let names = options.filter { selection.contains($0.id) }.map(\.title)
-        return names.count == 1 ? names[0] : String(localized: "\(names.count) selected")
+        return names.count == 1 && selection.count == 1 ? names[0] : String(localized: "\(selection.count) selected")
     }
 
     private var audienceOptions: [FacetOption] {

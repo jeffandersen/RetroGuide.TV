@@ -10,6 +10,7 @@ struct LibraryPickerView: View {
     let libraries: [MediaLibrary]
     let confirmTitle: String
     let filterDestination: ((MediaLibrary) -> LibraryFilterSettingsView)?
+    let filteredIDs: Set<String>
     let onConfirm: (Set<String>) -> Void
 
     @State private var selection: Set<String>
@@ -17,10 +18,11 @@ struct LibraryPickerView: View {
 
     init(libraries: [MediaLibrary], initiallySelected: Set<String>? = nil, confirmTitle: String,
          filterDestination: ((MediaLibrary) -> LibraryFilterSettingsView)? = nil,
-         onConfirm: @escaping (Set<String>) -> Void) {
+         filteredIDs: Set<String> = [], onConfirm: @escaping (Set<String>) -> Void) {
         self.libraries = libraries
         self.confirmTitle = confirmTitle
         self.filterDestination = filterDestination
+        self.filteredIDs = filteredIDs
         self.onConfirm = onConfirm
         let defaultSelection = initiallySelected.flatMap { $0.isEmpty ? nil : $0 } ?? Set(libraries.map(\.id))
         _selection = State(initialValue: defaultSelection)
@@ -51,8 +53,9 @@ struct LibraryPickerView: View {
                             NavigationLink {
                                 filterDestination(library)
                             } label: {
-                                Image(systemName: "slider.horizontal.3")
+                                Image(systemName: filteredIDs.contains(library.id) ? "line.3.horizontal.decrease.circle.fill" : "slider.horizontal.3")
                                     .accessibilityLabel("Filter What’s On for \(library.title)")
+                                    .accessibilityValue(filteredIDs.contains(library.id) ? Text("Filtered") : Text("Any"))
                             }
                             .buttonStyle(.retro)
                         }

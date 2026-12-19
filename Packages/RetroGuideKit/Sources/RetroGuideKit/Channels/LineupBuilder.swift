@@ -36,7 +36,7 @@ public struct LineupBuilder: Sendable {
             .map { definition in
                 let show = definition.source == .series ? definition.rule.seriesIDs.first : nil
                 let items = show.map { episodesByShow[$0] ?? [] } ?? schedulableItems(for: definition.rule, in: automaticIndex)
-                return (definition, Self.removing(customization.removedTitles[definition.id], from: items))
+                return (definition, Self.removing(customization.removals(for: definition), from: items))
             }
         let minimumTitles = Set(automaticIndex.items.map(\.showID)).count >= options.titleMinimumLibraryTitles ? options.minimumChannelTitles : 1
 
