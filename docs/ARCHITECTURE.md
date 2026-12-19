@@ -40,23 +40,15 @@ the protocol.
 Add an entry to `Resources/curated-channels.json` with a unique `id` and a
 `number` below 90. Rules use canonical `categories`; see `GenreCategory`.
 
-### Filtering automatic channels by library
+### Automatic channel generation
 
-A library can contain many shows or movies the viewer would never want on an
-automatic channel. Hiding the resulting channels one by one leaves a long
-Hidden list and still generates those channels on rebuild.
+`LineupEngine` applies per-library `ChannelRule` values to source snapshots
+before `LibraryIndex` merges copies across servers. `LineupBuilder` uses
+this filtered index for automatic channels and the full index of selected
+libraries for custom channels.
 
-**Servers → [Server] → Libraries** lets viewers open **Filter What’s On** for
-a checked library. The editor uses the same filters as the custom-channel
-editor, with choices drawn from that library. **Save and Rebuild Channels**
-saves each rule with its server account and library. Unchecking a library
-keeps its rule available if the viewer checks it again. Rules use the existing
-opt-in iCloud settings sync.
-
-The lineup engine applies the rules to source items before merging copies
-across servers and generating automatic channels. Custom channels still use
-the full index of checked libraries. Channel Groups still control which kinds
-of generated channels the guide includes.
+`PreferencesStore` keys rules by server account and library ID. The app
+syncs rules through `SharedSettings`, independently of library selection.
 
 ## App
 
