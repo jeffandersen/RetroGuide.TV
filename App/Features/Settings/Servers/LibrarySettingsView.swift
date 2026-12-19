@@ -18,7 +18,7 @@ struct LibrarySettingsView: View {
                 LibraryPickerView(
                     libraries: libraries,
                     initiallySelected: account.selectedLibraryIDs,
-                    confirmTitle: app.isManagingStartup ? String(localized: "Save Libraries") : String(localized: "Save and Rebuild Channels"),
+                    confirmTitle: saveTitle,
                     filterDestination: filterDestination
                 ) { selection in
                     let filters = filterEdits
@@ -42,8 +42,12 @@ struct LibrarySettingsView: View {
         }
     }
 
+    private var saveTitle: String {
+        app.isManagingStartup ? String(localized: "Save Libraries") : String(localized: "Save and Rebuild Channels")
+    }
+
     private func filterDestination(_ library: MediaLibrary) -> LibraryFilterSettingsView {
-        LibraryFilterSettingsView(account: account, library: library, rule: Binding(
+        LibraryFilterSettingsView(account: account, library: library, saveTitle: saveTitle, rule: Binding(
             get: { filterEdits[library.id] ?? app.libraryChannelFilter(libraryID: library.id, account: account) },
             set: { filterEdits[library.id] = $0 }
         ))
@@ -53,6 +57,7 @@ struct LibrarySettingsView: View {
 struct LibraryFilterSettingsView: View {
     let account: ServerAccount
     let library: MediaLibrary
+    let saveTitle: String
     @Binding var rule: ChannelRule
 
     @Environment(AppModel.self) private var app
@@ -63,7 +68,7 @@ struct LibraryFilterSettingsView: View {
     var body: some View {
         SettingsPage(title: String(localized: "Filter What’s On")) {
             SettingsSection(library.title) {
-                Text("Choose what’s eligible for automatic channels from this library. Save your changes on the library list.")
+                Text("Choose what’s eligible for automatic channels from this library. Go back to the library list, then choose \(saveTitle).")
                     .font(Typography.body)
                     .foregroundStyle(theme.textSecondary)
             }
